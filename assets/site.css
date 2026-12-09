@@ -98,8 +98,24 @@ p { line-height: 1.62; }
 .dimensions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.25rem,3vw,2.8rem); margin-block: clamp(2rem,4vw,3.4rem) 1rem; }
 .dimension { border-top: 2px solid #86a581; padding: 1.3rem 0 .8rem; }
 .dimension p { margin-top: .55rem; max-width: 36ch; }
-.dimension-image { display: block; overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); cursor: zoom-in; }
+.dimension-image { position: relative; display: block; overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); cursor: zoom-in; }
 .dimension-image img { width: 100%; height: auto; aspect-ratio: 1.31; object-fit: cover; object-position: center 12%; }
+.dimension-image-label {
+  position: absolute;
+  top: 1.6%;
+  left: 1.8%;
+  min-width: 45%;
+  padding: .16em .55em;
+  border-radius: .18em;
+  background: #292d2e;
+  color: #fff;
+  font-size: clamp(.6875rem, 1.15vw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .dimension-image:hover { border-color: var(--leaf); }
 .figure-disclosure { margin-top: 1rem; border-block: 1px solid var(--line); }
 .figure-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; padding-block: 1rem; color: var(--forest); cursor: pointer; font-weight: 600; }
