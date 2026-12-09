@@ -1,6 +1,6 @@
-import { project } from "./content.js";
-import { renderTaskGallery } from "./task-gallery.js";
-import { button, element, media } from "./ui.js";
+import { project } from "./content.js?v=5d0727f34de5";
+import { renderTaskGallery } from "./task-gallery.js?v=eb9382591842";
+import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 const get = (id) => document.getElementById(id);
 
@@ -41,6 +41,7 @@ function renderResearch(id, record) {
   const paragraphs = (record?.text || "").trim().split(/\n\s*\n/).filter(Boolean);
   if (!paragraphs.length && !record?.figure?.src) return;
   const target = get(id + "-content");
+  if (!target) return;
   target.replaceChildren();
   for (const paragraph of paragraphs) {
     target.append(element("p", "", paragraph));

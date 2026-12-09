@@ -1,6 +1,7 @@
 export const catalog = [
   {
-    "label": "Retrieval",
+    "label": "Pick",
+    "keywords": "Retrieval",
     "tasks": [
       "pick up the NaCl from the bottom layer of the right shelf",
       "pick up the NaCl from the box on the table",
@@ -13,7 +14,8 @@ export const catalog = [
     ]
   },
   {
-    "label": "Placement",
+    "label": "Place",
+    "keywords": "Placement",
     "tasks": [
       "place the NaCl from the bottom layer of the right shelf onto the electronic scale",
       "place the beaker from the middle layer of the right shelf onto the electronic scale",
@@ -26,7 +28,8 @@ export const catalog = [
     ]
   },
   {
-    "label": "Insertion",
+    "label": "Insert",
+    "keywords": "Insertion",
     "tasks": [
       "insert the dropping pipette into the conical flask",
       "insert the funnel into the conical flask",
@@ -37,7 +40,8 @@ export const catalog = [
     ]
   },
   {
-    "label": "Opening",
+    "label": "Open",
+    "keywords": "Opening",
     "tasks": [
       "open the cap of the alcohol lamp",
       "open the cap of the narrow-neck pear-shaped flask",
@@ -48,7 +52,8 @@ export const catalog = [
     ]
   },
   {
-    "label": "Bimanual handoffs",
+    "label": "Pass",
+    "keywords": "Bimanual handoffs",
     "tasks": [
       "pass the beaker from one gripper to the other",
       "pass the glass rod from one gripper to the other",
@@ -57,7 +62,8 @@ export const catalog = [
     ]
   },
   {
-    "label": "Pouring",
+    "label": "Pour",
+    "keywords": "Pouring",
     "tasks": [
       "pour the crude salt into the beaker",
       "pour the crude salt into the evaporating dish",
@@ -66,21 +72,25 @@ export const catalog = [
     ]
   },
   {
-    "label": "Scooping",
+    "label": "Scoop",
+    "keywords": "Scooping",
     "tasks": [
       "scoop NaCl from the crucible with a spatula",
       "scoop NaCl from the evaporating dish with a spatula"
     ]
   },
   {
-    "label": "Stirring",
+    "label": "Stir",
+    "keywords": "Stirring",
     "tasks": [
       "stir the contents of the beaker with a glass rod",
       "stir the contents of the evaporating dish with a glass rod"
     ]
   },
   {
-    "label": "Composed tasks",
+    "label": "Compositional tasks",
+    "keywords": "Composed tasks",
+    "kind": "composed",
     "tasks": [
       "Set the beaker on the table and place the salt on the scale",
       "Transfer liquid and return the test tube to its rack",
@@ -92,6 +102,15 @@ export const catalog = [
       "Return the beaker and graduated cylinder to their shelves",
       "Open the crucible and scoop salt with a spatula",
       "Hand off a glass rod and stir the contents of the evaporating dish"
+    ]
+  },
+  {
+    "label": "Long-horizon experiments",
+    "kind": "experiment",
+    "tasks": [
+      "Sodium chloride dissolution",
+      "Calcium carbonate precipitation",
+      "Fuchsin diffusion"
     ]
   }
 ];

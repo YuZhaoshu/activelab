@@ -3,25 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ActiveLab is a three-arm robotic chemistry benchmark with atomic skills, composed tasks, and four-view demonstrations.">
-  <meta name="theme-color" content="#f9fbff">
+  <meta name="description" content="ActiveLab benchmarks precise manipulation with active perception in real-world laboratories across 53 tasks, 15,600 trajectories, and five robot policies.">
+  <meta name="theme-color" content="#193a28">
   <link rel="canonical" href="https://yuzhaoshu.github.io/activelab/">
-  <link rel="stylesheet" href="./assets/vendor/lenis.css">
-  <link rel="stylesheet" href="./assets/site.css?v=6c1cc732c8c2">
-  <script type="module" src="./assets/site.js"></script>
-  <script type="module" src="./assets/reading.js"></script>
-  <title>ActiveLab | Benchmarking Active Perception and Manipulation in Robotic Chemistry</title>
+  <link rel="icon" href="./assets/media/activelab-mark.svg">
+  <link rel="preload" href="./assets/vendor/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
+  <link rel="stylesheet" href="./assets/site.css?v=7f50b092df17">
+  <link rel="stylesheet" href="./assets/results.css?v=11c9c527de36">
+  <script type="module" src="./assets/site.js?v=2a35cfe6fcd0"></script>
+  <script type="module" src="./assets/reading.js?v=ae6bfca9ea13"></script>
+  <script type="module" src="./assets/results.js?v=1259330abb69"></script>
+  <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>ActiveLab</a>
+      <a class="brand" href="#top"><img src="./assets/media/activelab-mark.svg" width="36" height="36" alt="">ActiveLab</a>
       <div class="nav-links">
         <a href="#benchmark">Benchmark</a>
         <a href="#tasks">Tasks</a>
         <a href="#dataset">Dataset</a>
-        <a href="#evaluation">Evaluation</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Results</a>
       </div>
       <a class="repo-link" href="https://github.com/YuZhaoshu/activelab">Website source</a>
     </nav>
@@ -29,82 +34,90 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div class="masthead">
-        <h1 id="hero-title">ActiveLab</h1>
-        <p class="hero-subtitle">Benchmarking active perception and manipulation in robotic chemistry</p>
-        <p class="hero-description">A three-arm platform and a task suite spanning individual lab skills and multi-step workflows.</p>
-        <div id="project-meta" hidden></div>
-        <div id="project-links" class="project-links" role="group" aria-label="Research resources">
-          <button type="button" class="resource" disabled>arXiv</button>
-          <button type="button" class="resource" disabled>GitHub</button>
-          <button type="button" class="resource" disabled>Hugging Face</button>
-        </div>
-      </div>
-      <figure class="hero-figure">
-        <div class="hero-stage" id="hero-media">
-          <img src="./assets/media/activelab-rig.jpg" alt="The ActiveLab rig with its elevated camera arm and two lower gripper arms on a shared stand" fetchpriority="high" width="1049" height="1400">
-        </div>
-        <figcaption id="hero-caption">
-          <span>ActiveLab physical platform</span>
-          <span>One camera arm · Two manipulation arms</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="shell panel-section" id="research" aria-labelledby="research-title">
-      <div class="paper-prose">
-        <h2 id="research-title" data-reveal>Abstract</h2>
-        <p id="abstract-summary">ActiveLab studies active observation, fine manipulation, and active hand–eye coordination in a shared chemistry workspace. An independently movable camera arm observes the task while two gripper arms interact with labware. The task suite captures both individual interactions, such as inserting a glass rod into a test tube, and compositions, such as transferring liquid and returning the test tube to its rack.</p>
-      </div>
-      <div class="paper-prose" id="research-content"></div>
-    </section>
-
-    <section class="benchmark-section" id="benchmark" aria-labelledby="benchmark-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <h2 id="benchmark-title">Benchmark</h2>
-          <p class="section-description">Three related dimensions for examining the same chemistry task.</p>
-        </div>
-        <div class="research-path">
-          <a class="dimension" href="#tasks" data-example="perception" data-task-kind="all">
-            <span class="lens-symbol lens-observe" aria-hidden="true"></span>
-            <h3>Active observation</h3>
-            <p>Which parts of the workspace does the robot choose to observe?</p>
-          </a>
-          <a class="dimension" href="#tasks" data-example="skills" data-task-kind="atomic">
-            <span class="lens-symbol lens-manipulate" aria-hidden="true"></span>
-            <h3>Fine manipulation</h3>
-            <p>How precisely does the robot align and move a tool?</p>
-          </a>
-          <a class="dimension" href="#tasks" data-example="rollouts" data-task-kind="composed">
-            <span class="lens-symbol lens-coordinate" aria-hidden="true"></span>
-            <h3>Active hand–eye coordination</h3>
-            <p>How does the timing of view changes relate to tool actions?</p>
-          </a>
-        </div>
-        <div class="shared-context">
-          <h3>Shared task context</h3>
-          <p>Consider an insertion task. The camera determines whether the opening is visible, the gripper aligns the tool with the opening, and the timing of view changes matters as the tool approaches and enters.</p>
-        </div>
-        <div class="platform">
-          <div>
-            <h3>Three arms at one workstation</h3>
-            <p>The upper arm carries the active camera. Two lower arms handle labware and tools, including handoffs between grippers.</p>
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="shell hero">
+        <div class="masthead">
+          <p class="overline hero-kicker">Robotic chemistry benchmark</p>
+          <h1 id="hero-title">Active<span>Lab</span></h1>
+          <p class="hero-subtitle">Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</p>
+          <p class="hero-description">One arm moves the camera. Two arms handle the labware. ActiveLab studies how robots coordinate all three as the point of contact moves in and out of view.</p>
+          <div id="project-meta" hidden></div>
+          <div class="hero-actions">
+            <a class="action primary-action" href="#tasks">Explore the tasks</a>
+            <a class="action" href="#evaluation">View results</a>
           </div>
-          <dl class="platform-roles">
-            <div><dt>Camera arm</dt><dd>Moves the observation viewpoint independently of the grippers.</dd></div>
-            <div><dt>Manipulation arms</dt><dd>Handle tools and labware through retrieval, placement, and fine interactions.</dd></div>
-          </dl>
+          <div id="project-links" class="project-links" aria-label="Research resources" hidden></div>
         </div>
+        <figure class="hero-figure">
+          <div class="hero-stage" id="hero-media">
+            <img src="./assets/media/hero-laboratory.webp" alt="Three robot arms face a chemistry bench holding beakers, a pipette rack and reagent bottles." width="1180" height="907" fetchpriority="high">
+          </div>
+          <figcaption id="hero-caption"><span>Three-arm laboratory workstation</span><span>Robot teleoperation</span></figcaption>
+        </figure>
       </div>
+      <dl class="shell hero-stats">
+        <div><dt>Laboratory tasks</dt><dd>53</dd></div>
+        <div><dt>Recorded trajectories</dt><dd>15,600</dd></div>
+        <div><dt>Valid frames</dt><dd>5.73M</dd></div>
+        <div><dt>Laboratory apparatus</dt><dd>80+</dd></div>
+      </dl>
     </section>
 
-    <section class="shell panel-section" id="tasks" aria-labelledby="tasks-title">
-      <div class="section-heading" data-reveal>
-        <h2 id="tasks-title">Task demonstrations</h2>
-        <p class="section-description">Browse atomic skills and composed tasks. Select a task to inspect its recording, camera views, or task steps.</p>
+    <section class="chapter shell benchmark" id="benchmark" aria-labelledby="benchmark-title">
+      <div id="research" class="abstract-layout">
+        <div data-reveal>
+          <p class="overline">Benchmark</p>
+          <h2 id="benchmark-title">Seeing the point of contact</h2>
+        </div>
+        <div class="prose">
+          <h3 class="minor-title">Abstract</h3>
+          <p id="abstract-summary">A transparent test tube can disappear against the bench, and a gripper can block the opening it is trying to reach. ActiveLab asks whether a robot can seek a useful view before contact and keep revising it as an experiment unfolds. The benchmark follows this problem from individual skills to complete laboratory experiments, measuring both what the camera reveals and how reliably the grippers act.</p>
+          <div id="research-content"></div>
+        </div>
       </div>
+      <div class="dimensions">
+        <article class="dimension">
+          <span class="lens-symbol lens-observe" aria-hidden="true"></span>
+          <h3>Active observation</h3>
+          <p>The camera arm changes position and distance to reveal the target, track it and see around an occlusion.</p>
+        </article>
+        <article class="dimension">
+          <span class="lens-symbol lens-manipulate" aria-hidden="true"></span>
+          <h3>Fine manipulation</h3>
+          <p>The grippers align a narrow tube with a rack opening, insert a tool or pour liquid between vessels.</p>
+        </article>
+        <article class="dimension">
+          <span class="lens-symbol lens-coordinate" aria-hidden="true"></span>
+          <h3>Active hand–eye coordination</h3>
+          <p>During insertion, the camera follows the tube tip while the gripper adjusts its path toward the opening.</p>
+        </article>
+      </div>
+      <details class="figure-disclosure">
+        <summary>View the benchmark overview diagram</summary>
+        <figure>
+          <a class="diagram-link" href="./assets/media/benchmark-overview.webp" aria-label="Open full-size benchmark overview">
+            <img src="./assets/media/benchmark-overview.webp" width="2049" height="1148" loading="lazy" alt="The laboratory scenes, data collection, eight atomic skill families, task levels and evaluation metrics in ActiveLab.">
+          </a>
+          <figcaption>Laboratory settings, task design and evaluation from the paper’s overview. Select the figure to see it at full size.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section class="task-band" id="tasks" aria-labelledby="tasks-title">
+      <div class="chapter shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="overline">Task suite</p><h2 id="tasks-title">From a single skill to a full experiment</h2></div>
+          <p class="section-description">Explore 103 demonstrations. The PiperX robot covers all 53 tasks. Handheld UMI adds a second recording for each atomic and compositional task. Select a task to watch its synchronized cameras or inspect a single view.</p>
+        </div>
+        <div class="suite-levels" aria-label="Browse by task level">
+          <a href="#tasks" data-task-kind="atomic"><strong>40</strong> Atomic skills</a>
+          <a href="#tasks" data-task-kind="composed"><strong>10</strong> Compositional tasks</a>
+          <a href="#tasks" data-task-kind="experiment"><strong>3</strong> Long-horizon experiments</a>
+        </div>
+      <noscript>
+        <p class="gallery-no-script">Watch a three-camera recording of a beaker handoff on the <a href="./assets/media/demos/29-piper.mp4">PiperX robot</a> or <a href="./assets/media/demos/29-umi.mp4">handheld UMI</a>. Enable JavaScript to browse all tasks and camera views.</p>
+        <style>#task-gallery { display: none; }</style>
+      </noscript>
       <div id="task-gallery" class="task-gallery">
         <div class="gallery-layout">
           <div class="gallery-viewer">
@@ -116,8 +129,9 @@
               <div id="gallery-stage" class="gallery-stage"></div>
               <div id="gallery-hover-preview" class="gallery-hover-preview" aria-hidden="true" hidden></div>
             </div>
+            <div id="gallery-recording-options" class="gallery-view-options" role="group" aria-label="Recordings and stills" hidden></div>
             <div id="gallery-view-options" class="gallery-view-options" role="group" aria-label="Camera views" hidden></div>
-            <p id="gallery-media-note" class="gallery-media-note" hidden></p>
+            <p aria-live="polite" id="gallery-media-note" class="gallery-media-note" hidden></p>
             <div id="gallery-steps" class="gallery-steps" hidden>
               <h4>Task sequence</h4>
               <ol></ol>
@@ -140,16 +154,18 @@
               <div class="gallery-kinds" role="group" aria-label="Task type">
                 <button class="control" type="button" data-kind="all" aria-pressed="true">All tasks</button>
                 <button class="control" type="button" data-kind="atomic" aria-pressed="false">Atomic skills</button>
-                <button class="control" type="button" data-kind="composed" aria-pressed="false">Composed tasks</button>
+                <button class="control" type="button" data-kind="composed" aria-pressed="false">Compositional tasks</button>
+                <button class="control" type="button" data-kind="experiment" aria-pressed="false">Long-horizon experiments</button>
               </div>
               <div class="gallery-filters">
                 <input type="search" id="task-search" placeholder="Search tasks" aria-label="Search tasks">
                 <select id="task-category" aria-label="Task category"></select>
+                <select id="task-embodiment" aria-label="Filter by embodiment"></select>
                 <label class="gallery-availability"><input type="checkbox" id="task-media-filter"> With media</label>
               </div>
             </div>
             <ul id="gallery-results" class="gallery-results"></ul>
-            <p class="gallery-pointer-hint">Hover over a thumbnail to preview. Click a task to select it.</p>
+            <p class="gallery-pointer-hint">Hover over a thumbnail for a preview. Select a task to play its recording.</p>
           </section>
         </div>
       </div>
@@ -179,65 +195,175 @@
           <div id="rollouts-content"><p class="task-status">Recorded rollouts pending.</p></div>
         </section>
       </div>
+      </div>
     </section>
 
-    <section class="dataset-section" id="dataset" aria-labelledby="dataset-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <h2 id="dataset-title">Demonstration dataset</h2>
-          <p class="section-description">The processed collection pairs language instructions with camera views, robot state, and action at 30 Hz.</p>
-        </div>
-        <dl class="dataset-stats">
-          <div><dt>Atomic tasks</dt><dd>40</dd></div>
-          <div><dt>Composed tasks</dt><dd>10</dd></div>
-          <div><dt>Demonstrations</dt><dd>5,000</dd></div>
-          <div><dt>Trajectory hours</dt><dd>23.84</dd></div>
-        </dl>
-        <p class="dataset-note">Processed snapshot from <time datetime="2026-11-17">17 November 2026</time>. Duration counts each trajectory once across the four RGB streams.</p>
-        <div class="capture-grid">
-          <div>
-            <h3>One episode, four perspectives</h3>
-            <p>Each episode records an active view, a third-person view, and both wrist views alongside joint and gripper state and commands.</p>
+    <section class="chapter shell dataset" id="dataset" aria-labelledby="dataset-title">
+      <div class="section-heading" data-reveal>
+        <div><p class="overline">Dataset</p><h2 id="dataset-title">Two ways to record the same workspace</h2></div>
+        <p class="section-description">Both collection setups synchronize a head view and two wrist views at 30 Hz. Together they yield 15,600 trajectories and 5,734,197 valid frames.</p>
+      </div>
+      <div class="capture-pair">
+        <article class="capture-card">
+          <div class="capture-picture"><img loading="lazy" width="1062" height="709" src="./assets/media/capture-robot.webp" alt="The human teleoperator and the robot workstation used to collect three-arm demonstrations."></div>
+          <div class="capture-copy">
+            <h3>Robot teleoperation</h3>
+            <p class="capture-count">5,600 trajectories <span>·</span> 34.6 hours</p>
+            <p>The operator steers the camera with a Quest 3S headset and controls two PiperX arms with handheld controllers. Images are aligned with joint states, gripper widths and control targets.</p>
           </div>
-          <ul class="view-list">
-            <li><strong>Active view</strong><span>Camera arm</span></li>
-            <li><strong>Third-person view</strong><span>Shared workspace</span></li>
-            <li><strong>Left wrist</strong><span>Local gripper view</span></li>
-            <li><strong>Right wrist</strong><span>Local gripper view</span></li>
-          </ul>
-        </div>
+        </article>
+        <article class="capture-card">
+          <div class="capture-picture"><img loading="lazy" width="488" height="598" src="./assets/media/capture-umi.webp" alt="An operator wearing a head camera manipulates labware with two handheld grippers."></div>
+          <div class="capture-copy">
+            <h3>Handheld UMI</h3>
+            <p class="capture-count">10,000 trajectories <span>·</span> 18.5 hours</p>
+            <p>The operator handles labware with two Pika grippers and selects the viewpoint through head motion. The recordings align images with tracked gripper poses, widths and head pose.</p>
+          </div>
+        </article>
       </div>
+      <div class="annotation-note"><h3>What each annotation adds</h3><p>Subtask and action-primitive boundaries mark when each arm acts. Per-frame instance masks and 3D point tracks connect that action to the labware it moves.</p></div>
     </section>
 
-    <section class="evaluation-section" id="evaluation" aria-labelledby="evaluation-title">
-      <div class="shell">
+    <section class="method-band" id="method" aria-labelledby="method-title">
+      <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <h2 id="evaluation-title">Evaluation</h2>
+          <div><p class="overline">Baseline policy</p><h2 id="method-title">ActiveLab-VLA</h2></div>
+          <p class="section-description">The camera arm steers the head view. Within that view, memory helps the policy find the region that matters for the next action.</p>
         </div>
-        <div class="evaluation-grid">
-          <section class="evaluation-part" id="protocol" aria-labelledby="protocol-title">
-            <h3 id="protocol-title">Protocol</h3>
-            <div id="protocol-content"><p class="task-status">Evaluation protocol pending.</p></div>
-          </section>
-          <section class="evaluation-part" id="results" aria-labelledby="results-title">
-            <h3 id="results-title">Results</h3>
-            <div id="results-content"><p class="task-status">Benchmark results pending.</p></div>
-          </section>
+        <div class="method-layout">
+          <figure class="method-figure">
+            <a class="diagram-link" href="./assets/media/activelab-vla.webp" aria-label="Open the full-size architecture and training diagram">
+              <img loading="lazy" src="./assets/media/activelab-vla.webp" width="1819" height="1764" alt="The head and wrist images, language instruction and robot state feed a vision–language backbone. A fast memory guides head-view attention and the action expert predicts three-arm actions. The lower panel shows the two training stages.">
+            </a>
+            <figcaption><span>Architecture and training</span><a href="./assets/media/activelab-vla.webp">Full-size figure</a></figcaption>
+          </figure>
+          <div class="method-copy">
+            <article><h3>Attention within a moving view</h3><p>The instruction, head-camera motion and previous memory readout set a gain for each head-view patch. This lets the policy emphasize the relevant part of the image as the camera moves.</p></article>
+            <article><h3>Memory across decisions</h3><p>Register tokens summarize the current observation and update a fast-weight memory. Its readout informs the current three-arm action chunk and guides attention at the next step.</p></article>
+            <article><h3>Training across time</h3><p>Mid-training combines robotic lab, UMI lab and open-source data. Streaming fine-tuning then carries memory between consecutive windows of a demonstration while keeping gradients within each window.</p>
+              <dl class="mix" aria-label="Mid-training mixture by duration">
+                <div><dt>Robotic lab</dt><dd>20.2%</dd></div><div><dt>UMI lab</dt><dd>15.3%</dd></div><div><dt>Open-source</dt><dd>64.5%</dd></div>
+              </dl>
+              <p class="mix-caption">Share of mid-training data by duration</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
-
-    <section class="shell panel-section" id="citation" hidden aria-labelledby="citation-title">
-      <h2 id="citation-title">BibTeX</h2>
-      <pre id="bibtex"></pre>
+<section class="results-section" id="evaluation" aria-labelledby="results-title">
+  <div class="shell">
+    <div id="results"></div>
+    <p class="overline">Evaluation</p>
+    <h2 id="results-title" data-reveal>Results across task levels</h2>
+    <p class="results-intro">Five policies face the same real-world tasks. How does performance change as an isolated skill becomes a complete laboratory experiment?</p>
+    <div class="results-explorer">
+      <div class="results-switch" role="tablist" aria-label="Evaluation by task level" hidden>
+        <button id="result-tab-atomic" type="button" role="tab" aria-controls="result-atomic">Atomic skills</button>
+        <button id="result-tab-compositional" type="button" role="tab" aria-controls="result-compositional">Compositional tasks</button>
+        <button id="result-tab-long-horizon" type="button" role="tab" aria-controls="result-long-horizon">Long-horizon experiments</button>
+      </div>
+      <div class="results-panel" id="result-atomic">
+        <h3 class="results-fallback-title">Atomic skills</h3>
+        <div class="results-comparison">
+          <div class="results-finding">
+            <p class="results-kicker">Clean backgrounds</p>
+            <p class="results-number">75.4<span>%</span></p>
+            <p class="results-description">ActiveLab-VLA mean success on 40 atomic skills. With randomized backgrounds, its mean falls to 62.3%.</p>
+          </div>
+          <div class="results-table-wrap">
+            <table class="results-table results-atomic">
+              <caption>Mean task success rate (%)</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">Clean</th><th scope="col">Random</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OpenWAM</th><td><span>64.5</span></td><td><span>50.8</span></td></tr>
+                <tr><th scope="row">π<sub>0.5</sub></th><td><span>69.8</span></td><td><span>56.5</span></td></tr>
+                <tr><th scope="row">WSA</th><td><span>48.9</span></td><td><span>34.5</span></td></tr>
+                <tr><th scope="row">GR00T-N1.7</th><td><span>50.5</span></td><td><span>39.4</span></td></tr>
+                <tr class="results-ours"><th scope="row">ActiveLab-VLA</th><td><span>75.4</span></td><td><span>62.3</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="results-protocol">Figure 3. Each policy runs 20 trials per atomic skill in each background condition. Success rates are averaged across 40 skills.</p>
+      </div>
+      <div class="results-panel" id="result-compositional">
+        <h3 class="results-fallback-title">Compositional tasks</h3>
+        <div class="results-comparison">
+          <div class="results-finding">
+            <p class="results-kicker">Compositional task success</p>
+            <p class="results-number">49.00<span>%</span></p>
+            <p class="results-description">ActiveLab-VLA completes roughly half of the trials and earns partial credit on additional stages. Each task links two to four atomic skills.</p>
+          </div>
+          <div class="results-table-wrap">
+            <table class="results-table">
+              <caption>Mean scores across 10 compositional tasks (%)</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">TSR</th><th scope="col">ATP</th><th scope="col">APS</th><th scope="col">MRS</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OpenWAM</th><td><span>33.00</span></td><td><span>50.00</span></td><td><span>71.63</span></td><td><span>71.88</span></td></tr>
+                <tr><th scope="row">π<sub>0.5</sub></th><td><span>40.00</span></td><td><span>57.10</span></td><td><span>69.75</span></td><td><span>72.00</span></td></tr>
+                <tr><th scope="row">WSA</th><td><span>31.50</span></td><td><span>45.75</span></td><td><span>60.63</span></td><td><span>65.75</span></td></tr>
+                <tr><th scope="row">GR00T-N1.7</th><td><span>26.00</span></td><td><span>44.60</span></td><td><span>67.88</span></td><td><span>62.75</span></td></tr>
+                <tr class="results-ours"><th scope="row">ActiveLab-VLA</th><td><span>49.00</span></td><td><span>63.35</span></td><td><span>75.75</span></td><td><span>79.00</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="results-protocol">Table II. Each policy runs 20 trials per task. Scores are averaged across the 10 compositional tasks.</p>
+      </div>
+      <div class="results-panel" id="result-long-horizon">
+        <h3 class="results-fallback-title">Long-horizon experiments</h3>
+        <div class="results-comparison">
+          <div class="results-finding">
+            <p class="results-kicker">Long-horizon task success</p>
+            <p class="results-number">18.33<span>%</span></p>
+            <p class="results-description">ActiveLab-VLA earns 57.25% on stage progress across three experiments, but only 18.33% of trials reach the end successfully.</p>
+          </div>
+          <div class="results-table-wrap">
+            <table class="results-table">
+              <caption>Mean scores across 3 long-horizon experiments (%)</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">TSR</th><th scope="col">ATP</th><th scope="col">APS</th><th scope="col">MRS</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OpenWAM</th><td><span>6.67</span></td><td><span>37.58</span></td><td><span>73.33</span></td><td><span>44.17</span></td></tr>
+                <tr><th scope="row">π<sub>0.5</sub></th><td><span>13.33</span></td><td><span>49.92</span></td><td><span>76.67</span></td><td><span>48.75</span></td></tr>
+                <tr><th scope="row">WSA</th><td><span>1.67</span></td><td><span>28.42</span></td><td><span>71.25</span></td><td><span>45.42</span></td></tr>
+                <tr><th scope="row">GR00T-N1.7</th><td><span>0.00</span></td><td><span>24.17</span></td><td><span>60.83</span></td><td><span>53.75</span></td></tr>
+                <tr class="results-ours"><th scope="row">ActiveLab-VLA</th><td><span>18.33</span></td><td><span>57.25</span></td><td><span>83.75</span></td><td><span>54.58</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="results-protocol">Table II. Each policy runs 20 trials per experiment. Scores are averaged across the three long-horizon experiments.</p>
+      </div>
+    </div>
+    <div class="prose" id="results-content"></div>
+    <details class="figure-disclosure">
+      <summary>Compare the eight atomic skill families</summary>
+      <figure>
+        <a class="diagram-link" href="./assets/media/atomic-results.webp" aria-label="Open the full-size comparison of eight skill families">
+          <img loading="lazy" src="./assets/media/atomic-results.webp" width="2026" height="686" alt="Mean task success rates for five policies across Pick, Place, Insert, Pass, Pour, Stir, Scoop and Open skill families with clean and randomized backgrounds.">
+        </a>
+        <figcaption>Clean and randomized backgrounds, grouped by skill family. Select the figure to see the reported scores at full size.</figcaption>
+      </figure>
+    </details>
+    <details id="protocol" class="results-definitions">
+      <summary>How the four metrics are scored</summary>
+      <dl>
+        <div><dt><abbr title="Task Success Rate">TSR</abbr> · Task Success Rate</dt><dd>Share of valid trials that complete the task.</dd></div>
+        <div><dt><abbr title="Atomic Task Progress">ATP</abbr> · Atomic Task Progress</dt><dd>Weighted completion of the task’s predefined stages.</dd></div>
+        <div><dt><abbr title="Active Perception Score">APS</abbr> · Active Perception Score</dt><dd>Share of observation criteria met for viewpoint, distance, tracking and occlusion.</dd></div>
+        <div><dt><abbr title="Manipulation Reliability Score">MRS</abbr> · Manipulation Reliability Score</dt><dd>Points earned for avoiding wrong targets, misaligned grasps, collisions and slippage.</dd></div>
+      </dl>
+      <div class="prose" id="protocol-content"></div>
+    </details>
+  </div>
+</section>
+    <section class="shell chapter" id="citation" hidden aria-labelledby="citation-title">
+      <h2 id="citation-title">BibTeX</h2><pre id="bibtex"></pre>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>ActiveLab</a>
-      <a class="back-link" href="#top">Back to top</a>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <a class="brand" href="#top"><img src="./assets/media/activelab-mark.svg" alt="" width="36" height="36">ActiveLab</a>
+    <a class="back-link" href="#top">Back to top</a>
+  </div></footer>
 </body>
 </html>

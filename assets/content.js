@@ -2,15 +2,12 @@
 export const project = {
   authors: [],
   affiliations: [],
-  links: [
-    { label: "arXiv", purpose: "Paper", url: null },
-    { label: "GitHub", purpose: "Research code", url: null },
-    { label: "Hugging Face", purpose: "Models and data", url: null },
-  ],
+  links: [],
   hero: null,
   overview: null,
   taskDemos: {
     "pass-the-beaker-from-one-gripper-to-the-other": {
+      featured: true,
       views: [{
         label: "Active camera",
         image: "./assets/media/beaker-handoff.jpg",
@@ -31,7 +28,20 @@ export const project = {
         alt: "A glass rod is held next to a beaker containing liquid.",
       }],
     },
+    "calcium-carbonate-precipitation": {
+      featured: true,
+      frames: [
+        { label: "Pick up the dropping pipette", image: "./assets/media/calcium-carbonate-1.webp" },
+        { label: "Draw up sodium carbonate solution", image: "./assets/media/calcium-carbonate-2.webp" },
+        { label: "Add the solution to the calcium chloride tube", image: "./assets/media/calcium-carbonate-3.webp" },
+        { label: "Return the dropper to the rack", image: "./assets/media/calcium-carbonate-4.webp" },
+        { label: "Lift the test tube from the rack", image: "./assets/media/calcium-carbonate-5.webp" },
+        { label: "Shake the tube and inspect the precipitate", image: "./assets/media/calcium-carbonate-6.webp" },
+      ],
+      credit: "Figure 1",
+    },
     "transfer-liquid-and-return-the-test-tube-to-its-rack": {
+      featured: true,
       steps: ["Retrieve the test tube", "Pour into the beaker", "Return the tube to the rack"],
     },
     "pour-from-a-graduated-cylinder-and-stir-with-a-glass-rod": {

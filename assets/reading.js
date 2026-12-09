@@ -1,4 +1,4 @@
-import Lenis from "./vendor/lenis.js";
+import Lenis from "./vendor/lenis.js?v=90ca0b12b3d3";
 
 const header = document.querySelector(".site-header");
 const progress = header.querySelector(".reading-progress");

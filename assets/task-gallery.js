@@ -1,19 +1,36 @@
-import { catalog } from "./tasks.js";
-import { button, element, media } from "./ui.js";
+import { demoIndex } from "./demo-index.js?v=03d4162eb5f9";
+import { catalog } from "./tasks.js?v=f6a1914b9fc8";
+import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 function tasksWithMedia(demos) {
-  return catalog.flatMap(({ label: category, tasks }) => tasks.map((title) => {
+  return catalog.flatMap(({ label: category, kind = "atomic", keywords = "", tasks }) => tasks.map((title) => {
     const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const demo = demos[id];
+    const groups = [];
+    for (const recording of demoIndex[id]?.embodiments || []) {
+      const views = recording.views.filter((view) => view.src);
+      if (views.length) groups.push({ label: recording.label, views, embodiment: true });
+    }
+    const views = (demo?.views || []).filter((view) => view.src || view.image);
+    if (views.length) {
+      groups.push({ label: views.some((view) => view.src) ? "Task recording" : "Demonstration stills", views });
+    }
+    if (demo?.frames?.length) {
+      groups.push({ label: "Experiment stills", views: demo.frames, sequence: true, credit: demo.credit });
+    }
     return {
       id,
       title: title.charAt(0).toUpperCase() + title.slice(1),
       category,
-      kind: category === "Composed tasks" ? "composed" : "atomic",
-      views: (demo?.views || []).filter(({ src, image }) => src || image),
+      searchText: [title, category, keywords].join(" ").toLowerCase(),
+      kind,
+      groups,
+      thumbnail: groups.flatMap((group) => group.views).map((view) => view.poster || view.image).find(Boolean),
+      hasVideo: groups.some((group) => group.views.some((view) => view.src)),
+      featured: Boolean(demo?.featured),
       steps: demo?.steps || [],
     };
-  })).sort((left, right) => Number(Boolean(right.views.length)) - Number(Boolean(left.views.length)));
+  })).sort((left, right) => Number(Boolean(right.groups.length)) - Number(Boolean(left.groups.length)));
 }
 
 export function renderTaskGallery(gallery, demos) {
@@ -22,7 +39,15 @@ export function renderTaskGallery(gallery, demos) {
   const kinds = [...gallery.querySelectorAll("[data-kind]")];
   const search = get("task-search");
   const category = get("task-category");
+  const embodiment = get("task-embodiment");
   const withMedia = get("task-media-filter");
+  withMedia.closest("label").hidden = tasks.every((task) => task.groups.length > 0);
+  if (embodiment) {
+    const labels = new Set(tasks.flatMap((task) => task.groups.filter((group) => group.embodiment).map((group) => group.label)));
+    embodiment.replaceChildren(new Option("All embodiments", ""));
+    for (const label of labels) embodiment.add(new Option(label, label));
+    embodiment.hidden = labels.size < 2;
+  }
   const toolbar = get("gallery-toolbar");
   const toggle = get("gallery-toggle");
   const listTitle = get("gallery-list-title");
@@ -31,6 +56,7 @@ export function renderTaskGallery(gallery, demos) {
   const title = get("gallery-task-title");
   const stage = get("gallery-stage");
   const hoverPreview = get("gallery-hover-preview");
+  const recordingOptions = get("gallery-recording-options");
   const viewOptions = get("gallery-view-options");
   const note = get("gallery-media-note");
   const steps = get("gallery-steps");
@@ -39,12 +65,22 @@ export function renderTaskGallery(gallery, demos) {
   const position = get("gallery-position");
   const mobile = window.matchMedia("(max-width: 820px)");
   const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const featured = tasks.slice(0, 3);
+  const withPreviews = tasks.filter((task) => task.groups.length).sort((left, right) =>
+    Number(right.hasVideo) - Number(left.hasVideo) || Number(right.featured) - Number(left.featured)
+  );
+  const levels = new Map();
+  for (const task of withPreviews) {
+    if (!levels.has(task.kind)) levels.set(task.kind, task);
+  }
+  const byLevel = ["atomic", "composed", "experiment"].map((level) => levels.get(level)).filter(Boolean);
+  const featured = [...new Set([...byLevel, ...withPreviews, ...tasks])].slice(0, 3);
 
   const requested = new URLSearchParams(window.location.search).get("task");
   let kind = "all";
   let selected = tasks.find(({ id }) => id === requested);
   let displayed;
+  let displayedGroup;
+  let pendingPlayback;
   let expanded = Boolean(selected && !featured.includes(selected));
   let hoverTimer;
   let matches = [];
@@ -73,8 +109,9 @@ export function renderTaskGallery(gallery, demos) {
     matches = expanded ? tasks.filter((task) =>
       (kind === "all" || task.kind === kind) &&
       (!category.value || task.category === category.value) &&
-      (!withMedia.checked || task.views.length) &&
-      (!query || (task.title + " " + task.category).toLowerCase().includes(query))
+      (!embodiment?.value || task.groups.some((group) => group.embodiment && group.label === embodiment.value)) &&
+      (!withMedia.checked || task.groups.length) &&
+      task.searchText.includes(query)
     ) : featuredSelection;
 
     clearHover();
@@ -83,9 +120,10 @@ export function renderTaskGallery(gallery, demos) {
     if (!matches.length) {
       results.append(element("li", "gallery-no-results", "No matching tasks. Try changing the filters."));
     }
-    const available = matches.filter(({ views }) => views.length).length;
+    const available = matches.filter(({ groups }) => groups.length).length;
     status.textContent = expanded
-      ? matches.length + (matches.length === 1 ? " task" : " tasks") + " · " + available + " with media"
+      ? matches.length + (matches.length === 1 ? " task" : " tasks") +
+        (available < matches.length ? " · " + available + " with media" : "")
       : tasks.length + " tasks in the library";
     results.scrollTop = 0;
     selectTask(matches.includes(selected) ? selected : matches[0]);
@@ -95,7 +133,7 @@ export function renderTaskGallery(gallery, demos) {
   function createRow(task) {
     const item = element("li");
     const control = button("", "gallery-task");
-    const thumbnail = task.views.map((view) => view.poster || view.image).find(Boolean);
+    const thumbnail = task.thumbnail;
     if (thumbnail) {
       const image = element("img", "gallery-thumbnail");
       image.src = thumbnail;
@@ -159,47 +197,96 @@ export function renderTaskGallery(gallery, demos) {
       url.hash = "tasks";
       window.history.replaceState(window.history.state, "", url);
     }
-    if (task === displayed) return;
+    if (task === displayed && (!embodiment?.value || displayedGroup?.label === embodiment.value)) return;
     displayed = task;
 
     get("gallery-category").textContent = task?.category || "";
     title.textContent = task?.title || "No matching tasks";
-    const views = task?.views || [];
-    viewOptions.replaceChildren();
-    viewOptions.hidden = views.length < 2;
-    const controls = views.map((view, viewIndex) => {
-      const control = button(view.label || "View " + (viewIndex + 1));
-      control.setAttribute("aria-pressed", String(viewIndex === 0));
-      control.addEventListener("click", () => {
-        for (const item of controls) item.setAttribute("aria-pressed", String(item === control));
-        showView(view, task);
-      });
-      return control;
-    });
-    if (!viewOptions.hidden) viewOptions.append(...controls);
-    showView(views[0], task);
+    const groups = task?.groups || [];
+    const matchingGroup = groups.findIndex((group) => group.embodiment && group.label === embodiment?.value);
+    options(recordingOptions, "Source", groups.map((group) => group.label), (index) => {
+      const group = groups[index];
+      const labels = (group?.views || []).map((view, i) => group.sequence
+        ? "Step " + (i + 1) : view.label || "View " + (i + 1));
+      viewOptions.setAttribute("aria-label", group?.sequence ? "Experiment steps" : "Camera views");
+      options(viewOptions, group?.sequence ? "Step" : "Camera", labels, (i) => {
+        showView(group?.views[i], task, group, i);
+      }, group?.sequence ? group.views.map((view, i) => labels[i] + " — " + view.label) : []);
+    }, [], Math.max(0, matchingGroup));
 
     const sequence = task?.steps || [];
     steps.hidden = !sequence.length;
     steps.querySelector("ol").replaceChildren(...sequence.map((step) => element("li", "", step)));
   }
 
-  function showView(view, task) {
-    stage.querySelector("video")?.pause();
+  function options(container, heading, labels, select, accessibleLabels = [], selectedIndex = 0) {
+    container.replaceChildren();
+    container.hidden = labels.length < 2;
+    if (!container.hidden) {
+      container.append(element("span", "gallery-picker-label", heading));
+      const controls = labels.map((label, index) => {
+        const control = button(label);
+        if (accessibleLabels[index]) control.setAttribute("aria-label", accessibleLabels[index]);
+        control.setAttribute("aria-controls", stage.id);
+        control.setAttribute("aria-pressed", String(index === selectedIndex));
+        control.addEventListener("click", () => {
+          if (control.getAttribute("aria-pressed") === "true") return;
+          for (const item of controls) item.setAttribute("aria-pressed", String(item === control));
+          select(index);
+        });
+        return control;
+      });
+      container.append(...controls);
+    }
+    select(selectedIndex);
+  }
+
+  function showView(view, task, group, viewIndex) {
+    const previousVideo = stage.querySelector("video");
+    // A second switch can arrive while the first video's metadata is still loading.
+    const playback = previousVideo && view?.src && group === displayedGroup
+      ? pendingPlayback || {
+        time: previousVideo.currentTime,
+        playing: !previousVideo.paused && !previousVideo.ended,
+        rate: previousVideo.playbackRate,
+        muted: previousVideo.muted,
+      } : null;
+    displayedGroup = group;
+    pendingPlayback = playback;
+    if (previousVideo) {
+      previousVideo.pause();
+      previousVideo.removeAttribute("src");
+      previousVideo.load();
+    }
     stage.replaceChildren();
     note.hidden = !view;
     if (!view) {
-      stage.append(element("p", "gallery-empty", task ? "Demonstration video pending" : "Adjust the filters to find a task."));
+      stage.append(element("p", "gallery-empty", task ? "No recording is linked for this task." : "Adjust the filters to find a task."));
       return;
     }
     const label = view.label || "Task view";
     const type = view.src ? "Video" : "Demonstration frame";
-    note.textContent = label + " · " + type + (view.caption ? " · " + view.caption : "");
+    const source = group.sequence ? "Step " + (viewIndex + 1) + " of " + group.views.length : (view.src ? group.label : "");
+    note.textContent = [source, label, type, group.credit, view.caption].filter(Boolean).join(" · ");
     if (view.src) {
-      stage.append(media(view, task.title + " — " + label, "metadata").wrapper);
+      const description = view.alt || [task.title, group.label, label].join(" — ");
+      const { video, wrapper } = media(view, description, "metadata");
+      stage.append(wrapper);
+      if (playback) {
+        video.muted = playback.muted;
+        video.playbackRate = playback.rate;
+        video.addEventListener("loadedmetadata", () => {
+          if (!stage.contains(video)) return;
+          const end = Number.isFinite(video.duration) ? video.duration : playback.time;
+          if (playback.time > 0) video.currentTime = Math.min(playback.time, end);
+          pendingPlayback = null;
+        }, { once: true });
+        // Request playback during the camera-button gesture. Metadata restores the time before playback starts.
+        if (playback.playing) video.play().catch(() => {});
+      }
     } else {
       const image = element("img");
-      image.alt = view.alt || task.title;
+      image.alt = view.alt || (group.sequence ? task.title + " — " + label : task.title);
       image.src = view.image;
       image.addEventListener("error", () => {
         if (image.parentNode === stage) {
@@ -250,6 +337,7 @@ export function renderTaskGallery(gallery, demos) {
       search.value = "";
       withMedia.checked = false;
       category.value = "";
+      if (embodiment) embodiment.value = "";
       if (kind === link.dataset.taskKind) updateList();
       else chooseKind(link.dataset.taskKind);
     });
@@ -257,6 +345,7 @@ export function renderTaskGallery(gallery, demos) {
 
   search.addEventListener("input", updateList);
   category.addEventListener("change", updateList);
+  embodiment?.addEventListener("change", updateList);
   withMedia.addEventListener("change", updateList);
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
