@@ -13,14 +13,22 @@
 
 ## 本地预览
 
-在名为 `activelab` 的网站仓库中运行以下命令，从上一级目录提供文件，预览地址就会保留正式站点的子路径。
+在网站仓库中运行以下命令，修改本地 HTML、CSS 或 JavaScript 后刷新浏览器即可查看效果。
 
 ```sh
-cd ..
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 scripts/preview.py
 ```
 
-打开 [本地项目页](http://127.0.0.1:8000/activelab/)。在终端按 Ctrl+C 结束预览。
+打开 [本地项目页](http://127.0.0.1:8000/activelab/)。轻量仓库保留源码和字体，`assets/media/` 下已发布的图片、封面和视频由浏览器直接从 GitHub Pages 加载。预览这些素材需要联网。可用 `--port 8080` 更换端口，按 Ctrl+C 结束预览。
+
+在新设备上重新建立轻量仓库时，使用以下命令。日常在该目录中运行 `git pull --ff-only`、编辑并推送即可。
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/YuZhaoshu/activelab.git
+cd activelab
+git sparse-checkout set --no-cone '/*' '!/assets/media/'
+git checkout main
+```
 
 ## 更新内容和视频
 
