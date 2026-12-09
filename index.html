@@ -9,9 +9,9 @@
   <link rel="icon" href="./assets/media/activelab-mark.svg">
   <link rel="preload" href="./assets/vendor/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=7f50b092df17">
+  <link rel="stylesheet" href="./assets/site.css?v=3638d9059d33">
   <link rel="stylesheet" href="./assets/results.css?v=11c9c527de36">
-  <script type="module" src="./assets/site.js?v=2a35cfe6fcd0"></script>
+  <script type="module" src="./assets/site.js?v=00af666447cf"></script>
   <script type="module" src="./assets/reading.js?v=ae6bfca9ea13"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
@@ -50,9 +50,9 @@
         </div>
         <figure class="hero-figure">
           <div class="hero-stage" id="hero-media">
-            <img src="./assets/media/hero-laboratory.webp" alt="Three robot arms face a chemistry bench holding beakers, a pipette rack and reagent bottles." width="1180" height="907" fetchpriority="high">
+            <img src="./assets/media/hero-laboratory-ppt.webp" alt="Three robot arms face a chemistry bench holding beakers, a pipette rack and reagent bottles." width="1664" height="1279" fetchpriority="high">
           </div>
-          <figcaption id="hero-caption"><span>Three-arm laboratory workstation</span><span>Robot teleoperation</span></figcaption>
+          <figcaption id="hero-caption"><span>Three-arm laboratory workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview</a></figcaption>
         </figure>
       </div>
       <dl class="shell hero-stats">
@@ -77,19 +77,25 @@
       </div>
       <div class="dimensions">
         <article class="dimension">
-          <span class="lens-symbol lens-observe" aria-hidden="true"></span>
+          <a class="dimension-image" href="./assets/media/viewpoint-positioning.webp" target="_blank" rel="noopener" aria-label="Open the full-size viewpoint positioning image">
+            <img src="./assets/media/viewpoint-positioning.webp" width="1030" height="804" loading="lazy" alt="Viewpoint positioning at the workstation. Numbered blue and orange markers show the camera and gripper positions at two moments.">
+          </a>
           <h3>Active observation</h3>
           <p>The camera arm changes position and distance to reveal the target, track it and see around an occlusion.</p>
         </article>
         <article class="dimension">
-          <span class="lens-symbol lens-manipulate" aria-hidden="true"></span>
+          <a class="dimension-image" href="./assets/media/precision-insert.webp" target="_blank" rel="noopener" aria-label="Open the full-size precision insert image">
+            <img src="./assets/media/precision-insert.webp" width="904" height="864" loading="lazy" alt="A gripper aligns a blue-bulb pipette with an opening in the labware rack.">
+          </a>
           <h3>Fine manipulation</h3>
           <p>The grippers align a narrow tube with a rack opening, insert a tool or pour liquid between vessels.</p>
         </article>
         <article class="dimension">
-          <span class="lens-symbol lens-coordinate" aria-hidden="true"></span>
+          <a class="dimension-image" href="./assets/media/target-tracking.webp" target="_blank" rel="noopener" aria-label="Open the full-size target tracking image">
+            <img src="./assets/media/target-tracking.webp" width="1030" height="804" loading="lazy" alt="The camera arm and gripper move together as the robot tracks the interaction with a vessel.">
+          </a>
           <h3>Active hand–eye coordination</h3>
-          <p>During insertion, the camera follows the tube tip while the gripper adjusts its path toward the opening.</p>
+          <p>As a gripper moves its target across the bench, the camera arm tracks the interaction to keep the next contact point in view.</p>
         </article>
       </div>
       <details class="figure-disclosure">
@@ -357,8 +363,24 @@
     </details>
   </div>
 </section>
-    <section class="shell chapter" id="citation" hidden aria-labelledby="citation-title">
-      <h2 id="citation-title">BibTeX</h2><pre id="bibtex"></pre>
+    <section class="citation-band" id="citation" aria-labelledby="citation-title">
+      <div class="shell citation-layout">
+        <div>
+          <h2 id="citation-title">BibTeX</h2>
+          <p>Cite the ActiveLab project website.</p>
+        </div>
+        <div class="citation-entry">
+          <pre id="bibtex">@misc{activelab,
+  title = {{ActiveLab}: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories},
+  howpublished = {Project website},
+  url = {https://yuzhaoshu.github.io/activelab/}
+}</pre>
+          <div class="citation-tools">
+            <button type="button" class="control" id="copy-citation" hidden>Copy BibTeX</button>
+            <span id="citation-feedback" role="status"></span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner">

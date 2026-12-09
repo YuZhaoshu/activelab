@@ -269,7 +269,22 @@ for (const link of document.querySelectorAll("[data-example]")) {
 }
 renderTaskGallery(get("task-gallery"), project.taskDemos || {});
 
-if (project.bibtex.trim()) {
-  get("bibtex").textContent = project.bibtex;
-  get("citation").hidden = false;
-}
+const citation = get("bibtex");
+if (project.bibtex.trim()) citation.textContent = project.bibtex.trim();
+
+const copyCitation = get("copy-citation");
+const citationFeedback = get("citation-feedback");
+copyCitation.hidden = false;
+copyCitation.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    citationFeedback.textContent = "Copied to clipboard.";
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(citation);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    citationFeedback.textContent = "Citation selected. Use your device’s copy command.";
+  }
+});
