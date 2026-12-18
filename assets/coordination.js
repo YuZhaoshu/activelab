@@ -1,4 +1,4 @@
-import { demoIndex } from "./demo-index.js?v=03d4162eb5f9";
+import { demoIndex } from "./demo-index.js?v=cfa767473882";
 import { button, element } from "./ui.js?v=c2b703d71cf3";
 
 function clock(seconds, precise = false) {

@@ -1,4 +1,4 @@
-import { demoIndex } from "./demo-index.js?v=03d4162eb5f9";
+import { demoIndex } from "./demo-index.js?v=cfa767473882";
 import { catalog } from "./tasks.js?v=f6a1914b9fc8";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 

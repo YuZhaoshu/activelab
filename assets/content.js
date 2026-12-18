@@ -7,20 +7,20 @@ export const project = {
   hero: {
     task: "hand-off-a-test-tube-and-place-it-in-another-rack",
     title: "Test tube transfer",
-    description: "The camera follows a test tube from the right rack through a handoff between grippers to the left rack.",
+    description: "The camera follows a test tube from the left rack through a handoff between grippers to the right rack.",
     tracks: [
       { arm: "Camera arm", cues: [
-        [0, 5.5, "Locate", "Turn toward the test tube in the right rack"],
-        [5.5, 15, "Follow", "Follow the lifted tube and hold the handoff in view"],
-        [15, 24.4, "Reframe", "Move the view to the receiving rack"],
+        [0, 5.6, "Locate", "Turn toward the test tube in the left rack"],
+        [5.6, 13.7, "Follow", "Follow the lifted tube and hold the handoff in view"],
+        [13.7, 23.8, "Reframe", "Move the view to the receiving rack on the right"],
       ] },
       { arm: "Left arm", cues: [
-        [7.6, 14.8, "Receive", "Reach for the tube and take it from the right gripper"],
-        [14.8, 23, "Insert", "Carry the tube to the left rack and insert it"],
+        [1, 5.6, "Grasp", "Close the left gripper around the tube"],
+        [5.6, 13.3, "Pass", "Lift the tube and release it into the right gripper"],
       ] },
       { arm: "Right arm", cues: [
-        [1, 5.5, "Grasp", "Close the right gripper around the tube"],
-        [5.5, 14.8, "Pass", "Lift the tube and release it into the left gripper"],
+        [8.9, 13.3, "Take", "Reach for the tube and take it from the left gripper"],
+        [13.3, 21.9, "Insert", "Carry the tube to the right rack and insert it"],
       ] },
     ],
   },

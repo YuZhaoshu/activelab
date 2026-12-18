@@ -1,7 +1,7 @@
-import { project } from "./content.js?v=7bf3f91044e9";
-import { renderTaskGallery } from "./task-gallery.js?v=8867ac06d8d2";
+import { project } from "./content.js?v=c9ceab78e440";
+import { renderTaskGallery } from "./task-gallery.js?v=4515b2cb6011";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
-import { setupCoordination } from "./coordination.js?v=d902a9523e2b";
+import { setupCoordination } from "./coordination.js?v=f9944b573722";
 
 const get = (id) => document.getElementById(id);
 
