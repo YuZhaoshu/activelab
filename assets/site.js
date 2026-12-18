@@ -1,6 +1,7 @@
-import { project } from "./content.js?v=5d0727f34de5";
+import { project } from "./content.js?v=7bf3f91044e9";
 import { renderTaskGallery } from "./task-gallery.js?v=8867ac06d8d2";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
+import { setupCoordination } from "./coordination.js?v=d902a9523e2b";
 
 const get = (id) => document.getElementById(id);
 
@@ -32,12 +33,14 @@ function renderHero() {
 
   const labelToggle = get("label-toggle");
   if (hero?.src) {
+    get("hero-heading").textContent = "Project overview";
     get("hero-media").replaceChildren(media(hero, "ActiveLab overview video", "metadata").wrapper);
     get("hero-caption").textContent = hero.caption || "";
     get("hero-caption").hidden = !hero.caption;
   } else {
+    if (hero?.task) setupCoordination(hero);
     const labels = get("arm-labels");
-    labelToggle.hidden = false;
+    if (!hero?.task) labelToggle.hidden = false;
     labelToggle.addEventListener("click", () => {
       const visible = labelToggle.getAttribute("aria-pressed") !== "true";
       labelToggle.setAttribute("aria-pressed", String(visible));

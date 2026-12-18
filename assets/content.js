@@ -3,7 +3,27 @@ export const project = {
   authors: [],
   affiliations: [],
   links: [],
-  hero: null,
+  // Approximate viewing cues in seconds from the published PiperX recording.
+  hero: {
+    task: "hand-off-a-test-tube-and-place-it-in-another-rack",
+    title: "Test tube transfer",
+    description: "The camera follows a test tube from the right rack through a handoff between grippers to the left rack.",
+    tracks: [
+      { arm: "Camera arm", cues: [
+        [0, 5.5, "Locate", "Turn toward the test tube in the right rack"],
+        [5.5, 15, "Follow", "Follow the lifted tube and hold the handoff in view"],
+        [15, 24.4, "Reframe", "Move the view to the receiving rack"],
+      ] },
+      { arm: "Left arm", cues: [
+        [7.6, 14.8, "Receive", "Reach for the tube and take it from the right gripper"],
+        [14.8, 23, "Insert", "Carry the tube to the left rack and insert it"],
+      ] },
+      { arm: "Right arm", cues: [
+        [1, 5.5, "Grasp", "Close the right gripper around the tube"],
+        [5.5, 14.8, "Pass", "Lift the tube and release it into the left gripper"],
+      ] },
+    ],
+  },
   overview: null,
   taskDemos: {
     "pass-the-beaker-from-one-gripper-to-the-other": {

@@ -10,9 +10,9 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=97fa3f4234df">
+  <link rel="stylesheet" href="./assets/site.css?v=2651ab29ec6b">
   <link rel="stylesheet" href="./assets/results.css?v=b55e778d95f6">
-  <script type="module" src="./assets/site.js?v=e1e01301c403"></script>
+  <script type="module" src="./assets/site.js?v=b6c250dc50dc"></script>
   <script type="module" src="./assets/reading.js?v=a7e33620d9c8"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
@@ -61,32 +61,62 @@
         </div>
         <figure class="hero-figure">
           <div class="figure-bar">
-            <span class="panel-label">Laboratory setup</span>
+            <span class="panel-label" id="hero-heading">Laboratory setup</span>
+            <button type="button" class="view-switch" id="view-switch" aria-controls="hero-media coordination" hidden>
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>
+              <span>Setup</span>
+            </button>
             <button type="button" class="label-toggle" id="label-toggle" aria-pressed="true" aria-controls="arm-labels" hidden>Labels</button>
           </div>
-          <div class="hero-stage" id="hero-media">
-            <img src="./assets/media/hero-laboratory-ppt.webp" alt="One arm holds a camera above two grippers at a chemistry bench with beakers, a pipette rack and reagent bottles." width="1664" height="1279" fetchpriority="high">
-            <svg id="arm-labels" viewBox="0 0 1664 1279" aria-hidden="true">
-              <g class="leaders">
-                <path d="M366 191H765L823 133H1015"/>
-                <path d="M324 642H630L716 556H810M630 642L756 768H889"/>
-              </g>
-              <g class="points">
-                <circle cx="1015" cy="133" r="13"/>
-                <circle cx="810" cy="556" r="13"/>
-                <circle cx="889" cy="768" r="13"/>
-              </g>
-              <g class="arm-tag">
-                <rect x="48" y="150" width="338" height="82" rx="4"/>
-                <text x="75" y="206">Camera arm</text>
-              </g>
-              <g class="arm-tag">
-                <rect x="48" y="601" width="286" height="82" rx="4"/>
-                <text x="75" y="657">Grippers</text>
-              </g>
-            </svg>
+          <div class="hero-views">
+            <div class="coordination" id="coordination" hidden>
+              <div class="camera-views">
+                <video id="coordination-video" muted loop playsinline preload="none" width="720" height="360" aria-describedby="coordination-description"></video>
+                <div class="camera-labels" aria-hidden="true">
+                  <span><b>Camera arm</b></span><span><b>Left wrist</b></span><span><b>Right wrist</b></span>
+                </div>
+              </div>
+              <p class="visually-hidden" id="coordination-description">The camera arm’s view is on the left. The left wrist view is at the upper right and the right wrist view is below it. Select an action in any of the three rows to jump to that moment.</p>
+              <div class="motion-guide" role="group" aria-label="Playback guide by arm">
+                <div class="playback">
+                  <button id="hero-play" type="button" aria-controls="coordination-video" aria-label="Play demonstration">
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                      <path class="play-symbol" d="M3 1v14l11-7z"/>
+                      <path class="pause-symbol" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+                    </svg>
+                  </button>
+                  <span id="hero-time"></span>
+                </div>
+                <div class="motion-axis">
+                  <input type="range" id="hero-seek" aria-label="Seek demonstration" min="0" max="100" step="0.1" value="0" disabled>
+                </div>
+                <div class="motion-rows" id="motion-rows"></div>
+              </div>
+            </div>
+            <div class="hero-stage" id="hero-media">
+              <img src="./assets/media/hero-laboratory-ppt.webp" alt="One arm holds a camera above two grippers at a chemistry bench with beakers, a pipette rack and reagent bottles." width="1664" height="1279" loading="lazy">
+              <svg id="arm-labels" viewBox="0 0 1664 1279" aria-hidden="true">
+                <g class="leaders">
+                  <path d="M366 191H765L823 133H1015"/>
+                  <path d="M324 642H630L716 556H810M630 642L756 768H889"/>
+                </g>
+                <g class="points">
+                  <circle cx="1015" cy="133" r="13"/>
+                  <circle cx="810" cy="556" r="13"/>
+                  <circle cx="889" cy="768" r="13"/>
+                </g>
+                <g class="arm-tag">
+                  <rect x="48" y="150" width="338" height="82" rx="4"/>
+                  <text x="75" y="206">Camera arm</text>
+                </g>
+                <g class="arm-tag">
+                  <rect x="48" y="601" width="286" height="82" rx="4"/>
+                  <text x="75" y="657">Grippers</text>
+                </g>
+              </svg>
+            </div>
           </div>
-          <figcaption id="hero-caption"><span>Three-arm workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption id="hero-caption"><span id="hero-subject">Three-arm workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
     </section>
