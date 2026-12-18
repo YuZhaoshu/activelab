@@ -7,6 +7,29 @@ const sections = [...header.querySelectorAll(".nav-links a")].map((link) => ({
   section: document.getElementById(link.hash.slice(1)),
 }));
 
+const menuButton = header.querySelector(".menu-button");
+const menu = header.querySelector(".nav-links");
+
+function showMenu(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menu.classList.toggle("is-open", open);
+}
+
+menuButton.hidden = false;
+menuButton.addEventListener("click", () => showMenu(!menu.classList.contains("is-open")));
+document.addEventListener("click", (event) => {
+  if (!menuButton.contains(event.target)) showMenu(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (!header.contains(event.target)) showMenu(false);
+});
+header.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    showMenu(false);
+    menuButton.focus();
+  }
+});
+
 // Use the same scroll position for the reading indicator and the active chapter.
 let currentLink;
 let frame = 0;
@@ -25,6 +48,7 @@ function updateNavigation() {
       activeLink = link;
     }
   }
+  header.classList.toggle("scrolled", window.scrollY > 24);
   progress.style.setProperty("--read", Math.min(1, Math.max(0, fraction)));
   if (activeLink !== currentLink) {
     currentLink?.removeAttribute("aria-current");

@@ -1,5 +1,5 @@
 import { project } from "./content.js?v=5d0727f34de5";
-import { renderTaskGallery } from "./task-gallery.js?v=eb9382591842";
+import { renderTaskGallery } from "./task-gallery.js?v=8867ac06d8d2";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 const get = (id) => document.getElementById(id);
@@ -30,10 +30,19 @@ function renderHero() {
     }
   }
 
+  const labelToggle = get("label-toggle");
   if (hero?.src) {
     get("hero-media").replaceChildren(media(hero, "ActiveLab overview video", "metadata").wrapper);
     get("hero-caption").textContent = hero.caption || "";
     get("hero-caption").hidden = !hero.caption;
+  } else {
+    const labels = get("arm-labels");
+    labelToggle.hidden = false;
+    labelToggle.addEventListener("click", () => {
+      const visible = labelToggle.getAttribute("aria-pressed") !== "true";
+      labelToggle.setAttribute("aria-pressed", String(visible));
+      labels.toggleAttribute("hidden", !visible);
+    });
   }
 }
 

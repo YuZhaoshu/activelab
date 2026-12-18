@@ -7,28 +7,33 @@
   <meta name="theme-color" content="#193a28">
   <link rel="canonical" href="https://yuzhaoshu.github.io/activelab/">
   <link rel="icon" href="./assets/media/activelab-mark.svg">
-  <link rel="preload" href="./assets/vendor/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=39d6a590f673">
-  <link rel="stylesheet" href="./assets/results.css?v=11c9c527de36">
-  <script type="module" src="./assets/site.js?v=00af666447cf"></script>
-  <script type="module" src="./assets/reading.js?v=ae6bfca9ea13"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=97fa3f4234df">
+  <link rel="stylesheet" href="./assets/results.css?v=b55e778d95f6">
+  <script type="module" src="./assets/site.js?v=e1e01301c403"></script>
+  <script type="module" src="./assets/reading.js?v=a7e33620d9c8"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="shell nav" aria-label="Main navigation">
+    <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top"><img src="./assets/media/activelab-mark.svg" width="36" height="36" alt="">ActiveLab</a>
-      <div class="nav-links">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <div class="nav-links" id="sections">
         <a href="#benchmark">Benchmark</a>
         <a href="#tasks">Tasks</a>
         <a href="#dataset">Dataset</a>
         <a href="#method">Method</a>
         <a href="#evaluation">Results</a>
+        <a href="#citation">Cite</a>
       </div>
-      <a class="repo-link" href="https://github.com/YuZhaoshu/activelab">Website source</a>
+      <a class="repo-link" href="https://github.com/YuZhaoshu/activelab" aria-label="Website source on GitHub" title="Website source on GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+      </a>
     </nav>
     <div class="reading-progress" aria-hidden="true"></div>
   </header>
@@ -37,44 +42,73 @@
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="masthead">
-          <p class="overline hero-kicker">Robotic chemistry benchmark</p>
+          <p class="hero-kicker">Benchmark · Robotic chemistry</p>
           <h1 id="hero-title">Active<span>Lab</span></h1>
-          <p class="hero-subtitle">Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</p>
-          <p class="hero-description">One arm moves the camera. Two arms handle the labware. ActiveLab studies how robots coordinate all three as the point of contact moves in and out of view.</p>
+          <p class="hero-subtitle">Benchmarking Precise Manipulation with Active Perception <span class="hero-highlight">in <strong>Real-World</strong> Laboratories</span></p>
+          <p class="hero-description">One arm moves the camera. Two arms handle the labware. ActiveLab tests how the three arms coordinate to keep the point of contact in view.</p>
           <div id="project-meta" hidden></div>
           <div class="hero-actions">
-            <a class="action primary-action" href="#tasks">Explore the tasks</a>
-            <a class="action" href="#evaluation">View results</a>
+            <a class="action" href="#tasks">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="3" width="18" height="14" rx="1"/><path d="m8 7 5 3-5 3z" fill="currentColor"/></svg>
+              Explore tasks <span class="action-tag">53</span>
+            </a>
+            <a class="action" href="#evaluation">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2v16h16M6 14v-4m5 4V4m5 10V7"/></svg>
+              View results
+            </a>
           </div>
           <div id="project-links" class="project-links" aria-label="Research resources" hidden></div>
         </div>
         <figure class="hero-figure">
-          <div class="hero-stage" id="hero-media">
-            <img src="./assets/media/hero-laboratory-ppt.webp" alt="Three robot arms face a chemistry bench holding beakers, a pipette rack and reagent bottles." width="1664" height="1279" fetchpriority="high">
+          <div class="figure-bar">
+            <span class="panel-label">Laboratory setup</span>
+            <button type="button" class="label-toggle" id="label-toggle" aria-pressed="true" aria-controls="arm-labels" hidden>Labels</button>
           </div>
-          <figcaption id="hero-caption"><span>Three-arm laboratory workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview</a></figcaption>
+          <div class="hero-stage" id="hero-media">
+            <img src="./assets/media/hero-laboratory-ppt.webp" alt="One arm holds a camera above two grippers at a chemistry bench with beakers, a pipette rack and reagent bottles." width="1664" height="1279" fetchpriority="high">
+            <svg id="arm-labels" viewBox="0 0 1664 1279" aria-hidden="true">
+              <g class="leaders">
+                <path d="M366 191H765L823 133H1015"/>
+                <path d="M324 642H630L716 556H810M630 642L756 768H889"/>
+              </g>
+              <g class="points">
+                <circle cx="1015" cy="133" r="13"/>
+                <circle cx="810" cy="556" r="13"/>
+                <circle cx="889" cy="768" r="13"/>
+              </g>
+              <g class="arm-tag">
+                <rect x="48" y="150" width="338" height="82" rx="4"/>
+                <text x="75" y="206">Camera arm</text>
+              </g>
+              <g class="arm-tag">
+                <rect x="48" y="601" width="286" height="82" rx="4"/>
+                <text x="75" y="657">Grippers</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="hero-caption"><span>Three-arm workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
-      <dl class="shell hero-stats">
+    </section>
+
+    <section class="chapter shell benchmark" id="benchmark" aria-labelledby="benchmark-title">
+      <div id="research">
+        <div class="section-heading" data-reveal>
+          <p class="section-index"><span aria-hidden="true">01</span>Benchmark</p>
+          <h2 id="benchmark-title">Seeing the point of contact</h2>
+        </div>
+        <div class="prose section-description">
+          <h3 class="minor-title">Abstract</h3>
+          <p id="abstract-summary">A transparent test tube can blend into the bench. A gripper can block the opening it needs to reach. <strong>Can a robot find a useful view before contact and keep adjusting it as an experiment unfolds?</strong> From single skills to full experiments, ActiveLab measures what the camera reveals and how reliably the grippers act.</p>
+          <div id="research-content"></div>
+        </div>
+      </div>
+      <dl class="benchmark-stats">
         <div><dt>Laboratory tasks</dt><dd>53</dd></div>
         <div><dt>Recorded trajectories</dt><dd>15,600</dd></div>
         <div><dt>Valid frames</dt><dd>5.73M</dd></div>
         <div><dt>Laboratory apparatus</dt><dd>80+</dd></div>
       </dl>
-    </section>
-
-    <section class="chapter shell benchmark" id="benchmark" aria-labelledby="benchmark-title">
-      <div id="research" class="abstract-layout">
-        <div data-reveal>
-          <p class="overline">Benchmark</p>
-          <h2 id="benchmark-title">Seeing the point of contact</h2>
-        </div>
-        <div class="prose">
-          <h3 class="minor-title">Abstract</h3>
-          <p id="abstract-summary">A transparent test tube can disappear against the bench, and a gripper can block the opening it is trying to reach. ActiveLab asks whether a robot can seek a useful view before contact and keep revising it as an experiment unfolds. The benchmark follows this problem from individual skills to complete laboratory experiments, measuring both what the camera reveals and how reliably the grippers act.</p>
-          <div id="research-content"></div>
-        </div>
-      </div>
       <div class="dimensions">
         <article class="dimension">
           <a class="dimension-image" href="./assets/media/viewpoint-positioning.webp" target="_blank" rel="noopener" aria-label="Open the full-size viewpoint positioning image">
@@ -115,9 +149,10 @@
     <section class="task-band" id="tasks" aria-labelledby="tasks-title">
       <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <div><p class="overline">Task suite</p><h2 id="tasks-title">From a single skill to a full experiment</h2></div>
-          <p class="section-description">Explore 103 demonstrations. The PiperX robot covers all 53 tasks. Handheld UMI adds a second recording for each atomic and compositional task. Select a task to watch its synchronized cameras or inspect a single view.</p>
+          <p class="section-index"><span aria-hidden="true">02</span>Task suite</p>
+          <h2 id="tasks-title">From skills to experiments</h2>
         </div>
+        <p class="section-description">Browse <strong>103 demonstrations</strong> across 53 tasks. Every task has a PiperX recording. Each atomic skill and compositional task also has a handheld UMI recording. Watch all three cameras together or inspect a single view.</p>
         <div class="suite-levels" aria-label="Browse by task level">
           <a href="#tasks" data-task-kind="atomic"><strong>40</strong> Atomic skills</a>
           <a href="#tasks" data-task-kind="composed"><strong>10</strong> Compositional tasks</a>
@@ -209,9 +244,10 @@
 
     <section class="chapter shell dataset" id="dataset" aria-labelledby="dataset-title">
       <div class="section-heading" data-reveal>
-        <div><p class="overline">Dataset</p><h2 id="dataset-title">Two ways to record the same workspace</h2></div>
-        <p class="section-description">Both collection setups synchronize a head view and two wrist views at 30 Hz. Together they yield 15,600 trajectories and 5,734,197 valid frames.</p>
+        <p class="section-index"><span aria-hidden="true">03</span>Dataset</p>
+        <h2 id="dataset-title">Recording the workspace</h2>
       </div>
+      <p class="section-description">Both collection setups synchronize a head view and two wrist views at 30 Hz. Together they yield 15,600 trajectories and 5,734,197 valid frames.</p>
       <div class="capture-pair">
         <article class="capture-card">
           <div class="capture-picture"><img loading="lazy" width="1062" height="709" src="./assets/media/capture-robot.webp" alt="The human teleoperator and the robot workstation used to collect three-arm demonstrations."></div>
@@ -236,9 +272,10 @@
     <section class="method-band" id="method" aria-labelledby="method-title">
       <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <div><p class="overline">Baseline policy</p><h2 id="method-title">ActiveLab-VLA</h2></div>
-          <p class="section-description">The camera arm steers the head view. Within that view, memory helps the policy find the region that matters for the next action.</p>
+          <p class="section-index"><span aria-hidden="true">04</span>Baseline</p>
+          <h2 id="method-title">ActiveLab-VLA</h2>
         </div>
+        <p class="section-description">The camera arm steers the head view. Within that view, memory helps the policy find the region that matters for the next action.</p>
         <div class="method-layout">
           <figure class="method-figure">
             <a class="diagram-link" href="./assets/media/activelab-vla.webp" aria-label="Open the full-size architecture and training diagram">
@@ -259,12 +296,14 @@
         </div>
       </div>
     </section>
-<section class="results-section" id="evaluation" aria-labelledby="results-title">
-  <div class="shell">
+    <section class="results-section" id="evaluation" aria-labelledby="results-title">
+  <div class="chapter shell">
     <div id="results"></div>
-    <p class="overline">Evaluation</p>
-    <h2 id="results-title" data-reveal>Results across task levels</h2>
-    <p class="results-intro">Five policies face the same real-world tasks. How does performance change as an isolated skill becomes a complete laboratory experiment?</p>
+    <div class="section-heading" data-reveal>
+      <p class="section-index"><span aria-hidden="true">05</span>Evaluation</p>
+      <h2 id="results-title">Results by task level</h2>
+    </div>
+    <p class="section-description">Five policies face the same real-world tasks. How does performance change as an isolated skill becomes a complete laboratory experiment?</p>
     <div class="results-explorer">
       <div class="results-switch" role="tablist" aria-label="Evaluation by task level" hidden>
         <button id="result-tab-atomic" type="button" role="tab" aria-controls="result-atomic">Atomic skills</button>
@@ -367,11 +406,12 @@
   </div>
 </section>
     <section class="citation-band" id="citation" aria-labelledby="citation-title">
-      <div class="shell citation-layout">
-        <div>
+      <div class="chapter shell">
+        <div class="section-heading" data-reveal>
+          <p class="section-index"><span aria-hidden="true">06</span>Citation</p>
           <h2 id="citation-title">BibTeX</h2>
-          <p>Cite the ActiveLab project website.</p>
         </div>
+        <p class="section-description">Cite the ActiveLab project website.</p>
         <div class="citation-entry">
           <pre id="bibtex">@misc{activelab,
   title = {{ActiveLab}: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories},

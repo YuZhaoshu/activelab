@@ -63,7 +63,7 @@ export function renderTaskGallery(gallery, demos) {
   const previous = get("gallery-previous");
   const next = get("gallery-next");
   const position = get("gallery-position");
-  const mobile = window.matchMedia("(max-width: 820px)");
+  const mobile = window.matchMedia("(max-width: 860px)");
   const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const withPreviews = tasks.filter((task) => task.groups.length).sort((left, right) =>
     Number(right.hasVideo) - Number(left.hasVideo) || Number(right.featured) - Number(left.featured)
