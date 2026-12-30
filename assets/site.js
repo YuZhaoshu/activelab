@@ -1,4 +1,4 @@
-import { project } from "./content.js?v=c9ceab78e440";
+import { project } from "./content.js?v=f3d58ac2db52";
 import { renderTaskGallery } from "./task-gallery.js?v=4515b2cb6011";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 import { setupCoordination } from "./coordination.js?v=f9944b573722";
@@ -6,12 +6,7 @@ import { setupCoordination } from "./coordination.js?v=f9944b573722";
 const get = (id) => document.getElementById(id);
 
 function renderHero() {
-  const { hero, authors, affiliations, links } = project;
-  const meta = get("project-meta");
-  if (authors.length) meta.append(element("p", "", authors.join(", ")));
-  if (affiliations.length) meta.append(element("p", "affiliations", affiliations.join(" · ")));
-  meta.hidden = !meta.childElementCount;
-
+  const { hero, links } = project;
   const resources = get("project-links");
   resources.replaceChildren();
   resources.hidden = !links.length;

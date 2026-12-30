@@ -10,10 +10,10 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=2651ab29ec6b">
-  <link rel="stylesheet" href="./assets/results.css?v=b55e778d95f6">
-  <script type="module" src="./assets/site.js?v=ba56ce626f61"></script>
-  <script type="module" src="./assets/reading.js?v=a7e33620d9c8"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
+  <link rel="stylesheet" href="./assets/results.css?v=057cf759abce">
+  <script type="module" src="./assets/site.js?v=aee46e20eac5"></script>
+  <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
 </head>
@@ -30,6 +30,9 @@
         <a href="#method">Method</a>
         <a href="#evaluation">Results</a>
         <a href="#citation">Cite</a>
+        <a class="challenge-link" href="./challenge.html">Challenge</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="./submit.html">Submit model</a>
       </div>
       <a class="repo-link" href="https://github.com/YuZhaoshu/activelab" aria-label="Website source on GitHub" title="Website source on GitHub">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
@@ -42,11 +45,11 @@
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="masthead">
-          <p class="hero-kicker">Benchmark · Robotic chemistry</p>
-          <h1 id="hero-title">Active<span>Lab</span></h1>
-          <p class="hero-subtitle">Benchmarking Precise Manipulation with Active Perception <span class="hero-highlight">in <strong>Real-World</strong> Laboratories</span></p>
+          <h1 id="hero-title">
+            <span class="hero-name">Active<span>Lab</span><span class="visually-hidden">:</span></span>
+            <span class="hero-subtitle">Benchmarking <span class="hero-subject">Precise Manipulation</span> <span class="hero-phrase">with Active Perception</span> <span class="hero-highlight">in <strong>Real-World</strong> Laboratories</span></span>
+          </h1>
           <p class="hero-description">One arm moves the camera. Two arms handle the labware. ActiveLab tests how the three arms coordinate to keep the point of contact in view.</p>
-          <div id="project-meta" hidden></div>
           <div class="hero-actions">
             <a class="action" href="#tasks">
               <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="3" width="18" height="14" rx="1"/><path d="m8 7 5 3-5 3z" fill="currentColor"/></svg>
@@ -119,12 +122,49 @@
           <figcaption id="hero-caption"><span id="hero-subject">Three-arm workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
+      <div class="shell" id="project-meta">
+        <p class="section-index" aria-hidden="true">Authors</p>
+        <div class="credits">
+          <ol class="authors" role="list" aria-label="Authors">
+            <li aria-describedby="co-first">Sen Wang<sup aria-hidden="true">*</sup></li>
+            <li aria-describedby="co-first">Zhaoshu Yu<sup aria-hidden="true">*</sup></li>
+            <li aria-describedby="project-leader">Xuanhan Wang<sup aria-hidden="true">†</sup></li>
+            <li>Xinning Zhang</li>
+            <li>Yuxuan Wang</li>
+            <li>Yiming Qin</li>
+            <li>Haotian Xue</li>
+            <li>Xiangxu Kong</li>
+            <li>Haohang Feng</li>
+            <li>Jiarui Liu</li>
+            <li>Libin Cao</li>
+            <li>Ruoyu Li</li>
+            <li>Zhengtian Li</li>
+            <li>Duo Peng</li>
+            <li>Peng-Fei Zhang</li>
+            <li>Ying Cheng</li>
+            <li>Lianli Gao</li>
+            <li>Pengpeng Zeng</li>
+            <li>Jingkuan Song</li>
+            <li>Heng Tao Shen</li>
+          </ol>
+          <div class="credit-notes">
+            <ul class="affiliations" role="list" aria-label="Affiliations">
+              <li><a href="https://www.tongji.edu.cn/">Tongji University</a></li>
+              <li>Koala Uran</li>
+            </ul>
+            <p class="author-roles">
+              <span id="co-first"><span aria-hidden="true">*</span> Co-first authors</span>
+              <span id="project-leader"><span aria-hidden="true">†</span> Project Leader &amp; Corresponding Author</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="chapter shell benchmark" id="benchmark" aria-labelledby="benchmark-title">
       <div id="research">
         <div class="section-heading" data-reveal>
-          <p class="section-index"><span aria-hidden="true">01</span>Benchmark</p>
+          <p class="section-index">Benchmark</p>
           <h2 id="benchmark-title">Seeing the point of contact</h2>
         </div>
         <div class="prose section-description">
@@ -179,7 +219,7 @@
     <section class="task-band" id="tasks" aria-labelledby="tasks-title">
       <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <p class="section-index"><span aria-hidden="true">02</span>Task suite</p>
+          <p class="section-index">Task suite</p>
           <h2 id="tasks-title">From skills to experiments</h2>
         </div>
         <p class="section-description">Browse <strong>103 demonstrations</strong> across 53 tasks. Every task has a PiperX recording. Each atomic skill and compositional task also has a handheld UMI recording. Watch all three cameras together or inspect a single view.</p>
@@ -274,7 +314,7 @@
 
     <section class="chapter shell dataset" id="dataset" aria-labelledby="dataset-title">
       <div class="section-heading" data-reveal>
-        <p class="section-index"><span aria-hidden="true">03</span>Dataset</p>
+        <p class="section-index">Dataset</p>
         <h2 id="dataset-title">Recording the workspace</h2>
       </div>
       <p class="section-description">Both collection setups synchronize a head view and two wrist views at 30 Hz. Together they yield 15,600 trajectories and 5,734,197 valid frames.</p>
@@ -302,7 +342,7 @@
     <section class="method-band" id="method" aria-labelledby="method-title">
       <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <p class="section-index"><span aria-hidden="true">04</span>Baseline</p>
+          <p class="section-index">Baseline</p>
           <h2 id="method-title">ActiveLab-VLA</h2>
         </div>
         <p class="section-description">The camera arm steers the head view. Within that view, memory helps the policy find the region that matters for the next action.</p>
@@ -330,7 +370,7 @@
   <div class="chapter shell">
     <div id="results"></div>
     <div class="section-heading" data-reveal>
-      <p class="section-index"><span aria-hidden="true">05</span>Evaluation</p>
+      <p class="section-index">Evaluation</p>
       <h2 id="results-title">Results by task level</h2>
     </div>
     <p class="section-description">Five policies face the same real-world tasks. How does performance change as an isolated skill becomes a complete laboratory experiment?</p>
@@ -438,12 +478,17 @@
     <section class="citation-band" id="citation" aria-labelledby="citation-title">
       <div class="chapter shell">
         <div class="section-heading" data-reveal>
-          <p class="section-index"><span aria-hidden="true">06</span>Citation</p>
+          <p class="section-index">Citation</p>
           <h2 id="citation-title">BibTeX</h2>
         </div>
         <p class="section-description">Cite the ActiveLab project website.</p>
         <div class="citation-entry">
           <pre id="bibtex">@misc{activelab,
+  author = {Sen Wang and Zhaoshu Yu and Xuanhan Wang and Xinning Zhang and
+            Yuxuan Wang and Yiming Qin and Haotian Xue and Xiangxu Kong and
+            Haohang Feng and Jiarui Liu and Libin Cao and Ruoyu Li and
+            Zhengtian Li and Duo Peng and Peng-Fei Zhang and Ying Cheng and
+            Lianli Gao and Pengpeng Zeng and Jingkuan Song and Heng Tao Shen},
   title = {{ActiveLab}: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories},
   howpublished = {Project website},
   url = {https://yuzhaoshu.github.io/activelab/}

@@ -4,12 +4,12 @@
 
 ## 网站内容
 
-- 首页按论文题名、研究问题、任务演示、数据采集、ActiveLab-VLA 和实验结果组织。论文图中的森林绿与鼠尾草绿用于正文界面，金色标出结果表中的 ActiveLab-VLA。首页工作站照片以及视角定位、精细插入、目标跟踪三个并列示例使用项目首图 PPT 的原始图像。标题和导航使用 JetBrains Mono，正文使用 Inter，图注使用 Courier Prime。三款字体和 SIL OFL 授权均在 `assets/vendor/`，由网站自行托管。首屏用 Setup 切换到三臂工作站照片，Labels 控制相机和夹爪标注，Demo 返回实拍。
+- 首页按论文题名、研究问题、任务演示、数据采集、ActiveLab-VLA 和实验结果组织。论文图中的森林绿与鼠尾草绿用于正文界面，金色标出结果表中的 ActiveLab-VLA。首页工作站照片以及视角定位、精细插入、目标跟踪三个并列示例使用项目首图 PPT 的原始图像。项目名和章节标题使用 JetBrains Mono，导航和正文使用 Inter，部分数据标注使用 Courier Prime。三款字体和 SIL OFL 授权均在 `assets/vendor/`，由网站自行托管。首屏用 Setup 切换到三臂工作站照片，Labels 控制相机和夹爪标注，Demo 返回实拍。
 - 全文口径为 53 项任务和 15,600 条轨迹。真机遥操作有 5,600 条，手持 UMI 有 10,000 条。模型使用头部主动相机与左右腕共三路视图。
 - 演示目录含 40 项原子技能、10 项组合任务与 3 项长程实验。每个有采集记录的任务与本体组合各选一条示范，共 53 条 PiperX 和 50 条 UMI。长程实验展示真机记录。原子技能样例选自 Clean 条件，结果区同时报告 Clean 与 Random。
 - 结果切换显示论文 Fig. 3 的两种背景条件和 Table II 的两个任务层级均值。原子技能仅报告任务成功率。研究图与结果的具体数值分别保存在本站图片及 HTML 表格中。
 
-页尾 BibTeX 使用全文题名与项目主页 URL。正式作者、论文链接和发表信息确定后，可在 `assets/content.js` 的 `bibtex` 配置和 `index.html` 的静态引用中同步更新。
+首页作者和单位直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列，单位统一列在名单下方。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注项目负责人兼通讯作者 Xuanhan Wang。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
 
 ## 本地预览
 
@@ -30,15 +30,24 @@ git sparse-checkout set --no-cone '/*' '!/assets/media/'
 git checkout main
 ```
 
+## Challenge 与榜单
+
+- [Challenge](https://yuzhaoshu.github.io/activelab/challenge.html) 展示 8 项原子技能、5 项组合技能和 3 项长程实验的 PiperX 示范、建议时限、参赛和评测规则。每题 10 轮，共 160 轮。使用 `challenge.html?task=T8#tasks` 直达组合题，`?task=L-T1#tasks` 直达长程题。原子任务按评测台编号，组合任务按 RSS 论文编号。
+  修改赛题时运行 `python3 scripts/sync-challenge.py /path/to/protocol.json` 从内部协议生成仅含公开字段的 `assets/pilot.js`，加 `--check` 可校验一致性。随后用 `python3 scripts/refresh-assets.py` 刷新引用。无需复制内部协议和视频到网站。
+- [RSS 论文榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html) 默认展示五个模型，按 Clean TSR 降序排列。可切换排序指标，展开模型查看 8 类原子技能、10 项组合任务和 3 项长程实验。数据在 `assets/paper-results.js`，对应 RSS Stage 1 稿第 4 页 Fig. 3 的绘图数据和 Table II。保留原稿均值和精度，各层级单列，任务编号按论文定义。
+- [Challenge 榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html?board=challenge) 目前显示 Coming Soon。待有通过审核的真机评测结果后，再接入新协议的公开成绩导出，保留长程实验单列。两个榜单由 `assets/leaderboard.js` 按网址选择。首页保留论文结果摘要。
+- [Submit model](https://yuzhaoshu.github.io/activelab/submit.html) 暂时显示 Coming Soon，页面不加载表单。正式开放前需接入提交渠道。
+- 三个页面共用 `assets/site.css`、`assets/challenge.css` 和 `assets/reading.js`。正式开放比赛前需确认最终规则、申请渠道和成绩来源。预览阶段保留页面的 `noindex` 声明。
+
 ## 更新内容和视频
 
 | 文件 | 维护内容 |
 | --- | --- |
-| `index.html` | 首页、论文图和图注、数据集、模型、训练和实验结果表。 |
+| `index.html` | 首页署名与单位、论文图和图注、数据集、模型、训练和实验结果表。 |
 | `assets/site.css`、`assets/results.css` | 版式、字体、颜色、响应式布局和交互状态。 |
 | `assets/tasks.js` | 53 个任务标题、任务族与层级。任务 ID 来自标题，修改前核对已有深链。 |
 | `assets/demo-index.js` | 网站任务 ID 对应的真机与 UMI 样例文件名。每一行是一项任务，最后一列可选。 |
-| `assets/content.js` | 作者、机构、已公开资源、首页视频、任务静帧、实验步骤、配对视频与可选 BibTeX。 |
+| `assets/content.js` | 已公开资源、首页视频、任务静帧、实验步骤、配对视频与可选 BibTeX。 |
 | `assets/media/` | 论文图、示范静帧和本地视频。在 HTML 与数据配置中使用以 `./assets/` 开头的相对路径。 |
 
 ### 首屏实拍与动作导览

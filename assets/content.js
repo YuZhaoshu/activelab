@@ -1,7 +1,5 @@
 // Replace null and empty arrays with approved project content. See README.md.
 export const project = {
-  authors: [],
-  affiliations: [],
   links: [],
   // Approximate viewing cues in seconds from the published PiperX recording.
   hero: {

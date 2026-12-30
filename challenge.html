@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 16 ActiveLab tasks with robot demonstrations, proposed time limits and rules for 160 trials on a three-arm PiperX robot.">
+  <meta name="theme-color" content="#193a28">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/media/activelab-mark.svg">
+  <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
+  <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
+  <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
+  <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
+  <script type="module" src="./assets/challenge.js?v=163e61e2296b"></script>
+  <title>Challenge · ActiveLab</title>
+</head>
+<body id="top" class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" width="36" height="36" alt="">ActiveLab</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <div class="nav-links" id="sections">
+        <a href="./#benchmark">Benchmark</a>
+        <a href="./#tasks">Tasks</a>
+        <a href="./#dataset">Dataset</a>
+        <a href="./#method">Method</a>
+        <a href="./#evaluation">Results</a>
+        <a href="./#citation">Cite</a>
+        <a class="challenge-link" href="./challenge.html" aria-current="page">Challenge</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="./submit.html">Submit model</a>
+      </div>
+      <a class="repo-link" href="https://github.com/YuZhaoshu/activelab" aria-label="Website source on GitHub" title="Website source on GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+      </a>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-section pilot-hero" aria-labelledby="page-title">
+      <div class="shell hero">
+        <div class="masthead">
+          <h1 id="page-title">Challenge</h1>
+          <p class="hero-subtitle">One policy for <strong>16 laboratory tasks</strong></p>
+          <p class="hero-description">Can your policy keep a test tube in view as it changes hands? We run one checkpoint on our three-arm PiperX robot for 160 trials, from single grasps to complete experiments.</p>
+          <div class="hero-actions">
+            <a class="action" href="#tasks">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="3" width="18" height="14" rx="1"/><path d="m8 7 5 3-5 3z" fill="currentColor"/></svg>
+              Explore tasks <span class="action-tag">16</span>
+            </a>
+            <a class="action" href="#rules">How to enter <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="pilot-status"><strong>Preview</strong> · Submissions coming soon</p>
+        </div>
+        <figure class="hero-figure">
+          <div class="figure-bar">
+            <span class="panel-label">PiperX workstation</span>
+            <button type="button" class="label-toggle" id="label-toggle" aria-pressed="true" aria-controls="arm-labels" hidden>Labels</button>
+          </div>
+          <div class="hero-stage" id="hero-media">
+            <img src="./assets/media/hero-laboratory-ppt.webp" alt="One arm holds a camera above two grippers at a chemistry bench with beakers, a pipette rack and reagent bottles." width="1664" height="1279" fetchpriority="high">
+            <svg id="arm-labels" viewBox="0 0 1664 1279" aria-hidden="true">
+              <g class="leaders">
+                <path d="M366 191H765L823 133H1015"/>
+                <path d="M324 642H630L716 556H810M630 642L756 768H889"/>
+              </g>
+              <g class="points">
+                <circle cx="1015" cy="133" r="13"/>
+                <circle cx="810" cy="556" r="13"/>
+                <circle cx="889" cy="768" r="13"/>
+              </g>
+              <g class="arm-tag">
+                <rect x="48" y="150" width="338" height="82" rx="4"/>
+                <text x="75" y="206">Camera arm</text>
+              </g>
+              <g class="arm-tag">
+                <rect x="48" y="601" width="286" height="82" rx="4"/>
+                <text x="75" y="657">Grippers</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>One camera arm and two manipulation arms<a href="./#benchmark">Benchmark <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell chapter pilot-tasks" id="tasks" aria-labelledby="tasks-title">
+      <div class="section-heading" data-reveal>
+        <p class="section-index">Task suite</p>
+        <h2 id="tasks-title">What the robot must do</h2>
+      </div>
+      <p class="section-description">Explore 8 atomic skills, 5 compositional tasks and 3 long-horizon experiments. The videos show human-operated demonstrations with the active camera on the left and wrist views on the right. Time limits are provisional.</p>
+      <noscript><p>Enable JavaScript to select a task or <a href="./#tasks">visit the full demonstration gallery</a>.</p></noscript>
+      <div id="pilot-gallery" hidden>
+        <div class="pilot-menu">
+          <label class="panel-label" for="task-picker">Choose a task</label>
+          <select id="task-picker"></select>
+          <div id="task-options"></div>
+        </div>
+        <article class="gallery-viewer" id="task-viewer" aria-labelledby="task-title">
+          <div class="figure-bar">
+            <span class="panel-label" id="task-group"></span>
+            <a class="library-link" id="task-original">All camera views <span aria-hidden="true">↗</span></a>
+          </div>
+          <div id="task-recording"></div>
+          <div class="task-detail" aria-live="polite" aria-atomic="true">
+            <h3 id="task-title"></h3>
+            <p id="task-goal"></p>
+            <div id="trial-info">
+              <span>Proposed limit <strong id="task-limit"></strong></span>
+              <span id="task-trials"></span>
+            </div>
+            <div id="stage-credit" hidden></div>
+          </div>
+          <div class="gallery-pagination">
+            <button type="button" class="control" id="task-previous"><span aria-hidden="true">←</span> Previous</button>
+            <span id="task-position"></span>
+            <button type="button" class="control" id="task-next">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+      <details class="figure-disclosure">
+        <summary>How did we estimate the time limits?</summary>
+        <p>We used 1,900 demonstrations across the 16 tasks. For each task, we doubled the 95th percentile of its demonstration times and rounded up to the next 15 seconds. We’ll verify the limits and publish detailed success criteria for each task before the challenge opens.</p>
+        <p>The clock starts when the policy receives its first observation and stops when the task ends. It includes inference and movement. Setup, warm-up and scene resets take place outside the timed trial.</p>
+      </details>
+    </section>
+    <section class="shell chapter pilot-rules" id="rules" aria-labelledby="rules-title">
+      <div class="section-heading" data-reveal>
+        <p class="section-index">Entry guide</p>
+        <h2 id="rules-title">How to enter</h2>
+      </div>
+      <p class="section-description">Your team prepares the policy. We host it and operate the robot in our lab. We’ll publish the dates, training split, offline checker and compute limits before submissions open.</p>
+      <ol class="pilot-protocol" role="list">
+        <li>
+          <h3>Train one policy</h3>
+          <p>Train from scratch or declare a public base model and version. Fine-tune only on the designated data. Use one checkpoint for all 16 tasks.</p>
+        </li>
+        <li>
+          <h3>Test it offline</h3>
+          <p>Package your inference code and dependencies in a Docker image. Run the official checker on public samples with your final weights and configuration.</p>
+        </li>
+        <li>
+          <h3>Submit privately</h3>
+          <p>Send the same image, checkpoint and configuration with the report and checksums. Lock one version once it passes our checks on hidden samples.</p>
+        </li>
+        <li>
+          <h3>Review results</h3>
+          <p>We run your policy on PiperX and record all 160 trials. Check your scores against the recordings and flag any disputed trials within 72 hours.</p>
+        </li>
+      </ol>
+      <details class="figure-disclosure">
+        <summary>What will the offline checker test?</summary>
+        <p>The policy must start without internet access or a training directory. It receives a task instruction, three RGB camera views and a 20-dimensional robot state. It must reset between trials and return a sequence of 20-dimensional actions.</p>
+        <p>The checker will validate action shapes, finite values, joint and gripper limits, and changes between steps. After warm-up it will measure latency and peak GPU memory over at least 30 requests. Offline checks determine eligibility only.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>How will we handle your model?</summary>
+        <p>Include launch instructions, a dependency list, license information and all runtime assets, such as normalization statistics and tokenizer files. We’ll run your image in isolation with read-only model files. Your team can correct a failed package during the revision period. Once you lock a version, the weights stay fixed for all tasks.</p>
+        <p>We keep weights and images private. Only the organizers control the robot. The policy may use observations from the current trial but must clear its memory before the next one.</p>
+      </details>
+      <div class="hero-actions">
+        <a class="action" href="./submit.html">Submission status <span aria-hidden="true">↗</span></a>
+        <a class="library-link" href="#scoring">Evaluation rules <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="shell chapter pilot-scoring" id="scoring" aria-labelledby="scoring-title">
+      <div class="section-heading" data-reveal>
+        <p class="section-index">Evaluation</p>
+        <h2 id="scoring-title">How rankings work</h2>
+      </div>
+      <p class="section-description">Each team gets the same hidden layouts, computing resources and control settings. We record every attempt, including failures, interrupted trials and reruns. Reviewers score the recordings without seeing team names.</p>
+      <div class="pilot-score-grid">
+        <div>
+          <h3>Task success rate (TSR)</h3>
+          <p>Divide the number of fully successful trials by 160. Each task carries equal weight. A policy needs 10 valid trials per task, all with verified recordings, to qualify for ranking.</p>
+          <h3>Breaking a tie</h3>
+          <p>For equal TSR, we compare mean atomic task progress (ATP) across the 50 compositional trials. Each stage earns the weight shown with its demo. If ATP also ties, the policies share a rank.</p>
+        </div>
+        <figure class="method-figure">
+          <div class="figure-bar"><span class="panel-label">160 trials per policy</span></div>
+          <div class="trial-breakdown">
+            <div class="trial-bar" aria-hidden="true"><span>80</span><span>50</span><span>30</span></div>
+            <dl>
+              <div><dt>Atomic skills</dt><dd>8 × 10 trials</dd></div>
+              <div><dt>Compositional tasks</dt><dd>5 × 10 trials</dd></div>
+              <div><dt>Long-horizon experiments</dt><dd>3 × 10 trials</dd></div>
+            </dl>
+          </div>
+          <figcaption>Each atomic skill has 5 trials with a clean background and 5 with a randomized background.</figcaption>
+        </figure>
+      </div>
+      <details class="figure-disclosure">
+        <summary>How does partial progress count?</summary>
+        <p>In <a href="./challenge.html?task=T8#tasks">T8</a>, picking up the test tube earns 30% and handing it off adds 30%. If the robot misses the rack, that trial earns 60% progress but counts as a failure for TSR. Only completing all three stages earns a success.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>When does a trial count as a failure?</summary>
+        <p>An unfinished task, a timeout or a policy crash counts as a failure. A safety stop caused by the policy also counts as a failure after review. These trials count toward the 10 and do not get a retry.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>What if the equipment or recording fails?</summary>
+        <p>We pause scoring until we identify the cause. If equipment, setup or recording problems invalidate an attempt, we keep its record and repeat only that trial with the same model version and layout. The new recording links back to the original attempt.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>Does moving the camera earn points?</summary>
+        <p>We report the active perception score (APS) and manipulation reliability score (MRS) separately to explain how a policy uses its view and handles labware. Neither affects rank.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>Can teams review or appeal a score?</summary>
+        <p>Each team receives its trial scores and access to its recordings. You have 72 hours from receipt to appeal a decision using the trial ID. We resolve appeals before publishing the Challenge leaderboard. Public release of recordings requires separate consent.</p>
+      </details>
+      <div class="hero-actions">
+        <a class="action" href="./leaderboard.html?board=challenge">Challenge leaderboard <span aria-hidden="true">↗</span></a>
+        <a class="library-link" href="./leaderboard.html">RSS paper results <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" alt="" width="36" height="36">ActiveLab</a>
+    <a class="back-link" href="#top">Back to top</a>
+  </div></footer>
+</body>
+</html>

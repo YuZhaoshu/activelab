@@ -2,7 +2,7 @@ import Lenis from "./vendor/lenis.js?v=90ca0b12b3d3";
 
 const header = document.querySelector(".site-header");
 const progress = header.querySelector(".reading-progress");
-const sections = [...header.querySelectorAll(".nav-links a")].map((link) => ({
+const sections = [...header.querySelectorAll('.nav-links a[href^="#"]')].map((link) => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
 }));
@@ -44,7 +44,7 @@ function updateNavigation() {
   let activeLink;
 
   for (const { link, section } of sections) {
-    if (!section.hidden && (atEnd || section.getBoundingClientRect().top <= chapterLine)) {
+    if (section && !section.hidden && (atEnd || section.getBoundingClientRect().top <= chapterLine)) {
       activeLink = link;
     }
   }

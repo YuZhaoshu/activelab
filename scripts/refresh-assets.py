@@ -28,4 +28,5 @@ def refresh(path):
 
 
 if __name__ == "__main__":
-    refresh(ROOT / "index.html")
+    for page in sorted(ROOT.glob("*.html")):
+        refresh(page)

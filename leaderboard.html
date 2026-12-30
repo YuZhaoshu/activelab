@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the five policies evaluated in the ActiveLab RSS paper or browse the separate Challenge leaderboard.">
+  <meta name="theme-color" content="#193a28">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/media/activelab-mark.svg">
+  <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
+  <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
+  <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
+  <link rel="stylesheet" href="./assets/leaderboard.css?v=45d9a0c186b3">
+  <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
+  <script type="module" src="./assets/leaderboard.js?v=0816e324d994"></script>
+  <title>Leaderboard · ActiveLab</title>
+</head>
+<body id="top" class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" width="36" height="36" alt="">ActiveLab</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <div class="nav-links" id="sections">
+        <a href="./#benchmark">Benchmark</a>
+        <a href="./#tasks">Tasks</a>
+        <a href="./#dataset">Dataset</a>
+        <a href="./#method">Method</a>
+        <a href="./#evaluation">Results</a>
+        <a href="./#citation">Cite</a>
+        <a class="challenge-link" href="./challenge.html">Challenge</a>
+        <a href="./leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="./submit.html">Submit model</a>
+      </div>
+      <a class="repo-link" href="https://github.com/YuZhaoshu/activelab" aria-label="Website source on GitHub" title="Website source on GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+      </a>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-section pilot-title" aria-labelledby="page-title">
+      <div class="shell">
+        <div>
+          <h1 id="page-title">Leaderboard</h1>
+          <p class="hero-description" id="board-intro">Rank five policies by a metric, then expand a model to see its results by skill family and task.</p>
+        </div>
+        <nav class="board-nav" aria-label="Choose a leaderboard">
+          <a href="./leaderboard.html" id="paper-link">RSS paper</a>
+          <a href="./leaderboard.html?board=challenge" id="pilot-link">Challenge</a>
+        </nav>
+      </div>
+    </section>
+    <noscript><p class="shell">Enable JavaScript to explore both leaderboards or <a href="./#evaluation">read the paper results</a>.</p></noscript>
+    <section class="shell pilot-board" id="rss-board" aria-label="RSS paper results" hidden>
+      <div class="board-sheet">
+        <div class="board-tools">
+          <p class="panel-label" id="paper-note">RSS paper · Stage 1 <span>5 models · 53 tasks</span></p>
+          <label for="paper-sort">Rank by <select id="paper-sort"></select></label>
+        </div>
+        <table id="paper-table" aria-describedby="paper-note paper-protocol">
+          <caption class="visually-hidden">Mean scores by evaluation level. Select a model to show its breakdown.</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Rank</th>
+              <th scope="col" rowspan="2">Model</th>
+              <th scope="colgroup" colspan="2">Atomic <span>40</span></th>
+              <th scope="colgroup" colspan="4">Compositional <span>10</span></th>
+              <th scope="colgroup" colspan="4">Long-horizon <span>3</span></th>
+            </tr>
+            <tr></tr>
+          </thead>
+        </table>
+        <p class="visually-hidden" role="status" id="paper-update"></p>
+        <p class="board-foot" id="paper-protocol">Figure 3 and Table II · 20 trials per task and condition. Rank follows the selected metric. The paper reports each level separately.</p>
+      </div>
+      <div class="board-key" id="paper-metrics">
+        <h2 class="minor-title">Reading the scores</h2>
+        <dl>
+          <div>
+            <dt>TSR · Task success rate</dt>
+            <dd>The share of trials completed successfully. Clean and Random report mean TSR across 40 atomic tasks under two background conditions.</dd>
+          </div>
+          <div>
+            <dt>ATP · Atomic task progress</dt>
+            <dd>Weighted credit for completed stages. A model can receive partial credit for handing off a test tube even if it misses the rack.</dd>
+          </div>
+          <div>
+            <dt>APS · Active perception score</dt>
+            <dd>How well the camera finds a useful viewpoint, adjusts distance, tracks the interaction and avoids occlusion.</dd>
+          </div>
+          <div>
+            <dt>MRS · Manipulation reliability score</dt>
+            <dd>Credit for avoiding wrong targets, misaligned grasps, abnormal collisions and labware slipping out of the gripper.</dd>
+          </div>
+        </dl>
+        <p>Atomic tasks use TSR alone. The 10 compositional tasks and 3 long-horizon experiments use all four metrics. <a href="./#evaluation">See the benchmark results <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+    <section class="shell pilot-board" id="challenge-board" aria-label="Challenge rankings" hidden>
+      <div class="board-sheet challenge-pending" id="challenge-pending">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 5h28M10 43h28M13 5v5c0 8 8 10 8 14s-8 6-8 14v5m22-38v5c0 8-8 10-8 14s8 6 8 14v5"/>
+          <path d="M17 12h14l-7 8zM16 40l8-7 8 7z" fill="var(--gold)" stroke="none"/>
+          <path d="M24 26v2"/>
+        </svg>
+        <h2>Coming Soon</h2>
+        <p>We’ll publish rankings here once we test the first submissions on our robot.</p>
+      </div>
+      <div class="board-sheet" id="challenge-results" hidden>
+        <div class="board-tools">
+          <p class="panel-label" id="board-note">Challenge results</p>
+          <label for="board-sort" hidden>Sort by <select id="board-sort"></select></label>
+        </div>
+        <table id="board-table" aria-describedby="board-note" hidden>
+          <caption class="visually-hidden">Challenge results on 16 ActiveLab tasks. Use Tasks to see individual trial counts.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model</th>
+              <th scope="col"><span class="visually-hidden">Task breakdown</span></th>
+            </tr>
+          </thead>
+        </table>
+        <p id="board-update" role="status" class="visually-hidden"></p>
+        <p class="board-foot">Each policy completes 160 valid trials. Rank follows overall TSR, with ATP breaking ties. Sorting changes the display order only.</p>
+      </div>
+
+      <div class="challenge-links">
+        <a href="./challenge.html#rules">Challenge rules <span aria-hidden="true">↗</span></a>
+        <a class="action" href="./submit.html">Model submissions <span aria-hidden="true">→</span></a>
+      </div>
+      <details class="board-key figure-disclosure" id="metrics">
+        <summary>How scoring works</summary>
+        <dl>
+          <div>
+            <dt>TSR · Task success rate</dt>
+            <dd>Overall TSR is the number of successful trials divided by 160. Each of the 8 atomic skills has 5 clean and 5 randomized trials. Each of the 5 compositional tasks and 3 long-horizon experiments has 10 trials.</dd>
+          </div>
+          <div>
+            <dt>ATP · Atomic task progress</dt>
+            <dd>Each completed stage earns partial credit. For the test tube transfer, picking up the tube earns 30%, handing it off adds 30%, and placing it in the rack adds 40%.</dd>
+          </div>
+          <div>
+            <dt>APS · Active perception score</dt>
+            <dd>Reviewers check whether the camera arm finds a useful viewpoint, adjusts its distance, tracks the interaction and avoids occlusion.</dd>
+          </div>
+          <div>
+            <dt>MRS · Manipulation reliability score</dt>
+            <dd>Each trial earns one point for each incident avoided. Reviewers check for wrong targets, positioning errors, abnormal collisions and slips.</dd>
+          </div>
+        </dl>
+        <p>Only the 50 compositional trials count toward the ATP tiebreaker. If ATP also ties, the policies share a rank. APS and MRS do not affect rank.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" alt="" width="36" height="36">ActiveLab</a>
+    <a class="back-link" href="#top">Back to top</a>
+  </div></footer>
+</body>
+</html>
