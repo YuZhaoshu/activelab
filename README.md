@@ -17,7 +17,6 @@
 
 - [同济大学](https://www.tongji.edu.cn/images/ylogo.svg)
 - [电子科技大学](https://www.uestc.edu.cn/dfiles/12894/logo.png)
-- [上海创智学院](https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo.svg)
 - [成都考拉悠然科技有限公司参展资料](https://www.agicexpo.com/ExhibitorView-6409)（[原图](https://s1.iotexpo.com.cn/IOTE/CoLogo/SZ202508/9073B7D0BDEF08D9.png)）
 
 ## 本地预览
