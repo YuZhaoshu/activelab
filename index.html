@@ -133,7 +133,12 @@
         </div>
         <div class="prose section-description">
           <h3 class="minor-title">Abstract</h3>
-          <p id="abstract-summary">A transparent test tube can blend into the bench. A gripper can block the opening it needs to reach. <strong>Can a robot find a useful view before contact and keep adjusting it as an experiment unfolds?</strong> From single skills to full experiments, ActiveLab measures what the camera reveals and how reliably the grippers act.</p>
+          <div id="abstract-summary">
+            <p>Automated laboratories accelerate scientific discovery by letting robots run chemical experiments without human intervention. Yet chemical experimentation is far from a well-posed manipulation problem: transparent vessels, liquids, specular glare, and arm-induced occlusion continuously degrade what the robot observes, while the most informative viewpoint keeps changing as the procedure unfolds.</p>
+            <p>Active eye-hand coordination, the capacity to seek informative viewpoints before acting and to jointly revise viewpoints and contact points throughout an experiment, is therefore essential for robots to complete chemical experiments reliably. Existing benchmarks, however, report task success without probing how viewpoints and contact points are jointly revised, leaving this coupled capability unmeasured and thus hindering the development of autonomous laboratory robots.</p>
+            <p>To close this gap, we present ActiveLab, a benchmark that couples precise manipulation with active perception to quantify how eye-hand coordination shapes robot policy performance. The benchmark comprises 15,600 episodes organized into 53 real-world chemical tasks at three levels of increasing horizon: atomic skills, compositional tasks that chain these skills into standard chemical operations, and end-to-end long-horizon experiments.</p>
+            <p>Benchmarking state-of-the-art generalist policies on ActiveLab, we examine both where current policies fail and which design choices govern effective eye-hand coordination. Three findings emerge. First, precise manipulation in chemical experiments remains a major bottleneck for current policies. Second, directly learning active perception end-to-end yields limited gains in precise control. By contrast, object-consistent attention of the manipulation target proves substantial for eye-hand coordination. Taken together, our work offers the community a concrete route toward reliable laboratory robots.</p>
+          </div>
           <div id="research-content"></div>
         </div>
       </div>
