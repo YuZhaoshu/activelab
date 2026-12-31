@@ -36,7 +36,8 @@ git checkout main
   修改赛题时运行 `python3 scripts/sync-challenge.py /path/to/protocol.json` 从内部协议生成仅含公开字段的 `assets/pilot.js`，加 `--check` 可校验一致性。随后用 `python3 scripts/refresh-assets.py` 刷新引用。无需复制内部协议和视频到网站。
 - [RSS 论文榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html) 默认展示五个模型，按 Clean TSR 降序排列。可切换排序指标，展开模型查看 8 类原子技能、10 项组合任务和 3 项长程实验。数据在 `assets/paper-results.js`，对应 RSS Stage 1 稿第 4 页 Fig. 3 的绘图数据和 Table II。保留原稿均值和精度，各层级单列，任务编号按论文定义。
 - [Challenge 榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html?board=challenge) 目前显示 Coming Soon。待有通过审核的真机评测结果后，再接入新协议的公开成绩导出，保留长程实验单列。两个榜单由 `assets/leaderboard.js` 按网址选择。首页保留论文结果摘要。
-- [Submit model](https://yuzhaoshu.github.io/activelab/submit.html) 暂时显示 Coming Soon，页面不加载表单。正式开放前需接入提交渠道。
+- [Submit model](https://yuzhaoshu.github.io/activelab/submit.html) 展示[模型包规范](https://yuzhaoshu.github.io/activelab/submit.html#package)和[离线自测示例](https://yuzhaoshu.github.io/activelab/submit.html#quickstart)。正式收件仍为 Coming Soon，网页不接收权重。
+- [Participant SDK v1.1 源码](https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0) · [完整 ZIP](https://github.com/YuZhaoshu/activelab/archive/refs/tags/participant-sdk-v1.1.0.zip) · [提交规范](https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md)。发布在独立的 `participant-sdk` 分支，官网固定链接到 `participant-sdk-v1.1.0` 标签。更新时核验参赛者文件清单、样本和校验值，使用新标签并同步更新两个页面。
 - 三个页面共用 `assets/site.css`、`assets/challenge.css` 和 `assets/reading.js`。正式开放比赛前需确认最终规则、申请渠道和成绩来源。预览阶段保留页面的 `noindex` 声明。
 
 ## 更新内容和视频

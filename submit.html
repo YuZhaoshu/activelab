@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Model submissions for the ActiveLab Challenge are coming soon.">
+  <meta name="description" content="Download the ActiveLab Participant SDK, test a policy on 16 public tasks and prepare your model archive and recheck receipt. Submissions are coming soon.">
   <meta name="theme-color" content="#193a28">
   <meta name="robots" content="noindex">
   <link rel="icon" href="./assets/media/activelab-mark.svg">
@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
   <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
   <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
+  <link rel="stylesheet" href="./assets/participant.css?v=97f2c8b9e3aa">
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
-  <title>Submit a model · ActiveLab</title>
+  <title>Submit a model · Participant SDK · ActiveLab</title>
 </head>
 <body id="top" class="subpage submission-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,28 +41,111 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero-section pilot-title" aria-labelledby="page-title">
-      <div class="shell">
-        <div>
+    <section class="hero-section participant-hero" id="submission" aria-labelledby="page-title">
+      <div class="shell hero">
+        <div class="masthead">
+          <p class="entry-status"><span aria-hidden="true"></span> Submissions · Coming Soon</p>
           <h1 id="page-title">Submit a model</h1>
-          <p class="hero-description">We’ll evaluate one checkpoint per team across 16 tasks on our three-arm PiperX workstation.</p>
+          <p class="hero-description">Prepare one checkpoint for all 16 tasks. The Participant SDK lets you test your policy offline and verify the exact files you’ll send us.</p>
+          <div class="hero-actions">
+            <a class="action" href="https://github.com/YuZhaoshu/activelab/archive/refs/tags/participant-sdk-v1.1.0.zip">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+              Download SDK v1.1 <span class="action-tag">ZIP</span>
+            </a>
+            <a class="action" href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0">Code on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="pilot-status">Linux x86_64 · 16 public tasks · No robot required</p>
         </div>
-        <a class="action" href="./challenge.html#rules">Challenge rules <span aria-hidden="true">→</span></a>
+        <div class="handoff">
+          <h2 class="panel-label">Files to submit <span>02</span></h2>
+          <dl>
+            <div>
+              <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg><code>TEAM01-v1.tar</code></dt>
+              <dd>Your checkpoint, inference code, runtime and initial self-check report.</dd>
+            </div>
+            <div>
+              <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 14l3 3 5-6"/></svg><code>recheck.json</code></dt>
+              <dd>A separate receipt for the extracted archive. Repacking the tar invalidates this receipt.</dd>
+            </div>
+          </dl>
+          <div class="handoff-links">
+            <a class="library-link" href="#package">Package requirements <span aria-hidden="true">↓</span></a>
+            <a class="library-link" href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md">Full specification <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="shell pilot-board" id="submission" aria-labelledby="submission-status">
-      <div class="board-sheet challenge-pending">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 5h28M10 43h28M13 5v5c0 8 8 10 8 14s-8 6-8 14v5m22-38v5c0 8-8 10-8 14s8 6 8 14v5"/>
-          <path d="M17 12h14l-7 8zM16 40l8-7 8 7z" fill="var(--gold)" stroke="none"/>
-          <path d="M24 26v2"/>
-        </svg>
-        <h2 id="submission-status">Coming Soon</h2>
-        <p>The submission form will be available here when the challenge opens.</p>
+
+    <section class="shell chapter" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="section-heading">
+        <p class="section-index">Quick start</p>
+        <h2 id="quickstart-title">Run the offline check</h2>
       </div>
-      <div class="challenge-links">
-        <a href="./leaderboard.html?board=challenge#metrics">How scoring works <span aria-hidden="true">↗</span></a>
-        <a class="action" href="./challenge.html#tasks">Explore tasks <span aria-hidden="true">→</span></a>
+      <p class="section-description">Unzip the SDK and open a terminal in the folder containing <code>doctor.py</code>. The CPU example repeats the measured state to verify your setup. It cannot be submitted.</p>
+      <div class="participant-content">
+        <p class="sdk-environment"><strong>Host requirements</strong> Python 3.10+, NumPy, Pillow, libseccomp.so.2 and Landlock ABI 3 or later on Linux x86_64.</p>
+        <pre tabindex="0" aria-label="Check the SDK installation and run the example"><code>sha256sum -c SHA256SUMS --quiet
+python3 -B doctor.py
+python3 -B selfcheck.py --model example --all --out runs/example</code></pre>
+        <p class="check-output">Expected result <code>SMOKE_OK 48/48</code> · Three recorded requests per task</p>
+      </div>
+      <details class="figure-disclosure">
+        <summary>How do I test my own checkpoint?</summary>
+        <p>Adapt the <a href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0/starter">policy template</a> and <a href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0#test-your-model">collect your files</a> under <code>my/</code>. Replace the team ID, version and model name below. Run each command from the SDK root with a fresh output path.</p>
+        <pre tabindex="0" aria-label="Debug, self-check and package your own model"><code>python3 -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
+  --weights my/weights --policy my/policy.py --src my/src \
+  --python-prefix my/python --out work/package
+python3 -B doctor.py --model work/package
+python3 -B debug.py --model work/package --task 019 --request 2 --out runs/debug
+python3 -B selfcheck.py --model work/package --all --out runs/check
+python3 -B pack.py --model work/package --report runs/check/report.json --out delivery/TEAM01-v1.tar</code></pre>
+        <p>To use a GPU, add <code>--gpu "$GPU_UUID"</code> to doctor, debug, selfcheck and pack. Use the full UUID from <code>nvidia-smi -L</code>. The packer automatically extracts the tar, restarts inference and replays all 48 requests. Find the matching receipt in <code>delivery/TEAM01-v1.recheck/recheck.json</code>.</p>
+      </details>
+    </section>
+
+    <section class="shell chapter" id="package" aria-labelledby="package-title">
+      <div class="section-heading">
+        <p class="section-index">Specification</p>
+        <h2 id="package-title">Package requirements</h2>
+      </div>
+      <p class="section-description">Create one uncompressed tar with the SDK. Include every dependency needed to run your model offline. The lab provides the host, GPU driver and evaluation runner.</p>
+      <div class="participant-content package-layout">
+        <figure>
+          <figcaption class="panel-label">Inside TEAM01-v1.tar</figcaption>
+          <pre><code>package/
+├── manifest.json
+├── policy.py
+├── weights/
+└── runtime/
+    ├── python/
+    └── src/
+selfcheck.json</code></pre>
+        </figure>
+        <dl class="package-terms">
+          <div><dt>Manifest and entry point</dt><dd>The SDK records your team ID, model version and task order. Expose <code>make_policy(weights, runtime)</code> in <code>policy.py</code>.</dd></div>
+          <div><dt>Checkpoint and assets</dt><dd>Include weights, configs, normalization statistics and tokenizers. Remove training data, credentials and links to external files.</dd></div>
+          <div><dt>Portable runtime</dt><dd>Include a relocatable CPython 3.10–3.13 installation, NumPy, framework libraries and inference source. A regular venv, a Docker image or a dependency list alone won’t run.</dd></div>
+        </dl>
+      </div>
+      <details class="figure-disclosure">
+        <summary>Policy inputs and outputs</summary>
+        <p>Implement <code>reset(episode_id, seed)</code> and <code>predict(obs)</code>. Clear memory between trials. Each request contains an English instruction, a 20-dimensional state and three RGB streams with previous and current frames, each shaped <code>[2, 480, 640, 3]</code>.</p>
+        <p>Return a finite NumPy <code>float32[15, 20]</code> array of absolute targets. Each row follows the state order of left arm (6), left gripper (1), right arm (6), right gripper (1) and camera arm (6). Use radians and gripper values from 0 to 1.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>File limits and runtime environment</summary>
+        <p>Allow up to 64 GiB of contents, 65 GiB per archive, 250,000 entries and 16 MiB per report. Only regular files and directories are accepted. Preserve executable permissions and reserve space for the model directory, the tar and its extracted copy.</p>
+        <p>The current offline host uses Ubuntu 22.04, glibc 2.35 and a single RTX 4090 with driver 580.196.07. Final competition quotas will be announced before entries open. Inference must run without internet access, package installation or the original training directory.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>What happens after the checks?</summary>
+        <p><strong>SMOKE_OK</strong> means all 48 requests passed. <strong>REVIEW</strong> allows submission for inspection when the gap between a measured joint angle and its first target exceeds 20° and every other check passes. <strong>REJECTED</strong> requires a fix and a fresh check. We reject invalid outputs, out-of-range joints and jumps above 5° between consecutive targets in a prediction block.</p>
+        <p>When private submissions open, send the original tar and its matching <code>recheck.json</code>. Keep the local <code>.tar.json</code> and debug logs on your machine. Never post weights to GitHub. We verify the archive and repeat the public and held-out checks before any robot trial. Offline results do not count toward your score.</p>
+      </details>
+      <div class="hero-actions">
+        <a class="action" href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md">Full specification <span aria-hidden="true">↗</span></a>
+        <a class="library-link" href="./challenge.html#rules">Challenge rules <span aria-hidden="true">→</span></a>
+        <a class="library-link" href="./leaderboard.html?board=challenge#metrics">How scoring works <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>

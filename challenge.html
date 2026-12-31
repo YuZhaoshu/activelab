@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore 16 ActiveLab tasks with robot demonstrations, proposed time limits and rules for 160 trials on a three-arm PiperX robot.">
+  <meta name="description" content="Explore 16 tasks on a three-arm PiperX robot, download the Participant SDK and check your model package before submissions open.">
   <meta name="theme-color" content="#193a28">
   <meta name="robots" content="noindex">
   <link rel="icon" href="./assets/media/activelab-mark.svg">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
   <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
   <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
+  <link rel="stylesheet" href="./assets/participant.css?v=97f2c8b9e3aa">
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/challenge.js?v=163e61e2296b"></script>
   <title>Challenge · ActiveLab</title>
@@ -54,7 +55,7 @@
             </a>
             <a class="action" href="#rules">How to enter <span aria-hidden="true">→</span></a>
           </div>
-          <p class="pilot-status"><strong>Preview</strong> · Submissions coming soon</p>
+          <p class="pilot-status"><a href="./submit.html"><strong>Participant SDK v1.1</strong> &amp; package guide</a> · Submissions coming soon</p>
         </div>
         <figure class="hero-figure">
           <div class="figure-bar">
@@ -133,37 +134,54 @@
         <p class="section-index">Entry guide</p>
         <h2 id="rules-title">How to enter</h2>
       </div>
-      <p class="section-description">Your team prepares the policy. We host it and operate the robot in our lab. We’ll publish the dates, training split, offline checker and compute limits before submissions open.</p>
+      <p class="section-description">Test one checkpoint across all 16 tasks with the Participant SDK. We’ll announce the training split, compute limits and submission dates before entries open.</p>
+      <div class="hero-actions entry-resources">
+        <a class="action" href="https://github.com/YuZhaoshu/activelab/archive/refs/tags/participant-sdk-v1.1.0.zip">
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          Download SDK v1.1 <span class="action-tag">ZIP</span>
+        </a>
+        <a class="library-link" href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0">Code on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="library-link" href="./submit.html#package">Package requirements <span aria-hidden="true">→</span></a>
+      </div>
       <ol class="pilot-protocol" role="list">
         <li>
-          <h3>Train one policy</h3>
-          <p>Train from scratch or declare a public base model and version. Fine-tune only on the designated data. Use one checkpoint for all 16 tasks.</p>
+          <h3>Adapt your policy</h3>
+          <p>Bundle your checkpoint, inference code and portable Python runtime. Use the SDK template to implement reset and prediction.</p>
         </li>
         <li>
-          <h3>Test it offline</h3>
-          <p>Package your inference code and dependencies in a Docker image. Run the official checker on public samples with your final weights and configuration.</p>
+          <h3>Test offline</h3>
+          <p>Replay 48 public requests. The packer then extracts your archive into a clean directory and runs the same checks again.</p>
         </li>
         <li>
           <h3>Submit privately</h3>
-          <p>Send the same image, checkpoint and configuration with the report and checksums. Lock one version once it passes our checks on hidden samples.</p>
+          <p>Once entries open, send the original <code>.tar</code> and its <code>recheck.json</code> receipt. We’ll repeat the checks on public and held-out samples.</p>
         </li>
         <li>
           <h3>Review results</h3>
-          <p>We run your policy on PiperX and record all 160 trials. Check your scores against the recordings and flag any disputed trials within 72 hours.</p>
+          <p>After approval, we run the fixed checkpoint on PiperX and record 160 trials. Review the scores and flag disputed trials within 72 hours of receipt.</p>
         </li>
       </ol>
       <details class="figure-disclosure">
-        <summary>What will the offline checker test?</summary>
-        <p>The policy must start without internet access or a training directory. It receives a task instruction, three RGB camera views and a 20-dimensional robot state. It must reset between trials and return a sequence of 20-dimensional actions.</p>
-        <p>The checker will validate action shapes, finite values, joint and gripper limits, and changes between steps. After warm-up it will measure latency and peak GPU memory over at least 30 requests. Offline checks determine eligibility only.</p>
+        <summary>Which models and training data can I use?</summary>
+        <p>Train from scratch or declare your public base model and version. Fine-tune only on the designated data. Use one checkpoint for all 16 tasks.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>What goes in the model package?</summary>
+        <p>The tar contains the model manifest, policy entry point, checkpoint and all offline dependencies, plus the first self-check report. Send the second receipt alongside the tar. The organizers won’t install packages or fetch missing weights.</p>
+        <p><a href="./submit.html#package">See the directory layout</a> or read the <a href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md">full submission specification on GitHub</a>.</p>
+      </details>
+      <details class="figure-disclosure">
+        <summary>What does the offline checker test?</summary>
+        <p>It checks startup without internet access, reset behavior, inference time and action limits. Your policy receives three RGB views, a task instruction and a 20-dimensional state. It returns 15 steps of 20 absolute targets.</p>
+        <p>An initial joint gap above 20° goes to human review if every other check passes. Invalid outputs and other limit violations block acceptance. Offline checks do not award points or authorize robot execution.</p>
       </details>
       <details class="figure-disclosure">
         <summary>How will we handle your model?</summary>
-        <p>Include launch instructions, a dependency list, license information and all runtime assets, such as normalization statistics and tokenizer files. We’ll run your image in isolation with read-only model files. Your team can correct a failed package during the revision period. Once you lock a version, the weights stay fixed for all tasks.</p>
-        <p>We keep weights and images private. Only the organizers control the robot. The policy may use observations from the current trial but must clear its memory before the next one.</p>
+        <p>Include launch instructions, dependencies and license information with your inference code. We keep your files private and run the model offline with read-only access to its package. Only the organizers control the robot.</p>
+        <p>You can correct failed packages during the revision period. Once you lock a version, the weights stay fixed for all tasks. Your policy must clear its memory between trials.</p>
       </details>
       <div class="hero-actions">
-        <a class="action" href="./submit.html">Submission status <span aria-hidden="true">↗</span></a>
+        <a class="action" href="./submit.html#quickstart">Run the example <span aria-hidden="true">→</span></a>
         <a class="library-link" href="#scoring">Evaluation rules <span aria-hidden="true">↓</span></a>
       </div>
     </section>

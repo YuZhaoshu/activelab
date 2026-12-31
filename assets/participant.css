@@ -1,0 +1,83 @@
+/* Entry guide and Participant SDK */
+.entry-resources .action { background: var(--forest); border-color: var(--forest); color: white; }
+.entry-resources .action:hover { background: var(--dark); border-color: var(--dark); color: white; }
+.pilot-rules code, .submission-page code { font: 550 .93em/1.6 var(--mono); overflow-wrap: anywhere; color: var(--ink); }
+.participant-hero h1 {
+  margin-top: 16px;
+  font-size: clamp(2rem, 11.5cqw, 4.1rem);
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  font-weight: 780;
+}
+.entry-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font: 700 .78rem/1.5 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.entry-status span { width: 9px; height: 9px; background: var(--gold); border-radius: 50%; border: 1px solid var(--ink); }
+.handoff, .package-layout figure {
+  min-width: 0;
+  border: var(--edge);
+  border-radius: var(--radius);
+  background: white;
+  overflow-wrap: anywhere;
+}
+.handoff { box-shadow: var(--shadow); }
+.handoff .panel-label, .package-layout figcaption {
+  padding: 14px clamp(16px, 2vw, 26px);
+  border-bottom: var(--edge);
+  background: var(--tint);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.handoff .panel-label span { margin-left: auto; color: var(--muted); }
+.handoff dl { padding-inline: clamp(16px, 2vw, 26px); }
+.handoff dl div { padding-block: 19px; }
+.handoff dl div + div { border-top: var(--edge); }
+.handoff dt { display: flex; gap: 12px; align-items: center; font-size: clamp(1.12rem,1.45vw,1.3rem); }
+.handoff dt code { font-weight: 700; }
+.handoff dt svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: var(--leaf); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
+.handoff dd, .package-terms dd { font-size: .98rem; color: var(--muted); line-height: 1.55; }
+.handoff dd { margin: 4px 0 0 34px; }
+.handoff-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 13px clamp(16px, 2vw, 26px);
+  border-top: var(--edge);
+}
+.participant-content { margin: 26px 0 32px var(--indent); }
+.sdk-environment, .check-output { color: var(--muted); font-size: .95rem; text-wrap: pretty; }
+.sdk-environment strong { color: var(--ink); margin-right: .45em; }
+.submission-page pre {
+  margin: 16px 0;
+  padding: clamp(16px, 2vw, 26px);
+  color: white;
+  background: var(--dark);
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 clamp(.8rem,1.1vw,.95rem)/1.85 var(--mono);
+}
+.submission-page pre code { font: inherit; color: inherit; }
+.submission-page details pre { margin-top: 0; }
+.check-output code { background: var(--tint); padding: 3px 6px; font-weight: 700; }
+.package-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0,1.25fr); gap: clamp(24px, 4vw, 58px); align-items: start; }
+.package-layout pre { margin: 0; color: var(--ink); background: transparent; line-height: 1.7; }
+.package-terms dt { font-weight: 680; margin-bottom: 4px; }
+.package-terms div + div { margin-top: 18px; }
+
+@media (max-width: 860px) {
+  .package-layout { grid-template-columns: minmax(0, 1fr); }
+  .participant-hero .hero-description { max-width: 58ch; }
+  .participant-hero h1 { font-size: clamp(2rem, 12cqw, 3.6rem); }
+}
+@media (max-width: 520px) {
+  .participant-hero .hero-actions .action { width: 100%; justify-content: center; }
+  .handoff-links .library-link, .entry-resources .library-link { min-height: 36px; }
+  .handoff dd { margin-left: 0; }
+}
