@@ -9,7 +9,7 @@
 - 演示目录含 40 项原子技能、10 项组合任务与 3 项长程实验。每个有采集记录的任务与本体组合各选一条示范，共 53 条 PiperX 和 50 条 UMI。长程实验展示真机记录。原子技能样例选自 Clean 条件，结果区同时报告 Clean 与 Random。
 - 结果切换显示论文 Fig. 3 的两种背景条件和 Table II 的两个任务层级均值。原子技能仅报告任务成功率。研究图与结果的具体数值分别保存在本站图片及 HTML 表格中。
 
-首页作者和单位直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列，单位统一列在名单下方。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注项目负责人兼通讯作者 Xuanhan Wang。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
+首页作者和单位直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列，单位统一列在名单下方。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注通讯作者 Xuanhan Wang，‡ 标注项目负责人 Jingkuan Song 和 Heng Tao Shen。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
 
 ## 本地预览
 
