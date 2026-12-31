@@ -10,9 +10,9 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=bde1ece775d4">
+  <link rel="stylesheet" href="./assets/site.css?v=db3decbbe839">
   <link rel="stylesheet" href="./assets/results.css?v=057cf759abce">
-  <script type="module" src="./assets/site.js?v=aee46e20eac5"></script>
+  <script type="module" src="./assets/site.js?v=2275e2c8abf8"></script>
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
@@ -42,123 +42,91 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero-section" aria-labelledby="hero-title">
-      <div class="shell hero">
-        <div class="masthead">
-          <h1 id="hero-title">
-            <span class="hero-name">Active<span>Lab</span><span class="visually-hidden">:</span></span>
-            <span class="hero-subtitle">Benchmarking <span class="hero-subject">Precise Manipulation</span> <span class="hero-phrase">with Active Perception</span> <span class="hero-highlight">in <strong>Real-World</strong> Laboratories</span></span>
-          </h1>
-          <p class="hero-description">One arm moves the camera. Two arms handle the labware. ActiveLab tests how the three arms coordinate to keep the point of contact in view.</p>
-          <div class="hero-actions">
-            <a class="action" href="#tasks">
-              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="3" width="18" height="14" rx="1"/><path d="m8 7 5 3-5 3z" fill="currentColor"/></svg>
-              Explore tasks <span class="action-tag">53</span>
-            </a>
-            <a class="action" href="#evaluation">
-              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2v16h16M6 14v-4m5 4V4m5 10V7"/></svg>
-              View results
-            </a>
+    <section class="hero-section paper-header" aria-labelledby="hero-title">
+      <div class="shell">
+        <h1 id="hero-title">Active<span>Lab</span>: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</h1>
+        <dl id="project-meta">
+          <div>
+            <dt>Authors</dt>
+            <dd>
+              <ol class="authors" role="list" aria-label="Authors">
+                <li aria-describedby="co-first">Sen Wang<sup aria-hidden="true">*</sup></li>
+                <li aria-describedby="co-first">Zhaoshu Yu<sup aria-hidden="true">*</sup></li>
+                <li aria-describedby="corresponding-author">Xuanhan Wang<sup aria-hidden="true">†</sup></li>
+                <li>Xinning Zhang</li>
+                <li>Yuxuan Wang</li>
+                <li>Yiming Qin</li>
+                <li>Haotian Xue</li>
+                <li>Xiangxu Kong</li>
+                <li>Haohang Feng</li>
+                <li>Jiarui Liu</li>
+                <li>Libin Cao</li>
+                <li>Ruoyu Li</li>
+                <li>Zhengtian Li</li>
+                <li>Duo Peng</li>
+                <li>Peng-Fei Zhang</li>
+                <li>Ying Cheng</li>
+                <li>Lianli Gao</li>
+                <li>Pengpeng Zeng</li>
+                <li aria-describedby="project-leader">Jingkuan Song<sup aria-hidden="true">‡</sup></li>
+                <li aria-describedby="project-leader">Heng Tao Shen<sup aria-hidden="true">‡</sup></li>
+              </ol>
+              <p class="author-roles">
+                <span id="co-first"><span aria-hidden="true">*</span> Co-first authors</span>
+                <span id="corresponding-author"><span aria-hidden="true">†</span> Corresponding author</span>
+                <span id="project-leader"><span aria-hidden="true">‡</span> Project leaders</span>
+              </p>
+            </dd>
           </div>
-          <div id="project-links" class="project-links" aria-label="Research resources" hidden></div>
-        </div>
-        <figure class="hero-figure">
-          <div class="figure-bar">
-            <span class="panel-label" id="hero-heading">Laboratory setup</span>
-            <button type="button" class="view-switch" id="view-switch" aria-controls="hero-media coordination" hidden>
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>
-              <span>Setup</span>
-            </button>
-            <button type="button" class="label-toggle" id="label-toggle" aria-pressed="true" aria-controls="arm-labels" hidden>Labels</button>
+          <div>
+            <dt>Affiliations</dt>
+            <dd>
+              <ul class="affiliations" role="list" aria-label="Affiliations">
+                <li><a href="https://www.tongji.edu.cn/">Tongji University</a></li>
+                <li>Koala Uran</li>
+              </ul>
+            </dd>
           </div>
-          <div class="hero-views">
-            <div class="coordination" id="coordination" hidden>
-              <div class="camera-views">
-                <video id="coordination-video" muted loop playsinline preload="none" width="720" height="360" aria-describedby="coordination-description"></video>
-                <div class="camera-labels" aria-hidden="true">
-                  <span><b>Camera arm</b></span><span><b>Left wrist</b></span><span><b>Right wrist</b></span>
-                </div>
-              </div>
-              <p class="visually-hidden" id="coordination-description">The camera arm’s view is on the left. The left wrist view is at the upper right and the right wrist view is below it. Select an action in any of the three rows to jump to that moment.</p>
-              <div class="motion-guide" role="group" aria-label="Playback guide by arm">
-                <div class="playback">
-                  <button id="hero-play" type="button" aria-controls="coordination-video" aria-label="Play demonstration">
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                      <path class="play-symbol" d="M3 1v14l11-7z"/>
-                      <path class="pause-symbol" d="M3 2h4v12H3zm6 0h4v12H9z"/>
-                    </svg>
-                  </button>
-                  <span id="hero-time"></span>
-                </div>
-                <div class="motion-axis">
-                  <input type="range" id="hero-seek" aria-label="Seek demonstration" min="0" max="100" step="0.1" value="0" disabled>
-                </div>
-                <div class="motion-rows" id="motion-rows"></div>
-              </div>
-            </div>
-            <div class="hero-stage" id="hero-media">
-              <img src="./assets/media/hero-laboratory-ppt.webp" alt="One arm holds a camera above two grippers at a chemistry bench with beakers, a pipette rack and reagent bottles." width="1664" height="1279" loading="lazy">
-              <svg id="arm-labels" viewBox="0 0 1664 1279" aria-hidden="true">
-                <g class="leaders">
-                  <path d="M366 191H765L823 133H1015"/>
-                  <path d="M324 642H630L716 556H810M630 642L756 768H889"/>
-                </g>
-                <g class="points">
-                  <circle cx="1015" cy="133" r="13"/>
-                  <circle cx="810" cy="556" r="13"/>
-                  <circle cx="889" cy="768" r="13"/>
-                </g>
-                <g class="arm-tag">
-                  <rect x="48" y="150" width="338" height="82" rx="4"/>
-                  <text x="75" y="206">Camera arm</text>
-                </g>
-                <g class="arm-tag">
-                  <rect x="48" y="601" width="286" height="82" rx="4"/>
-                  <text x="75" y="657">Grippers</text>
-                </g>
-              </svg>
-            </div>
+          <div>
+            <dt>Resources</dt>
+            <dd class="paper-links">
+              <a href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>
+                Paper overview<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a href="#tasks">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+                Explore 53 tasks
+              </a>
+              <a href="#evaluation">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>
+                View results
+              </a>
+            </dd>
           </div>
-          <figcaption id="hero-caption"><span id="hero-subject">Three-arm workstation</span><a class="hero-overview" href="./assets/media/benchmark-overview.webp" target="_blank" rel="noopener" aria-label="Open the full-size paper overview in a new tab">Paper overview <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-      </div>
-      <div class="shell" id="project-meta">
-        <p class="section-index" aria-hidden="true">Authors</p>
-        <div class="credits">
-          <ol class="authors" role="list" aria-label="Authors">
-            <li aria-describedby="co-first">Sen Wang<sup aria-hidden="true">*</sup></li>
-            <li aria-describedby="co-first">Zhaoshu Yu<sup aria-hidden="true">*</sup></li>
-            <li aria-describedby="corresponding-author">Xuanhan Wang<sup aria-hidden="true">†</sup></li>
-            <li>Xinning Zhang</li>
-            <li>Yuxuan Wang</li>
-            <li>Yiming Qin</li>
-            <li>Haotian Xue</li>
-            <li>Xiangxu Kong</li>
-            <li>Haohang Feng</li>
-            <li>Jiarui Liu</li>
-            <li>Libin Cao</li>
-            <li>Ruoyu Li</li>
-            <li>Zhengtian Li</li>
-            <li>Duo Peng</li>
-            <li>Peng-Fei Zhang</li>
-            <li>Ying Cheng</li>
-            <li>Lianli Gao</li>
-            <li>Pengpeng Zeng</li>
-            <li aria-describedby="project-leader">Jingkuan Song<sup aria-hidden="true">‡</sup></li>
-            <li aria-describedby="project-leader">Heng Tao Shen<sup aria-hidden="true">‡</sup></li>
-          </ol>
-          <div class="credit-notes">
-            <ul class="affiliations" role="list" aria-label="Affiliations">
-              <li><a href="https://www.tongji.edu.cn/">Tongji University</a></li>
-              <li>Koala Uran</li>
-            </ul>
-            <p class="author-roles">
-              <span id="co-first"><span aria-hidden="true">*</span> Co-first authors</span>
-              <span id="corresponding-author"><span aria-hidden="true">†</span> Corresponding author</span>
-              <span id="project-leader"><span aria-hidden="true">‡</span> Project leaders</span>
-            </p>
+          <div>
+            <dt>Repository</dt>
+            <dd class="paper-links">
+              <a href="https://github.com/YuZhaoshu/activelab">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                YuZhaoshu/activelab <span class="link-context">(website)</span>
+              </a>
+              <a href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
+                Participant SDK v1.1
+              </a>
+            </dd>
           </div>
-        </div>
+          <div>
+            <dt>Leaderboard</dt>
+            <dd class="paper-links">
+              <a href="./leaderboard.html">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20v-9h6m8 3h6v6H2m6 0V5h8v15"/></svg>
+                View leaderboard
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 

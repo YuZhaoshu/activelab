@@ -1,27 +1,5 @@
 // Replace null and empty arrays with approved project content. See README.md.
 export const project = {
-  links: [],
-  // Approximate viewing cues in seconds from the published PiperX recording.
-  hero: {
-    task: "hand-off-a-test-tube-and-place-it-in-another-rack",
-    title: "Test tube transfer",
-    description: "The camera follows a test tube from the left rack through a handoff between grippers to the right rack.",
-    tracks: [
-      { arm: "Camera arm", cues: [
-        [0, 5.6, "Locate", "Turn toward the test tube in the left rack"],
-        [5.6, 13.7, "Follow", "Follow the lifted tube and hold the handoff in view"],
-        [13.7, 23.8, "Reframe", "Move the view to the receiving rack on the right"],
-      ] },
-      { arm: "Left arm", cues: [
-        [1, 5.6, "Grasp", "Close the left gripper around the tube"],
-        [5.6, 13.3, "Pass", "Lift the tube and release it into the right gripper"],
-      ] },
-      { arm: "Right arm", cues: [
-        [8.9, 13.3, "Take", "Reach for the tube and take it from the left gripper"],
-        [13.3, 21.9, "Insert", "Carry the tube to the right rack and insert it"],
-      ] },
-    ],
-  },
   overview: null,
   taskDemos: {
     "pass-the-beaker-from-one-gripper-to-the-other": {

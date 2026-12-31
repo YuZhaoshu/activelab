@@ -1,48 +1,8 @@
-import { project } from "./content.js?v=f3d58ac2db52";
+import { project } from "./content.js?v=91dea36b9c38";
 import { renderTaskGallery } from "./task-gallery.js?v=4515b2cb6011";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
-import { setupCoordination } from "./coordination.js?v=f9944b573722";
 
 const get = (id) => document.getElementById(id);
-
-function renderHero() {
-  const { hero, links } = project;
-  const resources = get("project-links");
-  resources.replaceChildren();
-  resources.hidden = !links.length;
-  for (const { label, url, purpose } of links) {
-    const accessibleLabel = purpose ? label + " (" + purpose + ")" : label;
-    if (url) {
-      const link = element("a", "resource", label);
-      link.href = url;
-      link.setAttribute("aria-label", accessibleLabel);
-      resources.append(link);
-    } else {
-      const placeholder = button(label, "resource");
-      placeholder.disabled = true;
-      placeholder.title = purpose ? purpose + " link pending" : "Link pending";
-      placeholder.setAttribute("aria-label", accessibleLabel + " — link pending");
-      resources.append(placeholder);
-    }
-  }
-
-  const labelToggle = get("label-toggle");
-  if (hero?.src) {
-    get("hero-heading").textContent = "Project overview";
-    get("hero-media").replaceChildren(media(hero, "ActiveLab overview video", "metadata").wrapper);
-    get("hero-caption").textContent = hero.caption || "";
-    get("hero-caption").hidden = !hero.caption;
-  } else {
-    if (hero?.task) setupCoordination(hero);
-    const labels = get("arm-labels");
-    if (!hero?.task) labelToggle.hidden = false;
-    labelToggle.addEventListener("click", () => {
-      const visible = labelToggle.getAttribute("aria-pressed") !== "true";
-      labelToggle.setAttribute("aria-pressed", String(visible));
-      labels.toggleAttribute("hidden", !visible);
-    });
-  }
-}
 
 function renderResearch(id, record) {
   const paragraphs = (record?.text || "").trim().split(/\n\s*\n/).filter(Boolean);
@@ -252,8 +212,6 @@ function renderRollout(target, rollout) {
   target.append(element("h4", "entry-title", rollout.title), grid);
   if (rollout.caption) target.append(element("p", "media-note", rollout.caption));
 }
-
-renderHero();
 
 get("abstract-summary").hidden = Boolean(project.overview?.text?.trim());
 renderResearch("research", project.overview);
