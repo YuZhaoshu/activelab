@@ -348,6 +348,28 @@ main > section:not(.hero-section) + section { border-top: 1px solid var(--line);
 .dimension p, .capture-copy p, .annotation-note p, .method-copy article > p { font-size: 1rem; color: var(--muted); line-height: 1.55; }
 .dimension-image { container-type: inline-size; position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--tint); cursor: zoom-in; }
 .dimension-image img { width: 100%; height: auto; aspect-ratio: 1.31; object-fit: cover; object-position: center 12%; }
+/* Focus on the tube and rack opening at (258, 614) in the 904 × 864 photograph. */
+#precise-manipulation .dimension-image { aspect-ratio: 1.31; }
+#precise-manipulation img {
+  position: absolute;
+  left: 0;
+  bottom: -10%;
+  width: 165%;
+  aspect-ratio: auto;
+}
+#precise-manipulation .dimension-image::after {
+  content: "";
+  position: absolute;
+  left: 47%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16%;
+  aspect-ratio: 1;
+  border: max(2px, .75cqw) solid #e53324;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fffe, inset 0 0 0 1px #fffe;
+  pointer-events: none;
+}
 /* Match the upper-left labels in the paper figures, in units of displayed image width. */
 .dimension-image-label {
   position: absolute;
