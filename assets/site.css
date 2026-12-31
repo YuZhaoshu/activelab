@@ -329,6 +329,12 @@ main > section:not(.hero-section) + section { border-top: 1px solid var(--line);
 .prose p + p, .prose .research-figure { margin-top: 1em; }
 .minor-title { margin-bottom: 8px; }
 .benchmark { container-type: inline-size; }
+#benchmark-overview {
+  inline-size: 100cqi;
+  margin-inline-start: calc(-1 * var(--indent));
+  margin-block: clamp(1.25rem, 3vw, 2.25rem);
+}
+#benchmark-overview figcaption { margin-top: .7rem; text-align: center; }
 .benchmark-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); padding-block: 24px; margin-block: 40px; }
 .benchmark-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-left: clamp(16px,3vw,48px); border-left: 1px solid var(--line); }
 .benchmark-stats > div:first-child { border: 0; padding-left: 0; }

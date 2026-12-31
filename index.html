@@ -10,7 +10,7 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=0cb9441d8206">
+  <link rel="stylesheet" href="./assets/site.css?v=eaa47b75751a">
   <link rel="stylesheet" href="./assets/results.css?v=057cf759abce">
   <script type="module" src="./assets/site.js?v=2275e2c8abf8"></script>
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
@@ -136,6 +136,12 @@
           <div id="abstract-summary">
             <p>Automated laboratories accelerate scientific discovery by letting robots run chemical experiments without human intervention. Yet chemical experimentation is far from a well-posed manipulation problem: transparent vessels, liquids, specular glare, and arm-induced occlusion continuously degrade what the robot observes, while the most informative viewpoint keeps changing as the procedure unfolds.</p>
             <p>Active eye-hand coordination, the capacity to seek informative viewpoints before acting and to jointly revise viewpoints and contact points throughout an experiment, is therefore essential for robots to complete chemical experiments reliably. Existing benchmarks, however, report task success without probing how viewpoints and contact points are jointly revised, leaving this coupled capability unmeasured and thus hindering the development of autonomous laboratory robots.</p>
+            <figure id="benchmark-overview">
+              <a class="diagram-link" href="./assets/media/benchmark-overview.webp" aria-label="Open full-size benchmark overview">
+                <img src="./assets/media/benchmark-overview.webp" width="2049" height="1148" loading="lazy" alt="The laboratory scenes, data collection, eight atomic skill families, task levels and evaluation metrics in ActiveLab.">
+              </a>
+              <figcaption>Laboratory settings, task design and evaluation from the paper’s overview. Select the figure to see it at full size.</figcaption>
+            </figure>
             <p>To close this gap, we present ActiveLab, a benchmark that couples precise manipulation with active perception to quantify how eye-hand coordination shapes robot policy performance. The benchmark comprises 15,600 episodes organized into 53 real-world chemical tasks at three levels of increasing horizon: atomic skills, compositional tasks that chain these skills into standard chemical operations, and end-to-end long-horizon experiments.</p>
             <p>Benchmarking state-of-the-art generalist policies on ActiveLab, we examine both where current policies fail and which design choices govern effective eye-hand coordination. Three findings emerge. First, precise manipulation in chemical experiments remains a major bottleneck for current policies. Second, directly learning active perception end-to-end yields limited gains in precise control. By contrast, object-consistent attention of the manipulation target proves substantial for eye-hand coordination. Taken together, our work offers the community a concrete route toward reliable laboratory robots.</p>
           </div>
@@ -174,15 +180,6 @@
           <p>As a gripper moves its target across the bench, the camera arm tracks the interaction to keep the next contact point in view.</p>
         </article>
       </div>
-      <details class="figure-disclosure">
-        <summary>View the benchmark overview diagram</summary>
-        <figure>
-          <a class="diagram-link" href="./assets/media/benchmark-overview.webp" aria-label="Open full-size benchmark overview">
-            <img src="./assets/media/benchmark-overview.webp" width="2049" height="1148" loading="lazy" alt="The laboratory scenes, data collection, eight atomic skill families, task levels and evaluation metrics in ActiveLab.">
-          </a>
-          <figcaption>Laboratory settings, task design and evaluation from the paper’s overview. Select the figure to see it at full size.</figcaption>
-        </figure>
-      </details>
     </section>
 
     <section class="task-band" id="tasks" aria-labelledby="tasks-title">
