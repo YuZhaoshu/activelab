@@ -61,7 +61,7 @@ git checkout main
 
 ### 首页论文信息
 
-首页通栏展示论文标题，下方依次为作者和角色、单位、研究资源、代码仓库和榜单。更新公开资源时修改 `index.html` 的 `#project-meta`，SDK 版本链接需与 Challenge 和 Submit model 页保持一致。原先的试管移架演示仍位于第 47 项任务中。
+首页通栏展示论文标题，下方依次为作者和角色、单位和 Resources。Resources 包含论文概览、Dataset、参赛 SDK 和榜单。Dataset 暂不提供下载，开放时在对应的 `<a>` 上添加 `href` 并移除 `role`、`aria-disabled` 和占位提示 `title`。更新公开资源时修改 `index.html` 的 `#project-meta`，SDK 版本链接需与 Challenge 和 Submit model 页保持一致。原先的试管移架演示仍位于第 47 项任务中。
 
 ### 每项任务的样例
 

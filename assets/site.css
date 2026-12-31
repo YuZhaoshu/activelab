@@ -235,7 +235,7 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   letter-spacing: -.012em;
   overflow-wrap: anywhere;
 }
-.paper-links a:is(:hover,:focus-visible) { color: var(--dark); text-decoration: underline; text-decoration-thickness: .1em; }
+.paper-links a[href]:is(:hover,:focus-visible) { color: var(--dark); text-decoration: underline; text-decoration-thickness: .1em; }
 .paper-links svg {
   flex: none;
   inline-size: 1.15em;
@@ -246,12 +246,13 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.link-context { color: var(--muted); font-weight: 450; }
+.paper-links a:not([href]) { color: #67746b; font-weight: 500; cursor: default; }
 @media (min-width: 861px) {
   #project-meta > div:not(:first-child) { align-items: center; }
 }
 @media (max-width: 860px) {
   #project-meta > div { grid-template-columns: 108px minmax(0,1fr); column-gap: 18px; }
+  .paper-links { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-items: center; }
   .paper-links a { min-block-size: 2.5rem; }
 }
 @media (max-width: 680px) {
@@ -265,6 +266,13 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   .affiliations { margin-block: 0; row-gap: .5rem; }
   .paper-links { gap: 0 1.15rem; font-size: .97rem; }
   .paper-links a { min-block-size: 2.75rem; }
+}
+@media (max-width: 389px) {
+  .paper-links { column-gap: .75rem; font-size: .9rem; }
+  .paper-links a { gap: .32em; }
+}
+@media (max-width: 359px) {
+  .paper-links { grid-template-columns: minmax(0, max-content); }
 }
 
 .hero-figure, .annotation-note, .method-figure, .citation-entry, .results-explorer, .gallery-viewer, .gallery-browser {
