@@ -11,6 +11,15 @@
 
 首页作者和单位直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列，单位统一列在名单下方。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注通讯作者 Xuanhan Wang，‡ 标注项目负责人 Jingkuan Song 和 Heng Tao Shen。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
 
+### 单位徽标
+
+首页使用带中英文名称的横版标识，按署名顺序链接到各单位官网。图片随网站存放在 `assets/media/affiliations/`，不依赖外部图片服务。以下为原图来源。
+
+- [同济大学](https://www.tongji.edu.cn/images/ylogo.svg)
+- [电子科技大学](https://www.uestc.edu.cn/dfiles/12894/logo.png)
+- [上海创智学院](https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo.svg)
+- [成都考拉悠然科技有限公司参展资料](https://www.agicexpo.com/ExhibitorView-6409)（[原图](https://s1.iotexpo.com.cn/IOTE/CoLogo/SZ202508/9073B7D0BDEF08D9.png)）
+
 ## 本地预览
 
 在网站仓库中运行以下命令，修改本地 HTML、CSS 或 JavaScript 后刷新浏览器即可查看效果。
