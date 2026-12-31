@@ -4,6 +4,43 @@ import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 const get = (id) => document.getElementById(id);
 
+function setupOverview(figure, gallery) {
+  const video = figure.querySelector("video");
+  const cover = figure.querySelector("button");
+  const error = figure.querySelector(".media-error");
+
+  // Native controls are the fallback when scripts or playback are unavailable.
+  function showCover() {
+    const focused = document.activeElement === video;
+    video.controls = false;
+    cover.hidden = false;
+    if (focused) cover.focus({ preventScroll: true });
+  }
+  cover.addEventListener("click", () => {
+    cover.hidden = true;
+    video.controls = true;
+    const bounds = video.getBoundingClientRect();
+    if (bounds.bottom > window.innerHeight || bounds.top < document.querySelector(".site-header").offsetHeight) {
+      video.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {
+      if (video.error) error.hidden = false;
+    });
+  });
+  video.addEventListener("ended", () => {
+    video.load();
+    showCover();
+  });
+  video.addEventListener("error", () => { error.hidden = false; });
+  video.addEventListener("playing", () => { error.hidden = true; });
+  video.addEventListener("play", () => gallery.querySelector("video")?.pause());
+  gallery.addEventListener("play", () => video.pause(), true);
+  showCover();
+}
+
+setupOverview(get("overview-video"), get("task-gallery"));
+
 function renderResearch(id, record) {
   const paragraphs = (record?.text || "").trim().split(/\n\s*\n/).filter(Boolean);
   if (!paragraphs.length && !record?.figure?.src) return;

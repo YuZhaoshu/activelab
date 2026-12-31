@@ -10,9 +10,9 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=86bc79abca19">
+  <link rel="stylesheet" href="./assets/site.css?v=95a499cedb64">
   <link rel="stylesheet" href="./assets/results.css?v=057cf759abce">
-  <script type="module" src="./assets/site.js?v=2275e2c8abf8"></script>
+  <script type="module" src="./assets/site.js?v=b25dea2fdcc3"></script>
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
@@ -122,6 +122,27 @@
             </dd>
           </div>
         </dl>
+        <figure id="overview-video" class="overview-film">
+          <div class="film-stage">
+            <video id="overview-player" controls playsinline preload="none" width="1920" height="1080"
+              poster="./assets/media/activelab-overview.webp" src="./assets/media/activelab-overview.mp4"
+              aria-label="ActiveLab video overview" aria-describedby="overview-description">
+              <a href="./assets/media/activelab-overview.mp4">Watch the ActiveLab overview (MP4)</a>
+            </video>
+            <button class="film-cover" type="button" aria-controls="overview-player" aria-label="Play the ActiveLab overview, 57 seconds" hidden>
+              <span class="film-name">Active<span>Lab</span></span>
+              <span class="film-action">
+                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="24"/>
+                  <path d="M19 15.8a1 1 0 0 1 1.5-.86l13 8.2a1 1 0 0 1 0 1.72l-13 8.2A1 1 0 0 1 19 32.2Z"/>
+                </svg>
+                <span>Watch overview</span> <time datetime="PT57S">0:57</time>
+              </span>
+            </button>
+          </div>
+          <figcaption id="overview-description" class="visually-hidden">A camera arm changes the viewpoint as two grippers handle transparent labware. The video illustrates the three task levels, data collection, evaluation metrics and ActiveLab-VLA results.</figcaption>
+          <p class="media-error" role="status" hidden>Video unavailable. <a href="./assets/media/activelab-overview.mp4">Open the MP4 directly</a>.</p>
+        </figure>
       </div>
     </section>
 
