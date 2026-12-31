@@ -1,0 +1,15 @@
+.sdk-env/
+.venv/
+__pycache__/
+*.py[cod]
+my/
+work/
+runs/
+delivery/
+package/
+*.tar
+*.tar.json
+*.recheck/
+*.ckpt
+*.safetensors
+.env

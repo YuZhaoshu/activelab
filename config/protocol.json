@@ -1,0 +1,292 @@
+{
+  "protocol": "activelab-challenge-v0.2-draft",
+  "status": "internal_draft",
+  "submissions_open": false,
+  "results_public": false,
+  "model_versions_per_team": 1,
+  "finetuning_manifest": null,
+  "trial_conditions": {
+    "atomic": {
+      "clean": 5,
+      "random": 5
+    },
+    "combination": {
+      "scheduled": 10
+    },
+    "long": {
+      "scheduled": 10
+    }
+  },
+  "evidence": {
+    "record_all_attempts": true,
+    "review_required": true,
+    "retain_void_attempts": true,
+    "retest_same_version_and_layout": true
+  },
+  "ranking": {
+    "primary": "successes_over_160",
+    "tie_break": "weighted_stage_progress_over_50_combination_trials",
+    "remaining_tie": "shared_rank",
+    "appeal_hours": 72
+  },
+  "tasks": [
+    {
+      "id": "019",
+      "group": "atomic",
+      "workbench_id": "task_019",
+      "dataset_key": "pick_up_the_beaker_from_the_middle_layer_of_the_right_shelf",
+      "gallery_slug": "pick-up-the-beaker-from-the-middle-layer-of-the-right-shelf",
+      "title": "Retrieve a beaker",
+      "title_zh": "右侧架中层取烧杯",
+      "instruction": "pick up the beaker from the middle layer of the right shelf",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "029",
+      "group": "atomic",
+      "workbench_id": "task_029",
+      "dataset_key": "place_the_evaporating_dish_from_the_top_layer_of_the_front_shelf_into_the_box",
+      "gallery_slug": "place-the-evaporating-dish-from-the-top-layer-of-the-front-shelf-into-the-box",
+      "title": "Put away an evaporating dish",
+      "title_zh": "正面架顶层取蒸发皿放入盒中",
+      "instruction": "place the evaporating dish from the top layer of the front shelf into the box",
+      "proposed_limit_s": 60,
+      "rubric": null
+    },
+    {
+      "id": "005",
+      "group": "atomic",
+      "workbench_id": "task_005",
+      "dataset_key": "insert_the_test_tube_into_the_test_tube_rack",
+      "gallery_slug": "insert-the-test-tube-into-the-test-tube-rack",
+      "title": "Insert a test tube",
+      "title_zh": "试管正向插入试管架",
+      "instruction": "insert the test tube into the test tube rack",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "011",
+      "group": "atomic",
+      "workbench_id": "task_011",
+      "dataset_key": "open_the_lid_of_the_weighing_bottle",
+      "gallery_slug": "open-the-lid-of-the-weighing-bottle",
+      "title": "Open a weighing bottle",
+      "title_zh": "打开称量瓶盖",
+      "instruction": "open the lid of the weighing bottle",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "016",
+      "group": "atomic",
+      "workbench_id": "task_016",
+      "dataset_key": "pass_the_test_tube_from_one_gripper_to_the_other",
+      "gallery_slug": "pass-the-test-tube-from-one-gripper-to-the-other",
+      "title": "Hand off a test tube",
+      "title_zh": "双臂交接试管",
+      "instruction": "pass the test tube from one gripper to the other",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "035",
+      "group": "atomic",
+      "workbench_id": "task_035",
+      "dataset_key": "pour_the_water_from_the_graduated_cylinder_into_the_beaker",
+      "gallery_slug": "pour-the-water-from-the-graduated-cylinder-into-the-beaker",
+      "title": "Pour water into a beaker",
+      "title_zh": "量筒向烧杯倒水",
+      "instruction": "pour the water from the graduated cylinder into the beaker",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "037",
+      "group": "atomic",
+      "workbench_id": "task_037",
+      "dataset_key": "scoop_NaCl_from_the_crucible_with_a_spatula",
+      "gallery_slug": "scoop-nacl-from-the-crucible-with-a-spatula",
+      "title": "Scoop sodium chloride",
+      "title_zh": "用药匙从坩埚舀取氯化钠",
+      "instruction": "scoop NaCl from the crucible with a spatula",
+      "proposed_limit_s": 45,
+      "rubric": null
+    },
+    {
+      "id": "040",
+      "group": "atomic",
+      "workbench_id": "task_040",
+      "dataset_key": "stir_the_contents_of_the_evaporating_dish_with_a_glass_rod",
+      "gallery_slug": "stir-the-contents-of-the-evaporating-dish-with-a-glass-rod",
+      "title": "Stir in an evaporating dish",
+      "title_zh": "用玻璃棒搅拌蒸发皿中的物料",
+      "instruction": "stir the contents of the evaporating dish with a glass rod",
+      "proposed_limit_s": 30,
+      "rubric": null
+    },
+    {
+      "id": "T3",
+      "group": "combination",
+      "workbench_id": "T8",
+      "dataset_key": "combination_skills_T8",
+      "gallery_slug": "return-the-beaker-and-graduated-cylinder-to-their-shelves",
+      "title": "Shelve a beaker and a graduated cylinder",
+      "title_zh": "烧杯与量筒分别放上正面架和右侧架中层",
+      "instruction": "Place the beaker from the table onto the middle layer of the front shelf, and place the graduated cylinder from the table onto the middle layer of the right shelf.",
+      "proposed_limit_s": 60,
+      "atp_stages": [
+        {
+          "name": "Place beaker",
+          "weight_pct": 50
+        },
+        {
+          "name": "Place cylinder",
+          "weight_pct": 50
+        }
+      ],
+      "rubric": null
+    },
+    {
+      "id": "T4",
+      "group": "combination",
+      "workbench_id": "T9",
+      "dataset_key": "combination_skills_T9",
+      "gallery_slug": "open-the-crucible-and-scoop-salt-with-a-spatula",
+      "title": "Open a crucible and scoop salt",
+      "title_zh": "开坩埚盖后舀取氯化钠",
+      "instruction": "Open the crucible lid and scoop NaCl from the crucible with a spatula.",
+      "proposed_limit_s": 75,
+      "atp_stages": [
+        {
+          "name": "Open crucible",
+          "weight_pct": 50
+        },
+        {
+          "name": "Scoop salt",
+          "weight_pct": 50
+        }
+      ],
+      "rubric": null
+    },
+    {
+      "id": "T7",
+      "group": "combination",
+      "workbench_id": "T5",
+      "dataset_key": "combination_skills_T5",
+      "gallery_slug": "pour-salt-into-an-evaporating-dish-and-return-the-salt-container",
+      "title": "Pour salt and put the bottle away",
+      "title_zh": "向蒸发皿倒盐后将瓶放到正面架中层",
+      "instruction": "Pick up the NaCl from the table, pour the NaCl into the evaporating dish, and then place the NaCl onto the middle layer of the front shelf.",
+      "proposed_limit_s": 75,
+      "atp_stages": [
+        {
+          "name": "Pick up bottle",
+          "weight_pct": 30
+        },
+        {
+          "name": "Pour salt",
+          "weight_pct": 40
+        },
+        {
+          "name": "Shelve bottle",
+          "weight_pct": 30
+        }
+      ],
+      "rubric": null
+    },
+    {
+      "id": "T8",
+      "group": "combination",
+      "workbench_id": "T7",
+      "dataset_key": "combination_skills_T7",
+      "gallery_slug": "hand-off-a-test-tube-and-place-it-in-another-rack",
+      "title": "Hand off and insert a test tube",
+      "title_zh": "试管交接后插入另一试管架",
+      "instruction": "Pick up a test tube, pass the test tube from one gripper to the other, and then inserts the test tube into another test tube rack",
+      "proposed_limit_s": 60,
+      "atp_stages": [
+        {
+          "name": "Pick up tube",
+          "weight_pct": 30
+        },
+        {
+          "name": "Hand off tube",
+          "weight_pct": 30
+        },
+        {
+          "name": "Insert tube",
+          "weight_pct": 40
+        }
+      ],
+      "rubric": null
+    },
+    {
+      "id": "T10",
+      "group": "combination",
+      "workbench_id": "T4",
+      "dataset_key": "combination_skills_T4",
+      "gallery_slug": "pour-from-a-graduated-cylinder-and-stir-with-a-glass-rod",
+      "title": "Pour liquid and stir",
+      "title_zh": "量筒倒液入烧杯，放回后用玻璃棒搅拌",
+      "instruction": "Use the right arm to pick up the graduated cylinder, pour the solution from the graduated cylinder into the beaker on the table, and place the graduated cylinder back on the table, then use the left arm to pick up the glass rod and stir the solution with it.",
+      "proposed_limit_s": 135,
+      "atp_stages": [
+        {
+          "name": "Pick up cylinder",
+          "weight_pct": 20
+        },
+        {
+          "name": "Pour liquid",
+          "weight_pct": 30
+        },
+        {
+          "name": "Set down cylinder",
+          "weight_pct": 20
+        },
+        {
+          "name": "Stir solution",
+          "weight_pct": 30
+        }
+      ],
+      "rubric": null
+    },
+    {
+      "id": "L-T1",
+      "group": "long",
+      "workbench_id": "L-T1",
+      "dataset_key": "long_task_L-T1",
+      "gallery_slug": "sodium-chloride-dissolution",
+      "title": "Sodium chloride dissolution",
+      "title_zh": "氯化钠溶解",
+      "instruction": "Pick up the NaCl from the electronic scale, pour the NaCl into the beaker on the table, and place the NaCl back on the electronic scale. Pick up the graduated cylinder, pour the water from the graduated cylinder into the beaker on the table, and place the graduated cylinder back on the table. Pick up a glass rod from the test tube rack and stir the solution in the beaker with the glass rod. Finally, insert the glass rod into the test tube rack.",
+      "proposed_limit_s": 195,
+      "rubric": null
+    },
+    {
+      "id": "L-T2",
+      "group": "long",
+      "workbench_id": "L-T2",
+      "dataset_key": "long_task_L-T2",
+      "gallery_slug": "calcium-carbonate-precipitation",
+      "title": "Calcium carbonate precipitation",
+      "title_zh": "碳酸钙沉淀",
+      "instruction": "Pick up the dropping pipette, draw up some sodium carbonate solution from the beaker, add the solution drop by drop to the test tube containing calcium chloride, then place the dropping pipette into the test tube rack. Pick up the test tube from the test tube rack, and shake it to observe the precipitate.",
+      "proposed_limit_s": 120,
+      "rubric": null
+    },
+    {
+      "id": "L-T3",
+      "group": "long",
+      "workbench_id": "L-T3",
+      "dataset_key": "long_task_L-T3",
+      "gallery_slug": "fuchsin-diffusion",
+      "title": "Fuchsin diffusion",
+      "title_zh": "品红扩散",
+      "instruction": "Pick up a test tube from the test tube rack, pour the water from the test tube into a beaker, and then insert the test tube into the rack. Pick up a dropping pipette from the test tube rack, draw up some fuchsin solution from the beaker, add the fuchsin solution drop by drop to the beaker containing water, and then insert the dropping pipette into the test tube rack. Observe the diffusion of the fuchsin solution.",
+      "proposed_limit_s": 195,
+      "rubric": null
+    }
+  ]
+}

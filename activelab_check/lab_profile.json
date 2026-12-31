@@ -1,0 +1,103 @@
+{
+  "id": "b-archive-m01",
+  "status": "historical_offline_only",
+  "robot_authorized": false,
+  "official": false,
+  "robot": "activelab_b",
+  "control_hz": 30,
+  "windows": [
+    15,
+    50
+  ],
+  "history_frames": 15,
+  "camera_skew_ms": 67,
+  "head_alignment_ms": 100,
+  "history_tolerance_ms": 67,
+  "gripper_tolerance": 0.03,
+  "transition_max_deg": 20,
+  "transition_step_deg": 1,
+  "joint_step_deg": 5,
+  "joint_bounds_mdeg": [
+    [
+      -150000,
+      150000
+    ],
+    [
+      0,
+      180000
+    ],
+    [
+      -170000,
+      0
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -170000,
+      170000
+    ],
+    [
+      -150000,
+      150000
+    ],
+    [
+      0,
+      180000
+    ],
+    [
+      -170000,
+      0
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -170000,
+      170000
+    ],
+    [
+      -150000,
+      150000
+    ],
+    [
+      0,
+      180000
+    ],
+    [
+      -170000,
+      0
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -89000,
+      89000
+    ],
+    [
+      -170000,
+      170000
+    ]
+  ],
+  "latency_budget_ms": null,
+  "gpu_peak_mib": null,
+  "sources": {
+    "bimanual": "script_sync_2026-11-18/B/config/local/quest_teleop.yaml",
+    "active": "script_sync_2026-11-18/B/src/lerobot_real/devices/piper/tables.py",
+    "timing_and_step": "XPolicyLab/policy/Pi05_ActiveLab/client.yml",
+    "gripper": "roll_jepa_insert_20261224/deployment/results/validation.json",
+    "alignment": "roll_jepa_insert_20261224/deployment/base/XPolicyLab/policy/ActiveLab_WAM/vla_observation.py"
+  }
+}
