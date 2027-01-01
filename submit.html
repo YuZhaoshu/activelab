@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./assets/site.css?v=eda2bc86627e">
   <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
   <link rel="stylesheet" href="./assets/participant.css?v=97f2c8b9e3aa">
+  <link rel="stylesheet" href="./assets/hf-submit.css?v=ed5af5ce0311">
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/sdk-download.js?v=015f6bf57f4c"></script>
   <title>Submit a model · Participant SDK · ActiveLab</title>
@@ -66,6 +67,7 @@
               <dd>A separate receipt for the extracted archive. Repacking the tar invalidates this receipt.</dd>
             </div>
           </dl>
+          <p class="hf-handoff"><strong>Private Hugging Face model repository</strong> When submissions open, place both files in one private repository the organizers can read. Provide the repository ID, full 40-character commit ID, both file paths and the archive’s SHA-256. Never share an access token.</p>
           <div class="handoff-links">
             <a class="library-link" href="#package">Package requirements <span aria-hidden="true">↓</span></a>
             <a class="library-link" href="#quickstart">Offline check <span aria-hidden="true">↓</span></a>
@@ -132,13 +134,13 @@ selfcheck.json</code></pre>
       </details>
       <details class="figure-disclosure">
         <summary>File limits and runtime environment</summary>
-        <p>Allow up to 64 GiB of contents, 65 GiB per archive, 250,000 entries and 16 MiB per report. Only regular files and directories are accepted. Preserve executable permissions and reserve space for the model directory, the tar and its extracted copy.</p>
-        <p>The current offline host uses Ubuntu 22.04, glibc 2.35 and a single RTX 4090 with driver 580.196.07. Final competition quotas will be announced before entries open. Inference must run without internet access, package installation or the original training directory.</p>
+        <p>The SDK accepts up to 64 GiB of files and a 65 GiB tar including headers and padding. These are maximum sizes. Include only the inference runtime and model assets you need. Each submission can contain up to 250,000 entries and each report up to 16 MiB. Only regular files and directories are accepted. Preserve executable permissions and reserve space for the model directory, the tar and its extracted copy.</p>
+        <p>The reference environment uses Ubuntu 22.04, glibc 2.35 and one RTX 4090. Final competition quotas will be announced before entries open. Inference must run without internet access, package installation or the original training directory.</p>
       </details>
       <details class="figure-disclosure">
         <summary>What happens after the checks?</summary>
         <p><strong>SMOKE_OK</strong> means all 48 requests passed. <strong>REVIEW</strong> allows submission for inspection when the gap between a measured joint angle and its first target exceeds 20° and every other check passes. <strong>REJECTED</strong> requires a fix and a fresh check. We reject invalid outputs, out-of-range joints and jumps above 5° between consecutive targets in a prediction block.</p>
-        <p>When private submissions open, send the original tar and its matching <code>recheck.json</code>. Keep the local <code>.tar.json</code> and debug logs on your machine. Keep your weights private. We verify the archive and repeat the public and held-out checks before any robot trial. Offline results do not count toward your score.</p>
+        <p>Keep the local <code>.tar.json</code> and debug logs on your machine. We verify the archive and repeat the public and held-out checks before any robot trial. Offline results do not count toward your score.</p>
       </details>
       <div class="hero-actions">
         <a class="library-link" href="./challenge.html#rules">Challenge rules <span aria-hidden="true">→</span></a>
