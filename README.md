@@ -19,6 +19,14 @@
 - [电子科技大学](https://www.uestc.edu.cn/dfiles/12894/logo.png)
 - [成都考拉悠然科技有限公司参展资料](https://www.agicexpo.com/ExhibitorView-6409)（[原图](https://s1.iotexpo.com.cn/IOTE/CoLogo/SZ202508/9073B7D0BDEF08D9.png)）
 
+## 细粒度标注展示
+
+首页 [Fine-grained Annotations](https://yuzhaoshu.github.io/activelab/#annotations) 使用两条 PiperX 实录。页面统计只含 40 项原子技能和 10 项组合任务的实际标注段，分别为 4,000 + 2,797 个技能段与 10,400 + 6,594 个操作原语。未执行的示范没有分段。长程标注仍在进行，UMI 不计入分段统计。
+
+- 试管转移取自组合任务 T8 的第 0 号轨迹。头部画面、实例掩码和运动热图来自同一轨迹的 comparison 与 foreground_overlay 视频。热图显示相机运动补偿后相邻帧三维位移的相对大小。按 tracking_complete 的标签顺序从 1 起匹配 instances.npy，在 valid.npy 为真的位置逐帧统计各实例像素数，逐项与 verification.json 的 observed_pixels、observed_frames 核对。掩码覆盖帧数单独取 segmented_frames。
+- 玻璃棒交接取自原子技能 pass_the_glass_rod_from_one_gripper_to_the_other 的第 74 号轨迹。用轨迹索引对齐头部和双腕视频。接触文字依据 contact_note 简写，开度曲线来自 observation.state 的第 6 和 13 列（从 0 计），以归一化值的千分之一存储。
+- 两条轨迹均按 30 Hz 和轨迹内从 0 开始的帧号展示。meta/sidecar.json 的首尾帧都包含在内，技能与原语名称为便于阅读做了缩写。置信度来自原语的 confidence 字段。三个视图横向合成一条视频以保持同步，封面取自对应示例的第 460 帧和第 146 帧。对外只保留播放素材和页面用到的数值，见 assets/media/annotations/ 和 assets/annotation-data.js。
+
 ## 本地预览
 
 在网站仓库中运行以下命令，修改本地 HTML、CSS 或 JavaScript 后刷新浏览器即可查看效果。

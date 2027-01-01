@@ -10,9 +10,11 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=03cf705e4923">
+  <link rel="stylesheet" href="./assets/site.css?v=a5df0ee17da6">
+  <link rel="stylesheet" href="./assets/annotations.css?v=5eb27368b701">
   <link rel="stylesheet" href="./assets/results.css?v=057cf759abce">
   <script type="module" src="./assets/site.js?v=abbf855ef78e"></script>
+  <script type="module" src="./assets/annotations.js?v=b227e0fb6706"></script>
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
   <script type="module" src="./assets/results.js?v=1259330abb69"></script>
   <title>ActiveLab: Benchmarking Precise Manipulation with Active Perception in Real-World Laboratories</title>
@@ -295,7 +297,55 @@
           </div>
         </article>
       </div>
-      <div class="annotation-note"><h3>What each annotation adds</h3><p>Subtask and action-primitive boundaries mark when each arm acts. Per-frame instance masks and 3D point tracks connect that action to the labware it moves.</p></div>
+      <section id="annotations" class="annotations" aria-labelledby="annotations-title">
+        <h3 id="annotations-title">Fine-grained Annotations</h3>
+        <p class="annotation-intro">Across 40 atomic skills and 10 compositional tasks, PiperX demonstrations contain <strong>6,797 skill segments</strong> and <strong>16,994 action primitives</strong>. Each primitive links to a skill and records its frame range, the arms involved, object rigidity and annotation confidence. Some also include contact notes. In the head view, instance masks identify individual objects and arms, while 3D point tracks describe their motion.</p>
+
+        <figure class="annotation-viewer" hidden>
+          <div class="annotation-examples" role="group" aria-label="Annotated demonstration">
+            <button type="button" data-example="tube" aria-pressed="true"><span>Compositional task</span>Test tube transfer</button>
+            <button type="button" data-example="rod" aria-pressed="false"><span>Atomic skill</span>Glass rod handoff</button>
+            <span class="annotation-meta"></span>
+          </div>
+          <p class="annotation-summary" aria-label="Episode summary"></p>
+          <div class="annotation-views" role="group" aria-label="Choose a view on narrow screens"></div>
+          <div class="annotation-film"></div>
+          <div class="annotation-key">
+            <div class="annotation-objects" role="group" aria-label="Show tracking data for an object"></div>
+            <span class="motion-key">Less motion <i></i> More</span>
+          </div>
+          <div class="annotation-controls">
+            <button type="button" class="control primary annotation-play">Play</button>
+            <button type="button" class="control annotation-back" aria-label="Previous frame" title="Previous frame">‹</button>
+            <button type="button" class="control annotation-next" aria-label="Next frame" title="Next frame">›</button>
+            <span class="annotation-clock"></span>
+            <span class="annotation-frame"></span>
+          </div>
+          <p class="annotation-loading" role="status" hidden>Loading video…</p>
+          <p class="annotation-error" role="status" hidden>Video unavailable. You can still explore the annotations below.</p>
+          <div class="annotation-timeline">
+            <label for="annotation-seek">Frame</label>
+            <input id="annotation-seek" type="range" min="0" step="1">
+            <span>Skill</span><div class="annotation-skills" role="group" aria-label="Jump to a skill"></div>
+            <span>Primitive</span><div class="annotation-actions" role="group" aria-label="Jump to an action primitive"></div>
+            <span class="annotation-metric"></span>
+            <svg class="annotation-plot" viewBox="0 0 1000 56" preserveAspectRatio="none" role="img"></svg>
+            <div class="annotation-cursor" aria-hidden="true"></div>
+          </div>
+          <div class="annotation-readout">
+            <div><span class="minor-title">Action primitive</span><strong class="annotation-action"></strong><p class="annotation-detail"></p></div>
+            <div><span class="minor-title annotation-stat"></span><strong class="annotation-value"></strong><p class="annotation-explanation"></p></div>
+          </div>
+          <figcaption class="annotation-caption"></figcaption>
+        </figure>
+        <noscript>
+          <figure>
+            <img loading="lazy" src="./assets/media/annotations/tube.webp" width="1344" height="448" alt="Test tube transfer at frame 460, showing the head camera, instance masks and relative 3D displacement.">
+            <figcaption>The masks separate the test tube, racks and robot arms. The heatmap shows relative 3D displacement between adjacent frames. <a href="./assets/media/annotations/tube.mp4">Watch the transfer</a> or <a href="./assets/media/annotations/rod.mp4">watch the glass rod handoff</a>.</figcaption>
+          </figure>
+        </noscript>
+        <p class="annotation-scope">Long-horizon experiments follow the same annotation scheme, with labeling still in progress. Handheld UMI demonstrations carry task instructions only.</p>
+      </section>
     </section>
 
     <section class="method-band" id="method" aria-labelledby="method-title">

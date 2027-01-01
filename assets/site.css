@@ -291,7 +291,7 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   .film-action span { display: none; }
 }
 
-.hero-figure, .annotation-note, .method-figure, .citation-entry, .results-explorer, .gallery-viewer, .gallery-browser {
+.hero-figure, .method-figure, .citation-entry, .results-explorer, .gallery-viewer, .gallery-browser {
   min-width: 0;
   border: var(--edge);
   border-radius: var(--radius);
@@ -361,7 +361,7 @@ main > section:not(.hero-section) + section { border-top: 1px solid var(--line);
 .dimensions, .capture-pair { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .dimension, .capture-card { min-width: 0; overflow-wrap: anywhere; }
 .dimension h3 { margin: 18px 0 8px; font-size: clamp(1.08rem,1.55vw,1.28rem); }
-.dimension p, .capture-copy p, .annotation-note p, .method-copy article > p { font-size: 1rem; color: var(--muted); line-height: 1.55; }
+.dimension p, .capture-copy p, .method-copy article > p { font-size: 1rem; color: var(--muted); line-height: 1.55; }
 .dimension-image { container-type: inline-size; position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--tint); cursor: zoom-in; }
 .dimension-image img { width: 100%; height: auto; aspect-ratio: 1.31; object-fit: cover; object-position: center 12%; }
 /* Focus on the tube and rack opening at (258, 614) in the 904 × 864 photograph. */
@@ -430,8 +430,6 @@ details[open] summary::after { content: "−"; }
 .capture-copy { padding-top: 20px; }
 .capture-copy .capture-count { font: 700 15px/1.4 var(--courier); margin-block: 8px 14px; color: var(--forest); }
 .capture-count span { margin: 0 .22em; color: var(--leaf); }
-.annotation-note { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); gap: 16px 32px; align-items: center; padding: 24px 28px; margin: 40px 0 0 var(--indent); }
-.annotation-note h3 { font-size: 1.3rem; }
 .method-layout { display: grid; grid-template-columns: minmax(0,1.23fr) minmax(0,.77fr); align-items: start; gap: clamp(24px,4vw,52px); margin-top: 44px; }
 .method-figure .diagram-link { padding: clamp(.6rem,1.8vw,1.5rem); }
 .method-copy { container-type: inline-size; overflow-wrap: anywhere; }
@@ -824,7 +822,7 @@ select {
   .benchmark-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 0; }
   .benchmark-stats > div:nth-child(3) { border: 0; padding-left: 0; }
   .benchmark-stats dt { font-size: 13px; }
-  .dimension, .capture-pair, .annotation-note, .comparison-grid, .rollout-grid, .skills-grid, .step-notes { grid-template-columns: minmax(0,1fr); }
+  .dimension, .capture-pair, .comparison-grid, .rollout-grid, .skills-grid, .step-notes { grid-template-columns: minmax(0,1fr); }
   .dimension { grid-template-rows: auto; }
   .dimension-image { grid-row: auto; }
   .dimension h3 { font-size: 1.26rem; margin-inline: 0; }
@@ -835,7 +833,6 @@ select {
   #gallery-view-options:has(button:nth-of-type(4):last-child) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   #gallery-view-options .gallery-picker-label { grid-column: 1/-1; }
   #bibtex { font-size: 13px; }
-  .annotation-note { padding: 18px; }
 }
 @container (width < 28rem) {
   .benchmark-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 0; }

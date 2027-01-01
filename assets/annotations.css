@@ -1,0 +1,218 @@
+.annotations {
+  max-width: 1104px;
+  margin: clamp(44px, 5vw, 72px) auto 0;
+  border-top: var(--edge);
+  padding-top: 36px;
+}
+.annotations h3 { font-size: clamp(1.5rem, 2.35vw, 2rem); }
+.annotation-intro { max-width: 84ch; margin: 14px 0 26px; text-wrap: pretty; }
+.annotation-scope { color: var(--muted); margin-top: 18px; font-size: .94rem; }
+.annotation-viewer {
+  --pad: clamp(14px, 2vw, 24px);
+  border-radius: var(--radius);
+  border: var(--edge);
+  background: white;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.annotation-examples, .annotation-controls, .annotation-key, .annotation-objects, .motion-key {
+  display: flex;
+  align-items: center;
+}
+.annotation-examples { border-bottom: var(--edge); }
+.annotation-examples button {
+  padding: 14px var(--pad);
+  background: none;
+  border: 0;
+  font-weight: 680;
+  font-size: 1rem;
+  text-align: start;
+}
+.annotation-examples button span, .annotation-meta, .annotation-frame, .annotation-clock,
+.annotation-timeline > :is(span,label), .annotation-viewer .minor-title {
+  font: 600 .8rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.annotation-examples button span { display: block; font-size: .71rem; margin-bottom: .15rem; text-transform: uppercase; letter-spacing: .045em; }
+.annotation-examples button[aria-pressed=true] { box-shadow: inset 0 -3px var(--leaf); background: var(--tint); }
+.annotation-examples button:first-child { border-top-left-radius: var(--radius); }
+.annotation-meta { margin-inline: auto var(--pad); font-size: .78rem; }
+.annotation-summary { padding: 13px var(--pad); text-wrap: pretty; }
+.annotation-views { display: none; }
+.annotation-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  background: var(--dark);
+  color: white;
+  aspect-ratio: 3;
+  overflow: hidden;
+}
+[data-mode=rod] .annotation-film { aspect-ratio: 4; }
+.annotation-film video { grid-area: 1 / 1 / 2 / -1; height: 100%; min-height: 0; }
+.annotation-film span {
+  grid-row: 1;
+  margin: 10px;
+  place-self: start;
+  position: relative;
+  background: #102218e8;
+  padding: 4px 9px;
+  border-radius: 3px;
+  font: 600 .78rem/1.45 var(--mono);
+}
+.annotation-film span:nth-of-type(1) { grid-column: 1; }
+.annotation-film span:nth-of-type(2) { grid-column: 2; }
+.annotation-film span:nth-of-type(3) { grid-column: 3; }
+.annotation-film::after {
+  content: "";
+  position: absolute;
+  inset: 0 33.3333%;
+  border-inline: 2px solid white;
+  pointer-events: none;
+}
+.annotation-key {
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding: 9px var(--pad);
+  flex-wrap: wrap;
+  border-bottom: var(--edge);
+}
+.annotation-objects { gap: 4px; flex-wrap: wrap; }
+.annotation-object {
+  border-radius: 5px;
+  border: 1px solid transparent;
+  padding: .4rem .55rem;
+  background: transparent;
+  font-weight: 580;
+  font-size: .82rem;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.annotation-object::before {
+  content: "";
+  width: .74rem;
+  height: .74rem;
+  background: var(--mask);
+  border-radius: 2px;
+  border: 1px solid #0003;
+}
+.annotation-object[aria-pressed=true] { background: var(--tint); border-color: var(--leaf); }
+.motion-key { gap: 7px; color: var(--muted); font-size: .78rem; font-weight: 570; }
+.motion-key i { width: clamp(68px, 8vw, 112px); height: 8px; background: linear-gradient(90deg,#030658,#036cff,#08e8ff,#03ca85,#fff02e,#f3360c); }
+.annotation-controls { gap: 7px; padding: 14px var(--pad) 4px; flex-wrap: wrap; }
+.annotation-controls .control { min-width: 40px; padding: .25rem; font: 600 1.5rem/1 var(--font-body); }
+.annotation-controls .annotation-play { min-width: 5.4rem; font: 600 .87rem/1 var(--mono); }
+.annotation-clock { margin-left: .6rem; font-variant-numeric: tabular-nums; }
+.annotation-frame { margin-left: auto; color: var(--ink); }
+.annotation-error { padding: .5rem var(--pad); color: #8c3512; }
+.annotation-timeline {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 5px 16px;
+  margin: 0 var(--pad) 18px;
+  align-items: center;
+}
+#annotation-seek { margin: 0 -8px; width: calc(100% + 16px); height: 32px; cursor: pointer; }
+.annotation-skills, .annotation-actions { display: flex; }
+.annotation-skills { grid-area: 2 / 2; }
+.annotation-actions { grid-area: 3 / 2; }
+.annotation-segment {
+  flex: var(--frames) 0 0;
+  min-width: 0;
+  min-height: 32px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px white;
+  border-radius: 4px;
+  font: 620 .83rem/1.3 var(--mono);
+  background: var(--tint);
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+.annotation-segment[aria-current] { color: white; background: var(--forest); }
+.annotation-segment:focus-visible { outline-offset: -2px; position: relative; z-index: 1; }
+.annotation-plot { width: 100%; height: 56px; background: #f6f8f4; grid-area: 4 / 2; }
+.annotation-plot path { fill: #86b68e; stroke: var(--leaf); stroke-width: 1.35; vector-effect: non-scaling-stroke; }
+[data-mode=rod] .annotation-plot path { fill: none; stroke: #176741; stroke-width: 2.5; }
+[data-mode=rod] .annotation-plot path + path { stroke: #975118; stroke-dasharray: 5 3; }
+.annotation-cursor {
+  grid-area: 2 / 2 / 5;
+  position: relative;
+  align-self: stretch;
+  width: 2px;
+  margin-left: -1px;
+  left: var(--position);
+  background: var(--gold);
+  box-shadow: 0 0 0 1px #4b390f91;
+  pointer-events: none;
+}
+.annotation-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  border-top: var(--edge);
+  padding: 16px var(--pad);
+}
+.annotation-readout > div + div { padding-left: var(--pad); border-left: var(--edge); }
+.annotation-viewer .minor-title { display: block; font-size: .74rem; margin-bottom: 4px; }
+.annotation-readout strong { font-weight: 670; font-size: 1.02rem; }
+.annotation-readout p { margin-top: 2px; font-size: .88rem; color: var(--muted); }
+.annotation-loading { padding: 0 var(--pad); font-size: .83rem; color: var(--muted); }
+.annotation-caption { border-top: var(--edge); padding: 13px var(--pad); background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); }
+@media (hover:hover) {
+  .annotation-segment:not([aria-current]):hover, .annotation-object:hover,
+  .annotation-examples button:hover { background: #dce9d7; }
+}
+/* Short primitives last less than a second. On narrow screens the numbered
+   buttons are jump links below the time-scaled rows, outside the playhead. */
+@media (max-width: 1060px) {
+  .annotation-actions { grid-area: 4 / 2; gap: 3px; }
+  .annotation-actions button { flex: 1; min-height: 40px; }
+  .annotation-plot { grid-area: 3 / 2; }
+  .annotation-metric { grid-area: 3 / 1; }
+  .annotation-cursor { grid-area: 2 / 2 / 4; }
+}
+@media (max-width: 760px) {
+  .annotation-meta { display: none; }
+  .annotation-examples { align-items: stretch; }
+  .annotation-examples button { flex: 1; font-size: .9rem; padding: 12px 9px; }
+  .annotation-examples button span { font-size: .65rem; }
+  .annotation-views { display: flex; gap: 4px; margin: 0 9px 10px; }
+  .annotation-views button { flex: 1; min-width: 0; font: 630 .79rem/1.2 var(--font-body); min-height: 44px; padding: 4px; }
+  .annotation-film { display: block; aspect-ratio: 1; }
+  [data-mode=rod] .annotation-film { aspect-ratio: 4/3; }
+  .annotation-film video { position: absolute; left: var(--offset); width: 300%; max-width: none; }
+  .annotation-film::after, .annotation-film span { display: none; }
+  .annotation-key { padding: 7px 9px 12px; }
+  .annotation-objects { row-gap: 0; }
+  .annotation-object { min-height: 40px; padding: 4px 6px; }
+  .motion-key { margin: 4px 6px 0; }
+  .annotation-controls .control { min-height: 44px; min-width: 44px; }
+  .annotation-controls .annotation-play { min-width: 4.2rem; font-size: .8rem; }
+  .annotation-clock { display: none; }
+  .annotation-timeline { grid-template-columns: minmax(0,1fr); row-gap: 4px; }
+  .annotation-timeline label { position: absolute; clip-path: inset(50%); }
+  .annotation-timeline span { margin-top: 3px; font-size: .72rem; }
+  .annotation-skills { grid-area: 3 / 1; }
+  .annotation-timeline > span:nth-of-type(1) { grid-area: 2 / 1; }
+  .annotation-timeline > span:nth-of-type(2) { grid-area: 6 / 1; }
+  .annotation-metric { grid-area: 4 / 1; }
+  .annotation-plot { grid-area: 5 / 1; }
+  .annotation-actions { grid-area: 7 / 1; }
+  .annotation-cursor { grid-area: 5 / 1; }
+  .annotation-skills { position: relative; }
+  .annotation-skills::after { content: ""; position: absolute; left: var(--position); top: 0; bottom: 0; width: 2px; background: var(--gold); pointer-events: none; }
+  .annotation-segment { min-height: 38px; font-size: .74rem; }
+  .annotation-readout { grid-template-columns: 1fr; gap: 10px; }
+  .annotation-readout > div + div { border: 0; padding: 0; }
+}
+@media (max-width: 370px) {
+  .annotation-frame { font-size: .67rem; }
+  .annotation-controls { gap: 4px; }
+  .annotation-segment { font-size: .65rem; }
+}
+@media (forced-colors: active) {
+  .annotation-segment[aria-current], .annotation-viewer button[aria-pressed=true] { border: 2px solid Highlight; }
+  .annotation-plot path { stroke: CanvasText; }
+  .annotation-cursor { background: Highlight; }
+}
