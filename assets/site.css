@@ -86,7 +86,7 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
 .nav-links a:is(:hover,[aria-current]), .back-link:hover { color: var(--dark); }
 .nav-links a:is(:hover,[aria-current])::after, .back-link:hover::after { transform: scaleX(1); }
 .reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--leaf); transform: scaleX(var(--read,0)); transform-origin: left; pointer-events: none; }
-.repo-link, .menu-button, .action, .control {
+.menu-button, .action, .control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,9 +99,8 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   font: 620 15px/1.35 var(--font-body);
   transition: border-color .16s, background-color .16s, color .16s;
 }
-.action svg, .repo-link svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.repo-link, .menu-button { min-width: 40px; height: 40px; }
-.menu-button { display: none; padding-inline: 12px; font-size: 14px; }
+.action svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.menu-button { display: none; min-width: 44px; height: 44px; padding-inline: 12px; font-size: 14px; }
 
 /* Title plate and annotated workstation */
 .hero-section {
@@ -425,8 +424,14 @@ details[open] summary::after { content: "−"; }
 .suite-levels strong { padding: .12rem .35rem; background: var(--tint); font: 700 .8rem/1.2 var(--mono); border-radius: 3px; }
 .suite-levels [aria-pressed="true"] strong { color: var(--ink); background: var(--gold); }
 .capture-pair { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 40px; }
-.capture-picture { display: grid; place-items: center; height: clamp(220px,26vw,350px); background: var(--tint); border-radius: var(--radius); overflow: hidden; }
-.capture-picture img { height: 100%; min-height: 0; object-fit: contain; }
+.capture-picture { position: relative; aspect-ratio: 1052 / 602; background: var(--tint); border-radius: var(--radius); overflow: clip; }
+.capture-picture img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+/* Frame the 1062 × 709 paper figure at (9, 45), excluding the white edge and printed captions. */
+.capture-robot img {
+  inset: calc(-45 / 602 * 100%) auto auto calc(-9 / 1052 * 100%);
+  width: calc(1062 / 1052 * 100%);
+  height: auto;
+}
 .capture-copy { padding-top: 20px; }
 .capture-copy .capture-count { font: 700 15px/1.4 var(--courier); margin-block: 8px 14px; color: var(--forest); }
 .capture-count span { margin: 0 .22em; color: var(--leaf); }
@@ -730,7 +735,7 @@ select {
 .gallery-task, select, .chapter-list button { transition: background-color .18s, border-color .18s; }
 @media (hover: hover) {
   .brand:hover, summary:hover, .method-figure a:hover { color: var(--leaf); }
-  .repo-link:hover, .menu-button:hover, .action:hover {
+  .menu-button:hover, .action:hover {
     background: var(--tint);
     border-color: var(--leaf);
   }
@@ -739,7 +744,7 @@ select {
   .gallery-pointer-hint { display: flex; }
   .dimension-image:hover, .diagram-link:hover { filter: brightness(1.06); }
 }
-.action:active, .repo-link:active, .menu-button:active { background-color: #d8e5d4; }
+.action:active, .menu-button:active { background-color: #d8e5d4; }
 
 @media (pointer: coarse) {
   .control { min-height: 44px; }
@@ -757,7 +762,6 @@ select {
   .challenge-link::before { display: none; }
   .nav-links.is-open .challenge-link { border-top: 1px solid var(--line); }
   .nav { min-height: 60px; gap: 10px; }
-  .repo-link, .menu-button { min-width: 44px; height: 44px; }
   .menu-button { display: inline-flex; }
   .menu-button:not([hidden]) + .nav-links { display: none; }
   .menu-button:not([hidden]) + .nav-links.is-open {
@@ -827,7 +831,6 @@ select {
   .dimension-image { grid-row: auto; }
   .dimension h3 { font-size: 1.26rem; margin-inline: 0; }
   .dimension p { margin: 0; }
-  .capture-picture { height: clamp(200px,58vw,320px); }
   .gallery-pagination, .gallery-preview-header, .gallery-view-options, .gallery-media-note { padding-inline: 12px; }
   .gallery-steps { margin-inline: 12px; }
   #gallery-view-options:has(button:nth-of-type(4):last-child) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }

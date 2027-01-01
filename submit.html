@@ -10,10 +10,11 @@
   <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
-  <link rel="stylesheet" href="./assets/site.css?v=a5df0ee17da6">
+  <link rel="stylesheet" href="./assets/site.css?v=c2a56dde4464">
   <link rel="stylesheet" href="./assets/challenge.css?v=33739cbf50fb">
   <link rel="stylesheet" href="./assets/participant.css?v=97f2c8b9e3aa">
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
+  <script type="module" src="./assets/sdk-download.js?v=f0ae76d46e9e"></script>
   <title>Submit a model · Participant SDK · ActiveLab</title>
 </head>
 <body id="top" class="subpage submission-page">
@@ -33,9 +34,6 @@
         <a href="./leaderboard.html">Leaderboard</a>
         <a href="./submit.html" aria-current="page">Submit model</a>
       </div>
-      <a class="repo-link" href="https://github.com/YuZhaoshu/activelab" aria-label="Website source on GitHub" title="Website source on GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
-      </a>
     </nav>
     <div class="reading-progress" aria-hidden="true"></div>
   </header>
@@ -48,11 +46,11 @@
           <h1 id="page-title">Submit a model</h1>
           <p class="hero-description">Prepare one checkpoint for all 16 tasks. The Participant SDK lets you test your policy offline and verify the exact files you’ll send us.</p>
           <div class="hero-actions">
-            <a class="action" href="https://github.com/YuZhaoshu/activelab/archive/refs/tags/participant-sdk-v1.1.0.zip">
+            <button type="button" class="action" data-sdk hidden>
               <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-              Download SDK v1.1 <span class="action-tag">ZIP</span>
-            </a>
-            <a class="action" href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0">Code on GitHub <span aria-hidden="true">↗</span></a>
+              <span>Download SDK v1.1</span> <span class="action-tag" role="status" data-sdk-status>ZIP</span>
+            </button>
+            <noscript>Enable JavaScript to download the SDK with all 16 public tasks.</noscript>
           </div>
           <p class="pilot-status">Linux x86_64 · 16 public tasks · No robot required</p>
         </div>
@@ -70,7 +68,7 @@
           </dl>
           <div class="handoff-links">
             <a class="library-link" href="#package">Package requirements <span aria-hidden="true">↓</span></a>
-            <a class="library-link" href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md">Full specification <span aria-hidden="true">↗</span></a>
+            <a class="library-link" href="#quickstart">Offline check <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -91,7 +89,7 @@ python3 -B selfcheck.py --model example --all --out runs/example</code></pre>
       </div>
       <details class="figure-disclosure">
         <summary>How do I test my own checkpoint?</summary>
-        <p>Adapt the <a href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0/starter">policy template</a> and <a href="https://github.com/YuZhaoshu/activelab/tree/participant-sdk-v1.1.0#test-your-model">collect your files</a> under <code>my/</code>. Replace the team ID, version and model name below. Run each command from the SDK root with a fresh output path.</p>
+        <p>Copy <code>starter/policy.py</code> to <code>my/policy.py</code> and adapt it to your model. Put the checkpoint in <code>my/weights/</code>, inference code in <code>my/src/</code> and Python runtime in <code>my/python/</code>. Replace the team ID, version and model name below. Run each command from the SDK root with a fresh output path.</p>
         <pre tabindex="0" aria-label="Debug, self-check and package your own model"><code>python3 -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
   --weights my/weights --policy my/policy.py --src my/src \
   --python-prefix my/python --out work/package
@@ -108,7 +106,7 @@ python3 -B pack.py --model work/package --report runs/check/report.json --out de
         <p class="section-index">Specification</p>
         <h2 id="package-title">Package requirements</h2>
       </div>
-      <p class="section-description">Create one uncompressed tar with the SDK. Include every dependency needed to run your model offline. The lab provides the host, GPU driver and evaluation runner.</p>
+      <p class="section-description">Create one uncompressed tar with the SDK. Include every dependency needed to run your model offline. The lab provides the host, GPU driver and evaluation runner. The ZIP includes the full specification in English (<code>specification.md</code>) and Chinese (<code>specification.zh-CN.md</code>).</p>
       <div class="participant-content package-layout">
         <figure>
           <figcaption class="panel-label">Inside TEAM01-v1.tar</figcaption>
@@ -140,10 +138,9 @@ selfcheck.json</code></pre>
       <details class="figure-disclosure">
         <summary>What happens after the checks?</summary>
         <p><strong>SMOKE_OK</strong> means all 48 requests passed. <strong>REVIEW</strong> allows submission for inspection when the gap between a measured joint angle and its first target exceeds 20° and every other check passes. <strong>REJECTED</strong> requires a fix and a fresh check. We reject invalid outputs, out-of-range joints and jumps above 5° between consecutive targets in a prediction block.</p>
-        <p>When private submissions open, send the original tar and its matching <code>recheck.json</code>. Keep the local <code>.tar.json</code> and debug logs on your machine. Never post weights to GitHub. We verify the archive and repeat the public and held-out checks before any robot trial. Offline results do not count toward your score.</p>
+        <p>When private submissions open, send the original tar and its matching <code>recheck.json</code>. Keep the local <code>.tar.json</code> and debug logs on your machine. Keep your weights private. We verify the archive and repeat the public and held-out checks before any robot trial. Offline results do not count toward your score.</p>
       </details>
       <div class="hero-actions">
-        <a class="action" href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk-v1.1.0/specification.md">Full specification <span aria-hidden="true">↗</span></a>
         <a class="library-link" href="./challenge.html#rules">Challenge rules <span aria-hidden="true">→</span></a>
         <a class="library-link" href="./leaderboard.html?board=challenge#metrics">How scoring works <span aria-hidden="true">→</span></a>
       </div>
