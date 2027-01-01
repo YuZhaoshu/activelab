@@ -1,5 +1,5 @@
-import { project } from "./content.js?v=91dea36b9c38";
-import { renderTaskGallery } from "./task-gallery.js?v=4515b2cb6011";
+import { project } from "./content.js?v=95bc4f667e71";
+import { renderTaskGallery } from "./task-gallery.js?v=4cecdf9891db";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 const get = (id) => document.getElementById(id);

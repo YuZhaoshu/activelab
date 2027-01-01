@@ -26,8 +26,6 @@ function tasksWithMedia(demos) {
       kind,
       groups,
       thumbnail: groups.flatMap((group) => group.views).map((view) => view.poster || view.image).find(Boolean),
-      hasVideo: groups.some((group) => group.views.some((view) => view.src)),
-      featured: Boolean(demo?.featured),
       steps: demo?.steps || [],
     };
   })).sort((left, right) => Number(Boolean(right.groups.length)) - Number(Boolean(left.groups.length)));
@@ -48,9 +46,6 @@ export function renderTaskGallery(gallery, demos) {
     for (const label of labels) embodiment.add(new Option(label, label));
     embodiment.hidden = labels.size < 2;
   }
-  const toolbar = get("gallery-toolbar");
-  const toggle = get("gallery-toggle");
-  const listTitle = get("gallery-list-title");
   const results = get("gallery-results");
   const status = get("gallery-status");
   const title = get("gallery-task-title");
@@ -65,15 +60,6 @@ export function renderTaskGallery(gallery, demos) {
   const position = get("gallery-position");
   const mobile = window.matchMedia("(max-width: 860px)");
   const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const withPreviews = tasks.filter((task) => task.groups.length).sort((left, right) =>
-    Number(right.hasVideo) - Number(left.hasVideo) || Number(right.featured) - Number(left.featured)
-  );
-  const levels = new Map();
-  for (const task of withPreviews) {
-    if (!levels.has(task.kind)) levels.set(task.kind, task);
-  }
-  const byLevel = ["atomic", "composed", "experiment"].map((level) => levels.get(level)).filter(Boolean);
-  const featured = [...new Set([...byLevel, ...withPreviews, ...tasks])].slice(0, 3);
 
   const requested = new URLSearchParams(window.location.search).get("task");
   let kind = "all";
@@ -81,13 +67,11 @@ export function renderTaskGallery(gallery, demos) {
   let displayed;
   let displayedGroup;
   let pendingPlayback;
-  let expanded = Boolean(selected && !featured.includes(selected));
   let hoverTimer;
   let matches = [];
   const rows = new Map();
 
   function chooseKind(value) {
-    if (kind === value && category.options.length) return;
     kind = value;
     for (const control of kinds) {
       control.setAttribute("aria-pressed", String(control.dataset.kind === kind));
@@ -99,32 +83,40 @@ export function renderTaskGallery(gallery, demos) {
     if (categories.length > 1) {
       for (const name of categories) category.add(new Option(name));
     }
-    category.disabled = categories.length < 2;
+    category.hidden = categories.length < 2;
     updateList();
   }
 
   function updateList() {
     const query = search.value.trim().toLowerCase();
-    const featuredSelection = selected && !featured.includes(selected) ? [selected, ...featured.slice(0, 2)] : featured;
-    matches = expanded ? tasks.filter((task) =>
+    matches = tasks.filter((task) =>
       (kind === "all" || task.kind === kind) &&
       (!category.value || task.category === category.value) &&
       (!embodiment?.value || task.groups.some((group) => group.embodiment && group.label === embodiment.value)) &&
       (!withMedia.checked || task.groups.length) &&
       task.searchText.includes(query)
-    ) : featuredSelection;
+    );
 
     clearHover();
     rows.clear();
     results.replaceChildren(...matches.map(createRow));
     if (!matches.length) {
-      results.append(element("li", "gallery-no-results", "No matching tasks. Try changing the filters."));
+      const empty = element("li", "gallery-no-results", "No matching tasks.");
+      const reset = button("Clear filters");
+      reset.addEventListener("click", () => {
+        search.value = "";
+        category.value = "";
+        if (embodiment) embodiment.value = "";
+        withMedia.checked = false;
+        chooseKind("all");
+        search.focus({ preventScroll: true });
+      });
+      empty.append(reset);
+      results.append(empty);
     }
     const available = matches.filter(({ groups }) => groups.length).length;
-    status.textContent = expanded
-      ? matches.length + (matches.length === 1 ? " task" : " tasks") +
-        (available < matches.length ? " · " + available + " with media" : "")
-      : tasks.length + " tasks in the library";
+    status.textContent = matches.length + (matches.length === 1 ? " task" : " tasks") +
+      (available < matches.length ? " · " + available + " with media" : "");
     results.scrollTop = 0;
     selectTask(matches.includes(selected) ? selected : matches[0]);
     revealSelectedRow();
@@ -165,6 +157,7 @@ export function renderTaskGallery(gallery, demos) {
     }
     control.addEventListener("click", () => {
       selectTask(task, true);
+      revealSelectedRow();
       if (mobile.matches) {
         title.focus({ preventScroll: true });
         title.scrollIntoView({ block: "start" });
@@ -313,33 +306,11 @@ export function renderTaskGallery(gallery, demos) {
     revealSelectedRow();
   }
 
-  function setExpanded(value) {
-    expanded = value;
-    toolbar.hidden = !expanded;
-    results.toggleAttribute("data-lenis-prevent", expanded);
-    toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.textContent = expanded ? "Show featured" : "Browse all tasks";
-    listTitle.textContent = expanded ? "Task library" : "Featured tasks";
-  }
-
-  toggle.addEventListener("click", () => {
-    setExpanded(!expanded);
-    updateList();
-  });
   hoverPointer.addEventListener("change", clearHover);
 
   for (const control of kinds) {
-    control.addEventListener("click", () => chooseKind(control.dataset.kind));
-  }
-  for (const link of document.querySelectorAll('[data-task-kind][href="#tasks"]')) {
-    link.addEventListener("click", () => {
-      setExpanded(true);
-      search.value = "";
-      withMedia.checked = false;
-      category.value = "";
-      if (embodiment) embodiment.value = "";
-      if (kind === link.dataset.taskKind) updateList();
-      else chooseKind(link.dataset.taskKind);
+    control.addEventListener("click", () => {
+      if (control.dataset.kind !== kind) chooseKind(control.dataset.kind);
     });
   }
 
@@ -349,6 +320,5 @@ export function renderTaskGallery(gallery, demos) {
   withMedia.addEventListener("change", updateList);
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
-  setExpanded(expanded);
   chooseKind("all");
 }

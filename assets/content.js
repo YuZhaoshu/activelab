@@ -3,7 +3,6 @@ export const project = {
   overview: null,
   taskDemos: {
     "pass-the-beaker-from-one-gripper-to-the-other": {
-      featured: true,
       views: [{
         label: "Active camera",
         image: "./assets/media/beaker-handoff.jpg",
@@ -25,7 +24,6 @@ export const project = {
       }],
     },
     "calcium-carbonate-precipitation": {
-      featured: true,
       frames: [
         { label: "Pick up the dropping pipette", image: "./assets/media/calcium-carbonate-1.webp" },
         { label: "Draw up sodium carbonate solution", image: "./assets/media/calcium-carbonate-2.webp" },
@@ -37,7 +35,6 @@ export const project = {
       credit: "Figure 1",
     },
     "transfer-liquid-and-return-the-test-tube-to-its-rack": {
-      featured: true,
       steps: ["Retrieve the test tube", "Pour into the beaker", "Return the tube to the rack"],
     },
     "pour-from-a-graduated-cylinder-and-stir-with-a-glass-rod": {
