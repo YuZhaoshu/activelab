@@ -259,7 +259,6 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   .paper-links { grid-template-columns: minmax(0, max-content); }
 }
 
-/* The left side of the poster is the empty backdrop beside the robot. */
 .overview-film { max-width: 56rem; margin: clamp(2rem, 3.4vw, 3rem) auto 0; }
 .film-stage { position: relative; container-type: inline-size; border-radius: 12px; box-shadow: var(--shadow); }
 .film-stage video { height: auto; border-radius: inherit; }
@@ -267,28 +266,26 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 3cqw;
-  padding: 0 0 0 6%;
+  align-items: flex-end;
+  padding: 2%;
   border: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #08291ff2, #0a3026db 31%, #0a302600 62%);
+  background: transparent;
   color: white;
 }
-.film-name { font: 760 1.65rem/1 var(--font-body); font-size: 7.7cqw; letter-spacing: -.055em; }
-.film-name span { color: #bde2a4; }
-.film-action { display: flex; align-items: center; gap: 1.35cqw; font: 600 clamp(.75rem, 2.15cqw, 1.15rem)/1.3 var(--font-body); }
-.film-action time { font: 500 .86em/1 var(--mono); color: #eef5e8; }
-.film-action svg { width: clamp(1.8rem, 5.8cqw, 3.25rem); height: auto; fill: var(--gold); }
+.film-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .28em .72em .28em .28em;
+  border-radius: 2em;
+  background: #071f19e6;
+  font: 550 clamp(.75rem, 1.8cqw, 1rem)/1 var(--mono);
+}
+.film-action svg { width: 1.6em; height: 1.6em; fill: var(--gold); }
 .film-action path { fill: var(--dark); }
 .film-cover:is(:hover,:focus-visible) svg { fill: white; }
 .film-cover:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-@container (max-width: 32rem) {
-  .film-action { gap: .55rem; font-size: .95rem; }
-  .film-action span { display: none; }
-}
 
 .hero-figure, .method-figure, .citation-entry, .results-explorer, .gallery-viewer, .gallery-browser {
   min-width: 0;
