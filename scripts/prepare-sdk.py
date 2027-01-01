@@ -32,6 +32,7 @@ with (output / 'archive.bin').open('wb') as framing:
         framing.write(data[cursor:offset])
         cursor = offset + size
     framing.write(data[cursor:])
-index = dict(name=archive.name, size=len(data), parts=parts)
+framing_hash = hashlib.sha256((output / 'archive.bin').read_bytes()).hexdigest()
+index = dict(name=archive.name, size=len(data), parts=parts, framingHash=framing_hash)
 (output / 'index.json').write_text(json.dumps(index, separators=(',', ':')) + '\n')
 print(archive.name, len(parts), len(data), hashlib.sha256(data).hexdigest())

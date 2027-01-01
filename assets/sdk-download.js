@@ -27,9 +27,9 @@ async function read(file, signal, hash) {
 }
 
 async function buildArchive(signal) {
-  const index = await read("index.json", signal);
-  const { name, size, parts } = JSON.parse(new TextDecoder().decode(index));
-  const framing = await read("archive.bin", signal);
+  const index = await read("index.json" + new URL(import.meta.url).search, signal);
+  const { name, size, parts, framingHash } = JSON.parse(new TextDecoder().decode(index));
+  const framing = await read("archive.bin?v=" + framingHash.slice(0, 12), signal, framingHash);
   const archive = new Uint8Array(size);
   let cursor = 0, start = 0;
   for (const [, offset, length] of parts) {
