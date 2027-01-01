@@ -190,6 +190,17 @@ figcaption { font: 500 .84rem/1.5 var(--font-body); color: var(--muted); }
 .authors li { display: inline-block; max-inline-size: 100%; }
 .authors li:not(:last-child) { margin-inline-end: .28em; }
 .authors li:not(:last-child)::after { content: ","; content: "," / ""; color: var(--muted); }
+.authors a {
+  display: inline-block;
+  color: var(--leaf);
+  text-decoration: underline 1px #879f86;
+  text-underline-offset: .18em;
+}
+.authors a:is(:hover,:focus-visible) {
+  color: var(--dark);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: .1em;
+}
 .authors sup, .author-roles [aria-hidden] { color: var(--leaf); font-weight: 750; }
 .authors sup { margin-inline-start: .12em; font-size: .76em; line-height: 0; }
 .author-roles {
