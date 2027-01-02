@@ -455,7 +455,15 @@ details[open] summary::after { content: "−"; }
 .citation-tools:has(button:not([hidden])) { margin-top: 18px; }
 #citation-feedback { font-size: .88rem; color: var(--muted); }
 .site-footer { border-top: 1px solid var(--line); }
-.footer-inner { min-height: 86px; }
+.footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 86px; }
+.footer-inner .back-link { justify-self: end; }
+.footer-contact { color: var(--muted); line-height: 1.65; text-align: center; }
+.footer-contact a { color: var(--leaf); text-decoration: underline; overflow-wrap: anywhere; }
+.footer-contact a:is(:hover, :focus-visible) { color: var(--dark); }
+@media (max-width: 680px) {
+  .footer-inner { grid-template-columns: auto auto; row-gap: 4px; padding-block: 12px 20px; }
+  .footer-contact { grid-area: 2 / 1 / auto / -1; }
+}
 
 /* Media players, task library and optional project examples */
 .comparison-grid, .rollout-grid, .skills-grid { display: grid; gap: 1rem; }
