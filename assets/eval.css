@@ -1,0 +1,110 @@
+/* Keep the entry form and its heading on the same reading measure. */
+.submission-page main .shell { max-width: 1032px; }
+.eval-status { margin-top: 16px; color: var(--muted); font-size: 1rem; }
+.eval-status strong { color: var(--ink); }
+.eval-status::before {
+  content: "";
+  display: inline-block;
+  margin-right: 9px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--forest);
+  border-radius: 50%;
+  background: var(--gold);
+}
+.eval-form { padding-block-end: 24px; }
+.eval-group, .eval-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  gap: 20px;
+  padding-block: 32px;
+}
+.eval-group { border-block-end: var(--edge); }
+.eval-group h2 { font-size: 1.18rem; line-height: 1.35; letter-spacing: -.025em; }
+.eval-hint, .eval-error, .eval-actions label { font: 450 .9rem/1.5 var(--font-body); color: var(--muted); }
+.eval-hint + .eval-grid { margin-top: 16px; }
+.eval-hint strong { color: var(--ink); }
+.eval-hint code, .eval-error { overflow-wrap: anywhere; }
+.eval-hint code { font-family: var(--mono); }
+.eval-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
+.eval-grid label, .eval-drop { font: 610 .94rem/1.45 var(--font-body); }
+.eval-grid label > span { color: var(--muted); font-weight: 430; }
+.eval-grid input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #819281;
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 430;
+}
+.eval-grid input::placeholder { color: #617268; opacity: 1; }
+.eval-grid input[aria-invalid="true"] { border-color: #a12813; }
+.eval-source input, .eval-drop code, .eval-files code { font-family: var(--mono); }
+.eval-wide { grid-column: 1 / -1; }
+.eval-error:not(:empty) { display: block; margin-top: 6px; color: #962a15; }
+.eval-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 135px;
+  padding: 20px;
+  background: var(--tint);
+  border: 1.5px dashed var(--leaf);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.eval-drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.eval-drop:focus-within { outline: 3px solid #916600; outline-offset: 4px; }
+.eval-drop:hover, .eval-drop.is-over { background: #e0eedb; border-style: solid; }
+.eval-drop.is-over { outline: 3px solid var(--leaf); }
+.eval-drop .action { pointer-events: none; }
+.eval-drop svg { fill: none; stroke: var(--leaf); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.eval-drop + .eval-hint { margin-top: 10px; }
+.eval-files { list-style: none; padding: 0; margin: 12px 0 0; }
+.eval-files li { display: flex; gap: 12px; align-items: center; border-block-start: var(--edge); font-size: .9rem; }
+.eval-files code { overflow-wrap: anywhere; font-weight: 600; }
+.eval-files small { margin-left: auto; font-size: .86rem; white-space: nowrap; color: var(--muted); }
+.eval-files button {
+  border: 0;
+  padding: 0 6px;
+  min-height: 44px;
+  color: var(--leaf);
+  font-weight: 600;
+  background: transparent;
+  text-underline-offset: .2em;
+  text-decoration: underline;
+}
+.eval-files button:hover { color: var(--dark); }
+.eval-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.eval-actions { display: flex; justify-content: space-between; align-items: center; }
+.eval-actions label { max-width: 70ch; display: flex; gap: 12px; align-items: start; cursor: pointer; padding-block: 8px; }
+.eval-actions input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; cursor: pointer; }
+.eval-actions button:disabled {
+  cursor: not-allowed;
+  flex: none;
+  color: #526053;
+  background: #e4eae1;
+  border-color: #d2dace;
+}
+@media (max-width: 850px) {
+  .eval-group { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-block: 24px; }
+  .eval-actions { padding-block: 24px; }
+}
+@media (max-width: 680px) {
+  .eval-drop, .eval-actions { flex-direction: column; gap: 12px; }
+  .eval-actions button { width: 100%; }
+  .eval-grid { grid-template-columns: minmax(0, 1fr); }
+}

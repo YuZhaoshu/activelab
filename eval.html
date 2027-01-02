@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+  <meta name="description" content="Preview the ActiveLab Challenge evaluation form. Submissions are closed and files stay on your device.">
+  <meta name="theme-color" content="#193a28">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/media/activelab-mark.svg">
+  <link rel="preload" href="./assets/vendor/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
+  <link rel="stylesheet" href="./assets/site.css?v=eda2bc86627e">
+  <link rel="stylesheet" href="./assets/challenge.css?v=b361ef491159">
+  <link rel="stylesheet" href="./assets/eval.css?v=07053ef0c14f">
+  <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
+  <script type="module" src="./assets/eval.js?v=33b40ff84b9d"></script>
+  <title>Eval · ActiveLab Challenge</title>
+</head>
+<body id="top" class="subpage submission-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" width="36" height="36" alt="">ActiveLab</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <div class="nav-links" id="sections">
+        <a href="./#benchmark">Benchmark</a>
+        <a href="./#tasks">Tasks</a>
+        <a href="./#dataset">Dataset</a>
+        <a href="./#method">Method</a>
+        <a href="./#evaluation">Results</a>
+        <a href="./#citation">Cite</a>
+        <a class="challenge-link" href="./challenge.html">Challenge</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="./eval.html" aria-current="page">Eval</a>
+      </div>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-section pilot-title" aria-labelledby="page-title">
+      <div class="shell">
+        <div>
+          <h1 id="page-title">Model evaluation</h1>
+          <p class="eval-status" id="eval-status"><strong>Submissions closed.</strong> Files and form entries stay on this device.</p>
+        </div>
+        <a href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk/README.md" class="action" rel="noreferrer">Participant SDK <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <form class="shell eval-form" id="eval-form" aria-labelledby="page-title" aria-describedby="eval-status" method="post">
+      <section class="eval-group" aria-labelledby="files-title">
+        <h2 id="files-title">Model files</h2>
+        <div>
+          <label class="eval-drop" for="eval-files">
+            <input type="file" id="eval-files" multiple accept=".tar,.json" aria-describedby="files-hint" disabled>
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 21V4m-7 7 7-7 7 7M4 20v5a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-5"/>
+            </svg>
+            <span>Drop your <code>.tar</code> and <code>recheck.json</code> here</span>
+            <span class="action">Choose files</span>
+          </label>
+          <p id="files-hint" class="eval-hint">The SDK receipt fills in the team ID, model, version and archive SHA-256.</p>
+          <noscript>Enable JavaScript to preview files.</noscript>
+          <ul class="eval-files" aria-label="Selected files" hidden></ul>
+          <p class="eval-error" id="files-error" role="alert"></p>
+          <p class="eval-sr" id="files-status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="eval-group" aria-labelledby="team-title">
+        <h2 id="team-title">Team &amp; model</h2>
+        <div class="eval-grid">
+          <div>
+            <label for="eval-team">Team name</label>
+            <input id="eval-team" name="team" maxlength="90" required>
+          </div>
+          <div>
+            <label for="eval-team_id">Team ID</label>
+            <input id="eval-team_id" name="team_id" placeholder="TEAM01" maxlength="64" spellcheck="false" autocapitalize="none" required>
+          </div>
+          <div>
+            <label for="eval-email">Contact email</label>
+            <input id="eval-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div>
+            <label for="eval-organization">Organization <span>(optional)</span></label>
+            <input id="eval-organization" name="organization" autocomplete="organization" maxlength="140">
+          </div>
+          <div>
+            <label for="eval-model">Model name</label>
+            <input id="eval-model" name="model" maxlength="90" spellcheck="false" autocapitalize="none" required>
+          </div>
+          <div>
+            <label for="eval-version">Version</label>
+            <input id="eval-version" name="version" placeholder="v1" maxlength="64" spellcheck="false" autocapitalize="none" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="eval-group" aria-labelledby="pr-title">
+        <h2 id="pr-title">GitHub</h2>
+        <div>
+          <p class="eval-hint">Open a <a href="https://github.com/YuZhaoshu/activelab/blob/participant-sdk/policy/README.md">policy PR</a> against <code>participant-sdk</code>. Keep weights and credentials private.</p>
+          <div class="eval-grid eval-source" spellcheck="false" autocapitalize="none">
+            <div class="eval-wide">
+              <label for="eval-pr_url">Pull request URL</label>
+              <input id="eval-pr_url" name="pr_url" type="url" placeholder="https://github.com/YuZhaoshu/activelab/pull/123" pattern="https://github\.com/YuZhaoshu/activelab/pull/[1-9][0-9]*" maxlength="512" required>
+            </div>
+            <div class="eval-wide">
+              <label for="eval-pr_head">PR head commit ID</label>
+              <input id="eval-pr_head" name="pr_head" placeholder="40 hexadecimal characters" pattern="[0-9a-fA-F]{40}" required>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="eval-group" aria-labelledby="repo-title">
+        <h2 id="repo-title">Hugging Face</h2>
+        <div>
+          <p class="eval-hint">Keep the archive and receipt in one commit in a <strong>private</strong> model repository. Never enter an access token.</p>
+          <div class="eval-grid eval-source" spellcheck="false" autocapitalize="none">
+            <div>
+              <label for="eval-repo">Repository ID</label>
+              <input id="eval-repo" name="repo" placeholder="owner/model-name" maxlength="193" required>
+            </div>
+            <div>
+              <label for="eval-revision">Hugging Face commit ID</label>
+              <input id="eval-revision" name="revision" placeholder="40 hexadecimal characters" pattern="[0-9a-fA-F]{40}" required>
+            </div>
+            <div>
+              <label for="eval-archive_path">Archive path</label>
+              <input id="eval-archive_path" name="archive_path" placeholder="model.tar" maxlength="512" required>
+            </div>
+            <div>
+              <label for="eval-recheck_path">Receipt path</label>
+              <input id="eval-recheck_path" name="recheck_path" placeholder="recheck.json" maxlength="512" required>
+            </div>
+            <div class="eval-wide">
+              <label for="eval-sha256">Archive SHA-256</label>
+              <input id="eval-sha256" name="sha256" placeholder="64 hexadecimal characters" pattern="[0-9a-fA-F]{64}" required>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="eval-actions">
+        <label>
+          <input type="checkbox" name="confirmed" required>
+          <span>I’ve removed all credentials and authorize the organizers to download, archive and evaluate this model.</span>
+        </label>
+        <button type="submit" class="action" disabled aria-describedby="eval-status">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>
+          Submit model
+        </button>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <a class="brand" href="./"><img src="./assets/media/activelab-mark.svg" alt="" width="36" height="36">ActiveLab</a>
+    <a class="back-link" href="#top">Back to top</a>
+  </div></footer>
+</body>
+</html>

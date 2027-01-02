@@ -8,7 +8,7 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/activelab/"
-PAGES = {"index.html", "challenge.html", "leaderboard.html", "submit.html"}
+PAGES = {"index.html", "challenge.html", "leaderboard.html", "eval.html", "submit.html"}
 PAGES_HOST = "yuzhaoshu.github.io"
 
 

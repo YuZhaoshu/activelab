@@ -4,12 +4,12 @@
 
 ## 网站内容
 
-- 首页按论文题名、研究问题、任务演示、数据采集、ActiveLab-VLA 和实验结果组织。论文图中的森林绿与鼠尾草绿用于正文界面，金色标出结果表中的 ActiveLab-VLA。Challenge 页工作站照片以及视角定位、精细插入、目标跟踪三个并列示例使用项目首图 PPT 的原始图像。导航品牌和章节标题使用 JetBrains Mono，论文标题、导航和正文使用 Inter，部分数据标注使用 Courier Prime。三款字体和 SIL OFL 授权均在 `assets/vendor/`，由网站自行托管。Challenge 页的 Labels 控制工作站照片中的相机和夹爪标注。
+- 首页按论文题名、研究问题、任务演示、数据采集、ActiveLab-VLA 和实验结果组织。论文图中的森林绿与鼠尾草绿用于正文界面，金色标出结果表中的 ActiveLab-VLA。视角定位、精细插入、目标跟踪三个并列示例使用项目首图 PPT 的原始图像。导航品牌和章节标题使用 JetBrains Mono，论文标题、导航和正文使用 Inter，部分数据标注使用 Courier Prime。三款字体和 SIL OFL 授权均在 `assets/vendor/`，由网站自行托管。
 - 全文口径为 53 项任务和 15,600 条轨迹。真机遥操作有 5,600 条，手持 UMI 有 10,000 条。模型使用头部主动相机与左右腕共三路视图。
 - 演示目录含 40 项原子技能、10 项组合任务与 3 项长程实验。每个有采集记录的任务与本体组合各选一条示范，共 53 条 PiperX 和 50 条 UMI。长程实验展示真机记录。原子技能样例选自 Clean 条件，结果区同时报告 Clean 与 Random。
 - 结果切换显示论文 Fig. 3 的两种背景条件和 Table II 的两个任务层级均值。原子技能仅报告任务成功率。研究图与结果的具体数值分别保存在本站图片及 HTML 表格中。
 
-首页作者和单位直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列，单位统一列在名单下方。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注通讯作者 Xuanhan Wang，‡ 标注项目负责人 Jingkuan Song 和 Heng Tao Shen。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
+首页作者直接写在 `index.html` 的 `#project-meta` 内，姓名按论文顺序排列。星号标注共同第一作者 Sen Wang 和 Zhaoshu Yu，† 标注通讯作者 Xuanhan Wang，‡ 标注项目负责人 Jingkuan Song 和 Heng Tao Shen。调整署名时请同步更新页尾 BibTeX 的 `author` 字段。引用目前指向项目主页。
 
 ### 单位徽标
 
@@ -21,11 +21,11 @@
 
 ## 细粒度标注展示
 
-首页 [Fine-grained Annotations](https://yuzhaoshu.github.io/activelab/#annotations) 使用两条 PiperX 实录。页面统计只含 40 项原子技能和 10 项组合任务的实际标注段，分别为 4,000 + 2,797 个技能段与 10,400 + 6,594 个操作原语。未执行的示范没有分段。长程标注仍在进行，UMI 不计入分段统计。
+首页 [Fine-grained Annotations](https://yuzhaoshu.github.io/activelab/#annotations) 使用一条 PiperX 试管转移实录。页面统计只含 40 项原子技能和 10 项组合任务的实际标注段，分别为 4,000 + 2,797 个技能段与 10,400 + 6,594 个操作原语。未执行的示范没有分段。长程标注仍在进行，UMI 不计入分段统计。
 
 - 试管转移取自组合任务 T8 的第 0 号轨迹。头部画面、实例掩码和运动热图来自同一轨迹的 comparison 与 foreground_overlay 视频。热图显示相机运动补偿后相邻帧三维位移的相对大小。按 tracking_complete 的标签顺序从 1 起匹配 instances.npy，在 valid.npy 为真的位置逐帧统计各实例像素数，逐项与 verification.json 的 observed_pixels、observed_frames 核对。掩码覆盖帧数单独取 segmented_frames。
-- 玻璃棒交接取自原子技能 pass_the_glass_rod_from_one_gripper_to_the_other 的第 74 号轨迹。用轨迹索引对齐头部和双腕视频。接触文字依据 contact_note 简写，开度曲线来自 observation.state 的第 6 和 13 列（从 0 计），以归一化值的千分之一存储。
-- 两条轨迹均按 30 Hz 和轨迹内从 0 开始的帧号展示。meta/sidecar.json 的首尾帧都包含在内，技能与原语名称为便于阅读做了缩写。置信度来自原语的 confidence 字段。三个视图横向合成一条视频以保持同步，封面取自对应示例的第 460 帧和第 146 帧。对外只保留播放素材和页面用到的数值，见 assets/media/annotations/ 和 assets/annotation-data.js。
+- 夹爪开度取自同一示范的 observation.state 第 6、13 列（从 0 计），按归一化值的千分之一存储。结果描述中的五个跳转帧取自 episode_summary 的事件区间。
+- 第 0 至 789 帧按 30 Hz 同步展示。技能与原语区间包含首尾帧，置信度取自原语的 confidence 字段。三个视图合成一条视频，封面取自第 460 帧。网站仅分发播放素材和展示数值。
 
 ## 本地预览
 
@@ -50,11 +50,9 @@ git checkout main
 
 - [Challenge](https://yuzhaoshu.github.io/activelab/challenge.html) 展示 8 项原子技能、5 项组合技能和 3 项长程实验的 PiperX 示范、建议时限、参赛和评测规则。每题 10 轮，共 160 轮。使用 `challenge.html?task=T8#tasks` 直达组合题，`?task=L-T1#tasks` 直达长程题。原子任务按评测台编号，组合任务按 RSS 论文编号。
   修改赛题时运行 `python3 scripts/sync-challenge.py /path/to/protocol.json` 从内部协议生成仅含公开字段的 `assets/pilot.js`，加 `--check` 可校验一致性。随后用 `python3 scripts/refresh-assets.py` 刷新引用。无需复制内部协议和视频到网站。
-- [RSS 论文榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html) 默认展示五个模型，按 Clean TSR 降序排列。可切换排序指标，展开模型查看 8 类原子技能、10 项组合任务和 3 项长程实验。数据在 `assets/paper-results.js`，对应 RSS Stage 1 稿第 4 页 Fig. 3 的绘图数据和 Table II。保留原稿均值和精度，各层级单列，任务编号按论文定义。
-- [Challenge 榜单](https://yuzhaoshu.github.io/activelab/leaderboard.html?board=challenge) 目前显示 Coming Soon。待有通过审核的真机评测结果后，再接入新协议的公开成绩导出，保留长程实验单列。两个榜单由 `assets/leaderboard.js` 按网址选择。首页保留论文结果摘要。
-- [Submit model](https://yuzhaoshu.github.io/activelab/submit.html) 展示[模型包规范](https://yuzhaoshu.github.io/activelab/submit.html#package)和[离线自测示例](https://yuzhaoshu.github.io/activelab/submit.html#quickstart)。正式收件仍为 Coming Soon，网页不接收权重。
-- [Participant SDK v1.1 下载](./submit.html) · [使用说明与提交规范](./submit.html#package)。站内分发包取自独立的 `participant-sdk-v1.1.0` 标签，仅替换包内英文指南中的仓库链接和安装指引，再更新 `SHA256SUMS`。更新时核验参赛者文件清单、样本和校验值，运行 `python3 scripts/prepare-sdk.py <经核对的ZIP> assets/media/sdk-v1.1.0`，更新模块中的版本和页面说明。浏览器按需读取站内的公开样本和 ZIP 目录，在本地还原完整压缩包。官网不提供网站仓库入口。
-- 三个页面共用 `assets/site.css`、`assets/challenge.css` 和 `assets/reading.js`。正式开放比赛前需确认最终规则、申请渠道和成绩来源。预览阶段保留页面的 `noindex` 声明。
+- [Leaderboard](https://yuzhaoshu.github.io/activelab/leaderboard.html) 仅显示 Coming Soon。首个正式真机结果通过审核后再发布排名。论文结果保留在首页 Results。收到主办方审核通过的公开成绩后，运行 `python3 scripts/render-standings.py /path/to/standings.json --approved-sha256 <主办方独立确认的摘要>`。脚本只改本地榜单，先核对变更再发布。禁止将原始记录、演练数据或私有包提交到网站。
+- [Eval](https://yuzhaoshu.github.io/activelab/eval.html) 支持本地拖放文件、从复测回执填写模型信息和预填 GitHub PR、私有 Hugging Face 仓库的两个固定提交版本。提交键禁用，页面不上传文件。旧地址 submit.html 跳转到 Eval。
+- [参赛 SDK](https://github.com/YuZhaoshu/activelab/blob/participant-sdk/README.md) 由独立分支 participant-sdk 维护。推理代码 PR 以此分支为目标。该分支的中英文 README 提供 XPolicyLab 适配示例、提交规范、离线自测和打包命令。更新时同步 SHA256SUMS。
 
 ## 更新内容和视频
 
@@ -69,7 +67,7 @@ git checkout main
 
 ### 首页论文信息
 
-首页通栏展示论文标题，下方依次为作者和角色、单位和 Resources。Resources 包含论文全文（PDF）、Dataset、参赛 SDK 和榜单。Dataset 暂不提供下载，开放时在对应的 `<a>` 上添加 `href` 并移除 `role`、`aria-disabled` 和占位提示 `title`。更新公开资源时修改 `index.html` 的 `#project-meta`，SDK 版本链接需与 Challenge 和 Submit model 页保持一致。原先的试管移架演示仍位于第 47 项任务中。
+首页通栏展示论文标题，下方依次为作者和角色、Resources。Resources 包含论文全文（PDF）、Dataset、参赛 SDK 和榜单。Dataset 暂不提供下载，开放时在对应的 `<a>` 上添加 `href` 并移除 `role`、`aria-disabled` 和占位提示 `title`。更新公开资源时修改 `index.html` 的 `#project-meta`，SDK 版本链接需与 Challenge 和 Eval 页保持一致。原先的试管移架演示仍位于第 47 项任务中。
 
 ### 每项任务的样例
 

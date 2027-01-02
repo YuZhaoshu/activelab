@@ -3,13 +3,6 @@ import { demoIndex } from "./demo-index.js?v=cfa767473882";
 import { button, element, media } from "./ui.js?v=c2b703d71cf3";
 
 const get = id => document.getElementById(id);
-const toggle = get("label-toggle");
-toggle.hidden = false;
-toggle.addEventListener("click", () => {
-  const visible = toggle.getAttribute("aria-pressed") !== "true";
-  toggle.setAttribute("aria-pressed", String(visible));
-  get("arm-labels").toggleAttribute("hidden", !visible);
-});
 
 const groups = [
   { key: "atomic", label: "Atomic skills", kind: "Atomic" },
@@ -58,7 +51,6 @@ function renderVideo({ slug, title }) {
   const { wrapper, video } = media(clip, title + " · PiperX demonstration");
   video.width = 720;
   video.height = 360;
-  video.setAttribute("loading", "lazy");
   video.setAttribute("aria-describedby", "task-goal");
   video.muted = true;
   const error = wrapper.querySelector(".media-error");
@@ -86,13 +78,13 @@ function selectTask(task, updateLink = true) {
   get("task-goal").textContent = goal;
   get("task-original").href = "./?task=" + encodeURIComponent(slug) + "#tasks";
   get("task-limit").textContent = seconds + " s";
-  get("task-trials").textContent = group === "atomic" ? "5 clean + 5 randomized trials" : "10 trials";
+  get("task-trials").textContent = group === "atomic" ? "5 clean + 5 randomized backgrounds" : "10 trials";
   get("task-position").textContent = (index + 1) + " / " + tasks.length;
   const credit = get("stage-credit");
   credit.hidden = !stages;
   credit.replaceChildren();
   if (stages) {
-    credit.append(element("strong", "", "Stage weights"));
+    credit.append(element("strong", "", "ATP weights"));
     for (const [label, weight] of stages) {
       credit.append(element("span", "", label + " " + weight + "%"));
     }
@@ -109,7 +101,8 @@ function selectTask(task, updateLink = true) {
 for (const group of groups) {
   const list = tasks.filter(task => task.group === group.key);
   const section = element("div", "task-family");
-  const heading = element("h3", "", group.label);
+  const heading = element("h3");
+  heading.append(element("span", "task-count", String(list.length)), group.label);
   heading.id = "family-" + group.key;
   const limit = element("small", "", "Limit");
   limit.setAttribute("aria-hidden", "true");
@@ -118,7 +111,7 @@ for (const group of groups) {
   options.setAttribute("aria-labelledby", heading.id);
   options.setAttribute("role", "list");
   const mobileGroup = document.createElement("optgroup");
-  mobileGroup.label = group.label;
+  mobileGroup.label = list.length + " " + group.label.toLowerCase();
   for (const task of list) {
     const item = button("", "task-choice");
     item.setAttribute("aria-controls", "task-viewer");
@@ -148,4 +141,5 @@ const aliases = new Map([["A01", "019"], ["A03", "005"], ["A04", "011"],
 const requested = new URLSearchParams(location.search).get("task");
 const activeID = aliases.get(requested) || requested;
 selectTask(tasks.find(task => task.id === activeID) || tasks[0], false);
+get("task-fallback").hidden = true;
 get("pilot-gallery").hidden = false;
