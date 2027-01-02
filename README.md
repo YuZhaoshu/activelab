@@ -21,7 +21,7 @@ Expect `SMOKE_OK 48/48`. The example only repeats the observed state. Use a new 
 
 ## 2. Connect your policy
 
-Copy [starter/](starter/) to `my/`. Implement loading, reset and prediction in [src/model.py](starter/src/model.py).
+Copy the [XPolicyLab adapter](participant/adapters/xpolicylab/) or [minimal adapter](starter/) to `my/`. Set up model loading, reset and prediction in the chosen adapter.
 
 - **Input** · English instruction, 20 state values and two RGB frames per camera (head, left wrist, right wrist).
 - **Output** · Absolute targets as a finite float32 array of shape `[15, 20]`. Follow the state order. Use radians for joints and [0, 1] for grippers. [Channel order and limits](specification.md)
@@ -47,11 +47,10 @@ python -B pack.py --model work/package --report runs/check/report.json --out del
 - **REVIEW** · A first joint target differs by more than 20°. Check units and reset state. Eligible for manual review.
 - **REJECTED** · Inspect `model.log`, `requests.jsonl` and `report.json`. Fix the error and repeat step 3.
 
-## 4. Prepare delivery
+## 4. Submit when Eval opens
 
-When [Eval](https://yuzhaoshu.github.io/activelab/eval.html) opens, put these two files in the same commit of a **private Hugging Face model repository**. Grant the organizers read access.
+1. **Hugging Face · private.** Upload only `delivery/model.tar` and `delivery/model.recheck/recheck.json` to one commit of a private model repository. Grant organizers read access. Keep the receipt separate. Use the original uncompressed tar (64 GiB contents, 65 GiB total, 250,000 entries maximum). Exclude credentials, caches and training data.
+2. **GitHub · public.** Fork this repository, branch from `participant-sdk`, and open a PR **against that branch**. Add `policy/TEAM01/v1/` using your own team ID and version. Include the exact `policy.py` and `src/` used for packing, `requirements.txt` or `environment.yml`, and a README with reproduction steps. Use the [PR template](policy/README.md). Keep private repository details, contact data, credentials and weights out of Git.
+3. **[Eval](https://yuzhaoshu.github.io/activelab/eval.html).** Enter team and model details, PR URL and head commit, Hugging Face repo ID and commit, both file paths and archive SHA-256. Use both full 40-character commit IDs. Organizers verify the code and archive, then replay public and held-out samples before robot testing.
 
-- `delivery/model.tar` — original, uncompressed SDK archive. Up to 64 GiB of contents, 65 GiB total and 250,000 entries. Exclude credentials and training data.
-- `delivery/model.recheck/recheck.json` — matching receipt, kept outside the archive.
-
-Enter the team and model details, repository ID, 40-character commit ID, both relative paths and archive SHA-256 in Eval. Never share a token. Rebuild after any model, code or environment change. Organizers repeat public and held-out checks before robot evaluation.
+For changes to code, weights or runtime, use a new version and repeat steps 3–4.

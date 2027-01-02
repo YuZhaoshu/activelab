@@ -21,7 +21,7 @@ python -B selfcheck.py --model example --all --out runs/example
 
 ## 2. 接入模型
 
-将 [starter/](starter/) 复制为 `my/`，在 [src/model.py](starter/src/model.py) 实现加载、重置和推理。
+将 [XPolicyLab 适配器](participant/adapters/xpolicylab/) 或[基础模板](starter/) 复制为 `my/`，接入加载、重置和推理逻辑。
 
 - **输入**为英文指令、20 维状态及头部、左腕、右腕三路 RGB 图像，每路两帧。
 - **输出**为形状 `[15, 20]` 的 float32 绝对目标，所有数值必须有限。通道顺序与状态相同，关节用弧度，夹爪取值为 [0, 1]。详见[通道与限位](specification.zh-CN.md)。
@@ -47,11 +47,10 @@ python -B pack.py --model work/package --report runs/check/report.json --out del
 - **REVIEW** 表示首目标关节偏差超过 20°。请检查单位与初始状态，可提交人工复核。
 - **REJECTED** 表示检测失败。查看 `model.log`、`requests.jsonl` 和 `report.json`，修复后重跑第 3 步。
 
-## 4. 准备提交
+## 4. 提交（待开放）
 
-[Eval](https://yuzhaoshu.github.io/activelab/eval.html) 开放后，把以下两个文件放入同一 **Hugging Face 私有模型仓库**的同一版本，授予主办方只读权限。
+1. **Hugging Face 私有模型仓库**。同一版本只交 `delivery/model.tar` 和独立的 `delivery/model.recheck/recheck.json`，给主办方只读权限。保留未压缩原包，内容不超过 64 GiB，归档不超过 65 GiB，最多 25 万个条目。移除凭证、缓存和训练数据。
+2. **GitHub 公开 PR**。Fork 本仓库，从 `participant-sdk` 新建分支，PR 也以 `participant-sdk` 为目标。用自己的队伍 ID 和版本建立 `policy/TEAM01/v1/`，放入与打包时完全一致的 `policy.py`、`src/`，以及 `requirements.txt` 或 `environment.yml`、复现说明 README。按 [PR 模板](policy/README.md) 填写，勿公开私有仓库信息、联系方式、令牌和权重。
+3. **[Eval](https://yuzhaoshu.github.io/activelab/eval.html) 登记**。填写队伍和模型信息、PR 链接及最新提交 ID、Hugging Face 仓库 ID 及提交 ID、两个文件的相对路径和归档 SHA-256。两处提交 ID 均为完整 40 位。主办方核对代码与归档，独立复测公开集和留出集，再安排真机评测。
 
-- `delivery/model.tar` 为 SDK 生成的未压缩原包。内容不超过 64 GiB，归档不超过 65 GiB，最多 250,000 个条目。移除凭证和训练数据。
-- `delivery/model.recheck/recheck.json` 为配套的解包复测回执，单独存放在归档外。
-
-在 Eval 填写队伍和模型信息、仓库 ID、40 位提交哈希、两个文件的相对路径和归档 SHA-256。切勿提交令牌。权重、代码或环境变更后请重新自测打包。主办方将独立复测公开集与留出集，再安排真机评测。
+权重、代码或环境变更后，更新版本并重跑第 3、4 步。
