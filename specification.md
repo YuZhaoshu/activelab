@@ -1,12 +1,12 @@
 # ActiveLab Challenge · Submission specification 1.1
 
-[Quick start](README.md) · [中文规范](specification.zh-CN.md) · [Submission page](https://yuzhaoshu.github.io/activelab/submit.html)
+[Quick start](README.md) · [中文规范](specification.zh-CN.md) · [Submission page](https://yuzhaoshu.github.io/activelab/eval.html)
 
 This preview defines the offline interface and package format. Dates, training split and competition resource quotas remain provisional. Submissions are closed. Prepare one checkpoint for all 16 tasks. Use a new version and repeat all tests if any part changes. Reports from SDK 1.0 do not include the required archive recheck.
 
 ## 1. Deliverables
 
-Use [prepare.py](prepare.py) to build the model directory and [pack.py](pack.py) to create an uncompressed tar. The tar holds your model and initial report. The separate receipt is generated only after a successful or reviewable full replay from a clean extraction.
+Use [prepare.py](prepare.py) to build the model directory and [check.py](check.py) with `--pack` to check and archive it. The tar holds your model and initial report. The separate receipt is generated only after a successful or reviewable full replay from a clean extraction.
 
 ```text
 TEAM01-v1.tar
@@ -59,10 +59,12 @@ Preview defaults allow 600 seconds to start and 480 seconds per warm-up or debug
 
 Each replay uses three requests per task after warm-up. The 16 tasks cover eight atomic skills, five compositional tasks and three long-horizon experiments. Observations come from recorded demonstrations at a stride of 50 frames. A clip may start mid-motion. Actions do not change the next observation. Never look up answers by sample ID.
 
+The CLI and local `summary.json` show **PASS** or **FAIL** for the current run. Warnings include the task, request, joint and initial gap. A debug pass covers only the requested observations. The raw per-request grades below remain in `report.json` and the archive receipt for organizer review.
+
 | Grade | Rule | Outcome |
 | --- | --- | --- |
 | PASS | All protocol and action checks pass. | Counts as a strict pass. |
-| REVIEW | The gap between a measured joint angle and the first target exceeds 20°, with all other checks passing. | Preserve the prediction and request organizer review. |
+| REVIEW | The gap between a measured joint angle and the first target exceeds 20°, with all other checks passing. | Warning only. The original prediction is preserved for organizer review. |
 | FAIL | Absolute joint limits, gripper tolerance or the 5° within-block step limit are violated, including alongside a large first gap. | Fix the policy and repeat the checks. |
 
 Gripper overshoot of up to 0.03 is logged as a projection. Raw predictions are preserved. See [limits](activelab_check/lab_profile.json) and [grading code](participant/grading.py). Invalid shapes, wrong types, non-finite values, startup failures, timeouts and incomplete runs also block acceptance.

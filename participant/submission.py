@@ -69,11 +69,11 @@ def pack(model, report, out, diagnostic=False):
         from participant.runtime import configure
         configure(Path(model),dict(HOME='.',CUDA_VISIBLE_DEVICES='',PATH=''))
     status='DIAGNOSTIC_ONLY' if diagnostic else 'FOR_RETEST'
-    print(status,'packing',spec['policy'],flush=True)
+    print('Packing', spec['policy'], flush=True)
     digest=pack_submission(model,report,out)
     data=dict(schema='activelab.sdk.transport/1',sdk=VERSION,submission_id=spec['submission_id'],
               version=spec['version'],status=status,archive_sha256=digest,archive_bytes=out.stat().st_size,
               artifact_sha256=r['artifact_sha256'],report_sha256=sha(report),robot_authorized=False)
     write(receipt,data)
-    print(status,digest,out,flush=True)
+    print('DIAGNOSTIC ONLY' if diagnostic else 'SHA-256', digest, out, flush=True)
     return data

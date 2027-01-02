@@ -10,7 +10,7 @@ in an offline worker. Do not start a server or access hardware.
 python3 -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
   --weights my/weights --policy my/policy.py --src my/src \
   --python-prefix my/python --out work/package
-python3 -B debug.py --model work/package --task 019 --request 2 --out runs/debug
+python3 -B check.py --model work/package --task 019 --request 2 --out runs/debug
 ```
 
 - `reset()` clears model history each episode. Each decision makes one

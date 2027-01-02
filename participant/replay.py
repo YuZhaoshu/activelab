@@ -11,7 +11,7 @@ from common import (PROTOCOL, PROTOCOL_HASH, TASKS, fingerprint, now, require, u
                     read, dump, number)
 from offline import inspect, digest_tree, PUBLIC
 from participant import VERSION
-from participant.grading import grade_actions, summary
+from participant.grading import feedback, grade_actions, summary
 from station.inference import PolicyProcess
 
 
@@ -66,7 +66,7 @@ def run(package, suites, out, *, gpu='cpu', timeout=120, task=None, request=None
         with PolicyProcess(package,out,suites,gpu,startup=600,offline_sdk=True) as proc:
             report['load_s'] = round(time.monotonic()-started,3)
             report['controls'] = proc.controls
-            print('Ready',spec['policy'],report['load_s'],'s',proc.controls,flush=True)
+            print('Ready', spec['policy'], report['load_s'], 's', flush=True)
             if not debug:
                 # Compile first-decision and history-dependent paths, then reset.
                 episode = uid('W')
@@ -74,7 +74,6 @@ def run(package, suites, out, *, gpu='cpu', timeout=120, task=None, request=None
                 for i in range(2):
                     _, _, ms, _, _ = predict(first,i,episode,1001+i,480)
                     warm.append(ms)
-                    print('Warmup',i+1,ms,'ms',flush=True)
             for key,(clip,_) in suite.records.items():
                 name = key[0]
                 if debug and name!=task:
@@ -107,7 +106,12 @@ def run(package, suites, out, *, gpu='cpu', timeout=120, task=None, request=None
                     logs.append(item)
                     with journal.open('a') as f:
                         f.write(dump(item)+'\n')
-                    print(scope,name,i+1,ms,'ms',check['severity'],check['errors'] or '',flush=True)
+                    if check['severity'] == 'FAIL':
+                        print('FAIL', name, i+1, check['errors'], flush=True)
+                    elif debug:
+                        print(name, i+1, ms, 'ms', flush=True)
+                    elif rid % 12 == 0:
+                        print(scope, f'{rid}/48', flush=True)
     except Exception as exc:
         report['error'] = dict(code=type(exc).__name__,message=str(exc)[:320])
         print('FAILED',report['error'],'see',out/'model.log',flush=True)
@@ -121,6 +125,18 @@ def run(package, suites, out, *, gpu='cpu', timeout=120, task=None, request=None
     report.update(expected=expected,completed=len(logs),
                   p95_ms=sorted(times)[math.ceil(.95*len(times))-1] if times else None)
     write(out/'report.json',report)
-    print(report['verdict'],f"{report['valid']}/{expected}",'review',report['review'],
-          'failed',report['failed'],out/'report.json',flush=True)
+    if scope == 'public':
+        view = feedback(report)
+        write(out/'summary.json', view)
+        for item in view['warnings']:
+            print(f"WARNING {item['task']} #{item['request']} {item['channel']} "
+                  f"initial gap {item['actual']:.2f}° > {item['limit']}°", flush=True)
+        print('Debug' if debug else 'Offline replay', view['result'],
+              f"{len(logs)}/{expected} completed,", len(view['warnings']), 'warnings,',
+              out/'summary.json', flush=True)
+        if view['result'] == 'FAIL':
+            print('See', out/'report.json', 'and', out/'model.log', flush=True)
+    else:
+        print(report['verdict'], f"{report['valid']}/{expected}", 'review', report['review'],
+              'failed', report['failed'], out/'report.json', flush=True)
     return report

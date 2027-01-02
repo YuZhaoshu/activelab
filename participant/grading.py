@@ -44,3 +44,24 @@ def summary(records, expected=48, *, error=None, debug=False):
     elif totals['review']:
         verdict = 'REVIEW'
     return dict(totals, verdict=verdict)
+
+
+def feedback(report, *, prior=None):
+    """Participant display only. The original reports remain the source of evidence."""
+    stages = [('debug' if report['mode'] == 'debug' else 'selfcheck', report)]
+    if prior is not None:
+        stages = [('selfcheck', prior), ('recheck', report)]
+    warnings = []
+    passed = True
+    for stage, data in stages:
+        expected = data['expected'] if stage == 'debug' else 48
+        counts = summary(data['records'], expected, error=data['error'], debug=stage == 'debug')
+        if (counts['verdict'] == 'REJECTED' or data['verdict'] != counts['verdict']
+                or data['completed'] != data['expected'] or data['expected'] != expected):
+            passed = False
+        for row in data['records']:
+            if row['severity'] == 'REVIEW':
+                warnings.append(dict(row['errors'][0], stage=stage, task=row['task'], request=row['request']))
+    return dict(stage=stages[-1][0], result='PASS' if passed else 'FAIL',
+                completed=report['completed'], expected=report['expected'],
+                warnings=warnings, robot_authorized=False)

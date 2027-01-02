@@ -13,6 +13,7 @@ from common import ROOT, dump, number, read, require, sha, write
 from offline import PUBLIC
 from participant import VERSION
 from participant.archive_io import MAX_ARCHIVE, MAX_REPORT, unpack_tree
+from participant.grading import feedback
 from participant.replay import run
 from participant.submission import verify, verify_report
 
@@ -96,13 +97,17 @@ def recheck(archive, out, *, suites=ROOT / 'suites', gpu='cpu', timeout=120):
             '解包内容与打包回执不符。')
     report = run(pkg, suites, out / 'public', scope='public', pin=PUBLIC, gpu=gpu, timeout=timeout)
     if report['verdict'] == 'REJECTED':
-        print('REJECTED 复测未通过，不能提交。', out / 'public/report.json', flush=True)
+        write(out / 'summary.json', feedback(report, prior=participant))
+        print('Archive check FAIL', out / 'public/report.json', flush=True)
         return dict(verdict='REJECTED', report=report, robot_authorized=False)
     data = _evidence(pkg, participant, ticket['archive_sha256'], report)
     require(data['report_sha256'] == sha(out / 'public/report.json')
             and data['selfcheck_sha256'] == ticket['report_sha256'], '复测期间报告文件有变化。')
     receipt = out / 'recheck.json'
     write(receipt, data)
-    print(data['verdict'], round(time.monotonic() - start, 2), 's', data['parity'], flush=True)
-    print('请一并提交原始归档和复测回执', archive, receipt, flush=True)
+    view = feedback(report, prior=participant)
+    write(out / 'summary.json', view)
+    print('Archive check', view['result'], round(time.monotonic() - start, 2), 's,',
+          len(view['warnings']), 'warnings across both runs', flush=True)
+    print('Delivery files', archive, receipt, sep='\n', flush=True)
     return data

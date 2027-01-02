@@ -1,56 +1,45 @@
 # ActiveLab Challenge · 参赛 SDK 1.1
 
-[English](README.md) · [下载 SDK 和公开样本](https://github.com/YuZhaoshu/activelab/archive/refs/heads/participant-sdk.zip) · [接口规范](specification.zh-CN.md) · [赛题与计分](https://yuzhaoshu.github.io/activelab/challenge.html)
+[English](README.md) · [下载 SDK 和样本](https://github.com/YuZhaoshu/activelab/archive/refs/heads/participant-sdk.zip) · [接口与限位](specification.zh-CN.md) · [Eval](https://yuzhaoshu.github.io/activelab/eval.html)
 
-**暂未开放提交。** 使用 16 项任务的录制数据，每项回放 3 次观测，无需连接真机。
+**暂未开放提交。** 用 16 项任务的真实录制数据离线检查模型，每项 3 次请求。无需连接真机。
 
-## 1. 检查环境
+## 1. 跑通示例
 
-使用 Linux x86_64、Python 3.10+、libseccomp.so.2 和 Landlock ABI ≥ 3。在解压后的 SDK 根目录运行以下命令。
+Linux x86_64、Python 3.10+、libseccomp.so.2、Landlock ABI ≥ 3。在 SDK 根目录运行。
 
 ```bash
 sha256sum -c SHA256SUMS --quiet
-python3 -m venv .sdk-env
-. .sdk-env/bin/activate
 python -m pip install numpy pillow
-python -B doctor.py
-python -B selfcheck.py --model example --all --out runs/example
+python -B check.py
 ```
 
-示例只返回当前状态，预期结果为 `SMOKE_OK 48/48`。每次运行请使用新的输出路径。
+示例返回当前状态，预期为 `PASS 48/48`。默认使用 CPU。单卡运行时给 `check.py` 加 `--gpu GPU-完整UUID`，用 `nvidia-smi -L` 查询。
 
 ## 2. 接入模型
 
-将 [XPolicyLab 适配器](participant/adapters/xpolicylab/) 或[基础模板](starter/) 复制为 `my/`，接入加载、重置和推理逻辑。
+运行 `cp -R starter my`，编辑 [my/src/model.py](starter/src/model.py)。也可以直接复制 [XPolicyLab 适配器](participant/adapters/xpolicylab/) 为 `my/`。
 
-- **输入**为英文指令、20 维状态及头部、左腕、右腕三路 RGB 图像，每路两帧。
-- **输出**为形状 `[15, 20]` 的 float32 绝对目标，所有数值必须有限。通道顺序与状态相同，关节用弧度，夹爪取值为 [0, 1]。详见[通道与限位](specification.zh-CN.md)。
-- **文件**包括 `my/weights/` 中的权重、配置、分词器和归一化参数，以及 `my/python/` 中可搬迁的 CPython 3.10–3.13 和全部依赖。模型需断网运行，不能依赖外部缓存或环境激活。
+- `load_model(weights)` 加载一次，返回实现 `reset()` 和 `predict(obs, previous_observations, rng)` 的对象。每回合重置，模板保留上一次观测。
+- 输入为英文指令、20 维状态、头部及左右腕各两帧 RGB。返回有限的 `float32[15,20]` 绝对目标，通道顺序与状态一致。关节用弧度，夹爪范围为 [0, 1]。
+- 在 `my/weights/` 放权重、配置和预处理资源，在 `my/python/` 放可迁移的 CPython 3.10–3.13、NumPy 和全部推理依赖。模型须能断网运行，不能依赖外部缓存或普通 venv。
 
-## 3. 调试、自测、打包
-
-默认使用 CPU。单卡推理时，用 `nvidia-smi -L` 查询完整 UUID，在 doctor、debug、selfcheck、pack 和 recheck 命令后加 `--gpu "$GPU_UUID"`。
+## 3. 自测与打包
 
 ```bash
 python -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
   --weights my/weights --policy my/policy.py --src my/src \
   --python-prefix my/python --out work/package
-python -B doctor.py --model work/package
-python -B debug.py --model work/package --task 019 --request 2 --out runs/debug
-python -B selfcheck.py --model work/package --all --out runs/check
-python -B pack.py --model work/package --report runs/check/report.json --out delivery/model.tar
+python -B check.py --model work/package --pack delivery/model.tar
 ```
 
-`pack.py` 自动解包到新目录并复测 48 次。预留模型目录、归档和解包副本三份空间。中断时请在归档旁保留 `model.tar.json`，运行 `python -B recheck.py --archive delivery/model.tar --out runs/retry` 重试。
+`--pack` 在全量自测通过后自动打包，解包到新目录再测 48 次。单题调试用 `python -B check.py --model work/package --task 019 --request 2`。每次使用新路径，预留模型目录、归档和解包副本的空间。
 
-- **SMOKE_OK** 表示全部通过。
-- **REVIEW** 表示首目标关节偏差超过 20°。请检查单位与初始状态，可提交人工复核。
-- **REJECTED** 表示检测失败。查看 `model.log`、`requests.jsonl` 和 `report.json`，修复后重跑第 3 步。
+- **PASS** 表示本轮离线检查通过。单独的首目标关节差超过 20° 会在 `summary.json` 中提示，允许交付，主办方复核。离线检查不代表任务成功或真机放行。
+- **FAIL** 时查看 `report.json`、`requests.jsonl` 和 `model.log`。修复后重新检测。
 
-## 4. 提交（待开放）
+## 4. 开放后提交
 
-1. **Hugging Face 私有模型仓库**。同一版本只交 `delivery/model.tar` 和独立的 `delivery/model.recheck/recheck.json`，给主办方只读权限。保留未压缩原包，内容不超过 64 GiB，归档不超过 65 GiB，最多 25 万个条目。移除凭证、缓存和训练数据。
-2. **GitHub 公开 PR**。Fork 本仓库，从 `participant-sdk` 新建分支，PR 也以 `participant-sdk` 为目标。用自己的队伍 ID 和版本建立 `policy/TEAM01/v1/`，放入与打包时完全一致的 `policy.py`、`src/`，以及 `requirements.txt` 或 `environment.yml`、复现说明 README。按 [PR 模板](policy/README.md) 填写，勿公开私有仓库信息、联系方式、令牌和权重。
-3. **[Eval](https://yuzhaoshu.github.io/activelab/eval.html) 登记**。填写队伍和模型信息、PR 链接及最新提交 ID、Hugging Face 仓库 ID 及提交 ID、两个文件的相对路径和归档 SHA-256。两处提交 ID 均为完整 40 位。主办方核对代码与归档，独立复测公开集和留出集，再安排真机评测。
-
-权重、代码或环境变更后，更新版本并重跑第 3、4 步。
+1. **GitHub PR** 以 `participant-sdk` 为目标分支，在 `policy/TEAM01/v1/` 提交与包内一致的 `policy.py` 和 `src/`，附环境说明和复现步骤。按 [PR 模板](policy/README.md) 填写。
+2. **Hugging Face 私有仓库** 同一次提交上传原始 `delivery/model.tar` 和独立的 `delivery/model.recheck/recheck.json`，授权主办方只读。勿上传凭证或训练数据。归档上限 65 GiB，详见[规范](specification.zh-CN.md)。
+3. **[Eval](https://yuzhaoshu.github.io/activelab/eval.html)** 填写展示队名和一家主要单位。Team ID 必须与 `--id` 和 PR 目录一致。登记 PR、模型仓库、各自 40 位提交 ID、文件路径和归档 SHA-256。代码、权重或环境变更后请更新版本并重测。
