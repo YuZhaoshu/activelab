@@ -28,7 +28,8 @@
 .eval-hint code { font-family: var(--mono); }
 .eval-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
 .eval-grid label, .eval-drop { font: 610 .94rem/1.45 var(--font-body); }
-.eval-grid label > span { color: var(--muted); font-weight: 430; }
+.eval-grid .eval-hint { display: block; margin-top: 6px; }
+.eval-grid .eval-error:empty { display: none; }
 .eval-grid input {
   display: block;
   width: 100%;

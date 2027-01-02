@@ -17,11 +17,31 @@ const imported = new Map();
 let receipt = {};
 let generation = 0;
 
+// Accept one affiliation, including names like Texas A&M University or Example Co., Ltd.
+function singleOrganization(value) {
+  const name = value.normalize("NFKC").replace(/,\s*(?:inc|ltd|llc|plc|corp|limited)\.?$/i, "");
+  return /[\p{L}\p{N}]/u.test(name) && !/[,;、|/\\+\r\n\t\u2028\u2029]|\s&\s|\b[A-Z]{2,}\s*(?:&| and )\s*[A-Z]/.test(name) &&
+    !/(?:大学|学院|公司|研究所)\s*[和与及&]|\b(?:university|college|institute)\s+and\s+.*\b(?:university|college|institute)\b/i.test(name);
+}
+
+// Text inputs otherwise join lines silently when a list is pasted.
+function checkOrganizationPaste(event) {
+  const text = event.clipboardData?.getData("text/plain").trim();
+  if (!text || !/[\r\n]/.test(text)) return;
+  event.preventDefault();
+  const input = event.currentTarget;
+  input.setRangeText(text.replace(/[\r\n]+/g, "; "));
+  validate(input);
+}
+
 function message(input) {
   const { name, required } = input;
   const value = input.value.trim();
   if (!value) return required ? "This field is required." : "";
   if (hasToken.test(value)) return "Remove the access token.";
+  if (name === "organization" && (value.length > 140 || !singleOrganization(value))) {
+    return "Enter one organization only. Use a shorter name if needed.";
+  }
   if (["model", "team_id", "version"].includes(name) && /[@/\\<>]|[0-9a-f]{40}/i.test(value)) {
     return "Use a public label without addresses, paths or hashes.";
   }
@@ -55,20 +75,25 @@ function message(input) {
   return "";
 }
 
-function validate(input) {
-  const msg = message(input);
+function validate(input, msg = message(input)) {
+  const feedback = document.getElementById(input.name + "-error");
   input.setCustomValidity(msg);
   input.setAttribute("aria-invalid", String(Boolean(msg)));
-  document.getElementById(input.getAttribute("aria-describedby")).textContent = msg;
+  const description = [input.dataset.hint, msg && feedback.id].filter(Boolean).join(" ");
+  if (description) input.setAttribute("aria-describedby", description);
+  else input.removeAttribute("aria-describedby");
+  feedback.textContent = msg;
 }
 
 for (const input of form.querySelectorAll(".eval-grid input")) {
-  const hint = document.createElement("small");
-  hint.className = "eval-error";
-  hint.id = input.name + "-error";
-  hint.setAttribute("aria-live", "polite");
-  input.setAttribute("aria-describedby", hint.id);
-  input.after(hint);
+  const feedback = document.createElement("small");
+  feedback.className = "eval-error";
+  feedback.id = input.name + "-error";
+  feedback.setAttribute("aria-live", "polite");
+  input.dataset.hint = input.getAttribute("aria-describedby") || "";
+  input.setAttribute("aria-invalid", "false");
+  input.parentElement.append(feedback);
+  if (input.name === "organization") input.addEventListener("paste", checkOrganizationPaste);
   input.addEventListener("blur", () => validate(input));
   input.addEventListener("input", () => {
     imported.delete(input.name);
@@ -107,9 +132,7 @@ function refreshFields() {
     if (input.value) {
       validate(input);
     } else {
-      input.setCustomValidity("");
-      input.removeAttribute("aria-invalid");
-      document.getElementById(input.getAttribute("aria-describedby")).textContent = "";
+      validate(input, "");
     }
   }
 }

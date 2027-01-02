@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="./assets/vendor/lenis.css?v=2f668ae84a66">
   <link rel="stylesheet" href="./assets/site.css?v=eda2bc86627e">
   <link rel="stylesheet" href="./assets/challenge.css?v=b361ef491159">
-  <link rel="stylesheet" href="./assets/eval.css?v=07053ef0c14f">
+  <link rel="stylesheet" href="./assets/eval.css?v=7e97ddbd8b4b">
   <script type="module" src="./assets/reading.js?v=6ed6f1564c2c"></script>
-  <script type="module" src="./assets/eval.js?v=33b40ff84b9d"></script>
+  <script type="module" src="./assets/eval.js?v=10ed74fea39b"></script>
   <title>Eval · ActiveLab Challenge</title>
 </head>
 <body id="top" class="subpage submission-page">
@@ -75,19 +75,22 @@
         <div class="eval-grid">
           <div>
             <label for="eval-team">Team name</label>
-            <input id="eval-team" name="team" maxlength="90" required>
+            <input id="eval-team" name="team" maxlength="90" placeholder="Lab Robotics" aria-describedby="team-name-hint" required>
+            <small id="team-name-hint" class="eval-hint">Your team’s display name.</small>
           </div>
           <div>
             <label for="eval-team_id">Team ID</label>
-            <input id="eval-team_id" name="team_id" placeholder="TEAM01" maxlength="64" spellcheck="false" autocapitalize="none" required>
+            <input id="eval-team_id" name="team_id" placeholder="TEAM01" maxlength="64" spellcheck="false" autocapitalize="none" aria-describedby="team-id-hint" required>
+            <small id="team-id-hint" class="eval-hint">Use the same ID in your SDK package and GitHub PR folder.</small>
           </div>
           <div>
             <label for="eval-email">Contact email</label>
             <input id="eval-email" name="email" type="email" autocomplete="email" maxlength="254" required>
           </div>
           <div>
-            <label for="eval-organization">Organization <span>(optional)</span></label>
-            <input id="eval-organization" name="organization" autocomplete="organization" maxlength="140">
+            <label for="eval-organization">Organization</label>
+            <input id="eval-organization" name="organization" autocomplete="organization" maxlength="140" aria-describedby="org-hint" required>
+            <small id="org-hint" class="eval-hint">Enter one primary affiliation for your team.</small>
           </div>
           <div>
             <label for="eval-model">Model name</label>
