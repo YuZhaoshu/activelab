@@ -85,22 +85,28 @@
   box-shadow: inset 3px 0 var(--gold);
 }
 .results-table.results-atomic td { width: 32%; }
-.results-atomic td span {
-  display: block;
-  position: relative;
-  padding-bottom: .35rem;
+/* A shared 0–100% scale beside a fixed-width numeric column. */
+.results-atomic td span[style] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25ch;
+  align-items: center;
+  column-gap: clamp(6px, .8vw, 12px);
+  min-height: 1.7em;
 }
+.results-atomic td span[style]::before,
 .results-atomic td span[style]::after {
   content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: var(--result-share);
-  height: 3px;
-  border-radius: 2px;
-  background: #81977d;
+  grid-area: 1 / 1;
+  height: .5em;
+  border-radius: 1em;
+  background: #e4ebe2;
 }
-.results-atomic .results-ours td span[style]::after { background: #bd8e17; }
+.results-atomic td span[style]::after {
+  width: var(--result-share);
+  background: #608164;
+}
+.results-atomic .results-ours td span[style]::before { background: #f1e4b0; }
+.results-atomic .results-ours td span[style]::after { background: #af7b08; }
 .results-section .results-protocol {
   margin: 24px 0 0;
   padding-top: 16px;
