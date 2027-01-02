@@ -1,19 +1,12 @@
 # ActiveLab Challenge · Participant SDK 1.1
 
-[Challenge](https://yuzhaoshu.github.io/activelab/challenge.html) · [Download the SDK with public samples](https://github.com/YuZhaoshu/activelab/archive/refs/tags/participant-sdk-v1.1.0.zip) · [Submission specification](specification.md) · [中文指南](README.zh-CN.md) · [中文规范](specification.zh-CN.md)
+[中文](README.zh-CN.md) · [Download SDK + public samples](https://github.com/YuZhaoshu/activelab/archive/refs/heads/participant-sdk.zip) · [Interface specification](specification.md) · [Challenge](https://yuzhaoshu.github.io/activelab/challenge.html)
 
-**Offline preview. Submissions are not open yet.** Use these tools to replay three observations for each of the 16 tasks, check your policy's actions and test the exact archive you will deliver. No robot or camera is required. Do not send checkpoints in GitHub issues or pull requests.
+**Submissions are closed.** Test locally on 16 recorded tasks × 3 observations. No robot is required.
 
-## Try the example
+## 1. Check your setup
 
-Download the ZIP above and enter the extracted directory containing `doctor.py`. Alternatively, get the same version with Git.
-
-```bash
-git clone --depth 1 --branch participant-sdk-v1.1.0 https://github.com/YuZhaoshu/activelab.git activelab-sdk
-cd activelab-sdk
-```
-
-Use Linux x86_64 with Python 3.10+, NumPy, Pillow, libseccomp.so.2 and Landlock ABI 3 or later. Keep the SDK outside the model directory, the interpreter prefix and system library paths. Run the following commands from the SDK root. Install the host dependencies before disconnecting from the network.
+Use Linux x86_64, Python 3.10+, libseccomp.so.2 and Landlock ABI ≥ 3. From the extracted SDK directory, run
 
 ```bash
 sha256sum -c SHA256SUMS --quiet
@@ -21,17 +14,22 @@ python3 -m venv .sdk-env
 . .sdk-env/bin/activate
 python -m pip install numpy pillow
 python -B doctor.py
-python -B debug.py --model example --task 019 --request 2 --out runs/example
-python -B selfcheck.py --model example --all --out runs/example-all
+python -B selfcheck.py --model example --all --out runs/example
 ```
 
-Expect `DEBUG_OK 2/2` and `SMOKE_OK 48/48`. The example repeats the measured state and cannot be submitted. Use new output paths for each run. A failed host check should be fixed before loading a policy. A virtual environment works for the SDK controller. The submitted model needs a separate, relocatable Python installation.
+Expect `SMOKE_OK 48/48`. The example only repeats the observed state. Use a new output path for each run.
 
-## Test your model
+## 2. Connect your policy
 
-1. Start with [policy.py](starter/policy.py) and [model.py](starter/src/model.py). Replace the loader, reset logic and inference implementation. The [adapter examples](participant/adapters/) illustrate stateless and history-dependent policies. Their weights and training code are not included.
-2. Collect all inference assets in `my/weights/`, the policy in `my/policy.py`, and your model code in `my/src/`. Put an independent CPython prefix with NumPy and your model's dependencies under `my/python/`. Check the [interface and environment requirements](specification.md).
-3. Run the following commands. CPU is the default. To use one assigned GPU, append `--gpu "$GPU_UUID"` to doctor, debug, selfcheck and pack using the full UUID from `nvidia-smi -L`.
+Copy [starter/](starter/) to `my/`. Implement loading, reset and prediction in [src/model.py](starter/src/model.py).
+
+- **Input** · English instruction, 20 state values and two RGB frames per camera (head, left wrist, right wrist).
+- **Output** · Absolute targets as a finite float32 array of shape `[15, 20]`. Follow the state order. Use radians for joints and [0, 1] for grippers. [Channel order and limits](specification.md)
+- **Files** · Put checkpoints, configs, tokenizer and normalization data in `my/weights/`. Supply a relocatable CPython 3.10–3.13 installation with all dependencies in `my/python/`. The model runs offline without external caches or an activated environment.
+
+## 3. Debug, test and pack
+
+CPU is the default. For one GPU, append `--gpu "$GPU_UUID"` to doctor, debug, selfcheck, pack and recheck. Get the full UUID from `nvidia-smi -L`.
 
 ```bash
 python -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
@@ -40,17 +38,20 @@ python -B prepare.py --id TEAM01 --version v1 --name MyPolicy --horizon 15 \
 python -B doctor.py --model work/package
 python -B debug.py --model work/package --task 019 --request 2 --out runs/debug
 python -B selfcheck.py --model work/package --all --out runs/check
-python -B pack.py --model work/package --report runs/check/report.json --out delivery/TEAM01-v1.tar
+python -B pack.py --model work/package --report runs/check/report.json --out delivery/model.tar
 ```
 
-`pack.py` verifies the model and the first report, builds the tar, extracts it in a fresh directory, starts a new process and replays all 48 requests again. Reserve space for the model directory, tar and extracted copy, plus temporary files. Only run code and interpreters you trust.
+`pack.py` extracts the archive into a clean directory and repeats all 48 requests. Allow space for the package, archive and extracted copy. If interrupted, keep `model.tar.json` beside the archive and run `python -B recheck.py --archive delivery/model.tar --out runs/retry`.
 
-## Check the result
+- **SMOKE_OK** · All checks passed.
+- **REVIEW** · A first joint target differs by more than 20°. Check units and reset state. Eligible for manual review.
+- **REJECTED** · Inspect `model.log`, `requests.jsonl` and `report.json`. Fix the error and repeat step 3.
 
-- **SMOKE_OK** means all 48 requests passed the offline checks.
-- **REVIEW** means an initial joint target needs inspection. The package can be prepared for review. Check units, joint order and any state initialized at reset.
-- **REJECTED** means a blocking error or incomplete run. Inspect `model.log`, `requests.jsonl` and `report.json`. The original actions are in `actions.npz`. Correct the issue and repeat the checks.
+## 4. Prepare delivery
 
-Keep the original tar and its adjacent `.tar.json` locally. If extraction was interrupted, retry with `python -B recheck.py --archive delivery/TEAM01-v1.tar --out runs/retry` and use the new receipt in `runs/retry/`. Any change to weights, policy or runtime requires a fresh self-check and archive.
+When [Eval](https://yuzhaoshu.github.io/activelab/eval.html) opens, put these two files in the same commit of a **private Hugging Face model repository**. Grant the organizers read access.
 
-When private intake opens, provide only **the original tar** and **the matching recheck.json**. For the example above, these are `delivery/TEAM01-v1.tar` and `delivery/TEAM01-v1.recheck/recheck.json`. Record the archive SHA-256 for verification. Do not put the second receipt inside the tar. The organizers will repeat the checks on public and held-out observations. Offline results are separate from robot scores.
+- `delivery/model.tar` — original, uncompressed SDK archive. Up to 64 GiB of contents, 65 GiB total and 250,000 entries. Exclude credentials and training data.
+- `delivery/model.recheck/recheck.json` — matching receipt, kept outside the archive.
+
+Enter the team and model details, repository ID, 40-character commit ID, both relative paths and archive SHA-256 in Eval. Never share a token. Rebuild after any model, code or environment change. Organizers repeat public and held-out checks before robot evaluation.
